@@ -269,6 +269,71 @@
     <article class="content-article">
       <h2 id="sec-1">一、内核升级与全库兼容检查</h2>
 <p>本次建档的全部 23 家品牌均确认支持 <strong>VLESS</strong> 协议。使用前请确保本地客户端运行最新版 mihomo、sing-box 或 Xray-core 内核。</p><p>关联长文：<a href="/benchmarks/vless-reality-deployment-audit/">VLESS加Reality为什么成为主流标配？（JX-07）</a> · <a href="/directory/">查看 23 家完整名录</a></p>
+<h2 id="sec-2">二、VLESS 与 Reality 协议解析专题长文（8 篇）</h2>
+<div class="grid-2"><article class="card">
+        <span class="badge badge-neutral">VLESS-01 · VLESS与Reality协议</span>
+        <h3><a href="/tech-lab/vless-reality/what-is-vless-protocol/">VLESS是什么？无状态协议原理、性能特点与主流使用场景</a></h3>
+        <p>全面解释 VLESS（V-less）无状态轻量代理协议的产生背景、报文剥离冗余加密设计、UUID 鉴权体系及其成为全库 23 家建档品牌统一底座的工程逻辑。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/vless-reality/what-is-vless-protocol/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">VLESS-02 · VLESS与Reality协议</span>
+        <h3><a href="/tech-lab/vless-reality/vless-vs-vmess-differences/">VLESS与VMess有什么区别？加密解耦、系统时钟与资源占用对比</a></h3>
+        <p>深度对比代际演进前后 VLESS 与 VMess 在身份鉴权机制、加解密性能消耗、系统时钟误差敏感度及生态维护趋势上的五大核心区别。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/vless-reality/vless-vs-vmess-differences/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">VLESS-03 · VLESS与Reality协议</span>
+        <h3><a href="/tech-lab/vless-reality/vless-vs-trojan-comparison/">VLESS与Trojan协议全面对比：握手机制、抗识别能力与部署差异</a></h3>
+        <p>从设计初衷、密码散列认证形式、TLS 指纹套娃痛点以及面向 Reality 与多路传输扩展性的角度，深挖 Trojan 与 VLESS 两大经典轻量协议的优劣演进。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/vless-reality/vless-vs-trojan-comparison/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">VLESS-04 · VLESS与Reality协议</span>
+        <h3><a href="/tech-lab/vless-reality/what-is-vless-reality/">VLESS Reality是什么？目标站点回落原理与核心技术特点详解</a></h3>
+        <p>深入拆解 Xray 团队提出的 Reality 传输机制是如何借用真实大型高信誉外部站点完成 TLS 指纹伪装、剔除中间人伪造特征并摆脱独立证书运维负担的。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/vless-reality/what-is-vless-reality/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">VLESS-05 · VLESS与Reality协议</span>
+        <h3><a href="/tech-lab/vless-reality/reality-vs-traditional-tls/">Reality与TLS有什么区别？自有证书依赖、指纹伪装与握手差异</a></h3>
+        <p>从数字证书生命周期管理、SNI 域名归属风险、TLS 指纹一致度与 CDN 中转兼容能力四个维度，全面剖析 Reality 相对传统 TLS 的技术演进与差异边界。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/vless-reality/reality-vs-traditional-tls/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">VLESS-06 · VLESS与Reality协议</span>
+        <h3><a href="/tech-lab/vless-reality/xray-core-and-sing-box-vless-guide/">Xray-core与sing-box如何配置和使用VLESS？核心参数与选型指南</a></h3>
+        <p>逐字段拆解 Xray-core 与 sing-box 两大主流现代开源代理核心在配置 VLESS、XTLS Vision 与 Reality 时的 JSON 映射关系及终端选型准则。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/vless-reality/xray-core-and-sing-box-vless-guide/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">VLESS-07 · VLESS与Reality协议</span>
+        <h3><a href="/tech-lab/vless-reality/vless-connection-failures-troubleshooting/">VLESS常见连接失败原因及排查方法：时钟偏移、内核版本与握手报错</a></h3>
+        <p>按故障发生层级整理 VLESS（及 Reality/TLS）节点导入后无法连接、全线 Timeout、握手被拒或仅浏览部分报错的五大根因与精准实操排查顺序。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/vless-reality/vless-connection-failures-troubleshooting/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">VLESS-08 · VLESS与Reality协议</span>
+        <h3><a href="/tech-lab/vless-reality/vless-transport-flow-and-client-compatibility/">VLESS传输方式、流控与客户端兼容性详解：Vision、gRPC与全端适配</a></h3>
+        <p>系统梳理 VLESS 底层三大主流承载传输（TCP+Vision、WebSocket、gRPC/HTTPUpgrade）各自的优势适应环境，并对照 Windows 至 iPadOS 六大平台现代开源软件支持清单。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/vless-reality/vless-transport-flow-and-client-compatibility/">阅读完整深度解析</a>
+        </div>
+      </article></div>
     </article>
     <section class="section-block" id="page-faq">
     <div class="section-header">
@@ -299,6 +364,7 @@
       <h3>本页目录</h3>
       <ul class="rail-list">
         <li><a href="#sec-1">一、内核升级与全库兼容检查</a></li>
+        <li><a href="#sec-2">二、VLESS 与 Reality 协议解析专题长文（8 篇）</a></li>
         <li><a href="#page-faq">VLESS 与 Reality 协议常见疑问 FAQ</a></li>
       </ul>
     </section>
@@ -330,9 +396,9 @@
 <section class="rail-card">
       <h3>关联技术文章</h3>
       <ul class="rail-list">
-        <li><a href="/benchmarks/vless-reality-deployment-audit/">VLESS + Reality 主流化长文（JX-07）</a></li>
-        <li><a href="/benchmarks/split-routing-and-dns-leak-defense/">分流规则与 DNS 防泄漏实战（JX-14）</a></li>
-        <li><a href="/benchmarks/subscription-format-and-node-hygiene/">订阅链接更新故障排查（JX-15）</a></li>
+        <li><a href="/tech-lab/vless-reality/what-is-vless-protocol/">VLESS 协议原理与核心优势（VLESS-01）</a></li>
+        <li><a href="/tech-lab/vless-reality/what-is-vless-reality/">VLESS Reality 回落指纹深度拆解（VLESS-04）</a></li>
+        <li><a href="/tech-lab/vless-reality/xray-core-and-sing-box-vless-guide/">Xray-core 与 sing-box 配置对照（VLESS-06）</a></li>
       </ul>
     </section>
         </aside>

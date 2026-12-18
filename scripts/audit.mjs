@@ -123,12 +123,14 @@ async function runAudit() {
     }
   }
 
+  const techArticleRouteSet = new Set((routesData.techArticleRoutes || []).map((r) => r.path));
   const expectedRoutes = [
     ...routesData.navRoutes.map((r) => r.path),
     ...routesData.topicAndLegalRoutes.map((r) => r.path),
     ...orderedIds.map((id) => `/brands/${id}/`),
     ...questions.map((q) => q.url),
-    ...(routesData.specialArticleRoutes || []).map((r) => r.path)
+    ...(routesData.specialArticleRoutes || []).map((r) => r.path),
+    ...(routesData.techArticleRoutes || []).map((r) => r.path)
   ];
 
   // Start preview server directly from ROOT_DIR using real redirects from src/data/services.json
@@ -328,7 +330,7 @@ async function runAudit() {
             `Homepage content block count mismatch: questions=${homeQuestionCards.length} (exp 20), subsections=${homeSubsections.length} (exp 60), brands=${homeBrandCards.length} (exp 23)`
           );
         }
-      } else if (route.startsWith('/benchmarks/') || route.startsWith('/articles/')) {
+      } else if (route.startsWith('/benchmarks/') || route.startsWith('/articles/') || techArticleRouteSet.has(route)) {
         if (route !== '/articles/') {
           for (const reqType of ['Article', 'BreadcrumbList', 'FAQPage']) {
             if (!ldTypes.includes(reqType)) {
@@ -361,7 +363,8 @@ async function runAudit() {
       '/tools/diagnostics/',
       '/ai-directory/',
       ...questions.map((q) => q.url),
-      ...(routesData.specialArticleRoutes || []).map((r) => r.path)
+      ...(routesData.specialArticleRoutes || []).map((r) => r.path),
+      ...(routesData.techArticleRoutes || []).map((r) => r.path)
     ];
     for (const r of rightRailRoutes) {
       const html = pageHtmlCache.get(r) || '';

@@ -45,6 +45,10 @@ function resolveNavActiveUrl(navigation, currentPath) {
   const allUrls = new Set(navigation.groups.flatMap((g) => g.items.map((i) => i.url)));
   if (allUrls.has(currentPath)) return currentPath;
   if (currentPath.startsWith('/brands/')) return '/directory/';
+  if (currentPath.startsWith('/tech-lab/iepl/')) return '/tech-lab/iepl/';
+  if (currentPath.startsWith('/tech-lab/iplc/')) return '/tech-lab/iplc/';
+  if (currentPath.startsWith('/tech-lab/vless-reality/')) return '/tech-lab/vless-reality/';
+  if (currentPath.startsWith('/tech-lab/speed-stability/')) return '/tech-lab/speed-stability/';
   if (currentPath.startsWith('/benchmarks/') || currentPath.startsWith('/articles/')) return '/articles/';
   if (currentPath.startsWith('/budget-tiers/')) return '/budget-tiers/';
   if (currentPath.startsWith('/featured/')) return '/reviews/';

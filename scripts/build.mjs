@@ -958,7 +958,22 @@ function renderClientGuideSections(client) {
   <p style="margin-top:18px;">深度专题长文延伸阅读：<a href="${escapeHtml(client.relatedBenchmarkUrl)}">查看对应系统架构专题长文与深度原理</a> · <a href="/clients/">返回六大系统总览</a></p>`;
 }
 
-function getChannelPagesData(site, questions, brands, specialArticles, faqsByPath, aiTools, clients) {
+function renderTechArticleCards(list) {
+  return `<div class="grid-2">${list
+    .map(
+      (a) => `<article class="card">
+        <span class="badge badge-neutral">${escapeHtml(a.id)} · ${escapeHtml(a.category)}</span>
+        <h3><a href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a></h3>
+        <p>${escapeHtml(a.description)}</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="${escapeHtml(a.url)}">阅读完整深度解析</a>
+        </div>
+      </article>`
+    )
+    .join('\n')}</div>`;
+}
+
+function getChannelPagesData(site, questions, brands, specialArticles, faqsByPath, aiTools, clients, techByChannel) {
   const shandianshu = brands.find((b) => b.id === 'shandianshu') || brands[0];
   const ieplBrands = brands.filter((b) => b.routeType === 'iepl');
   const iplcBrands = brands.filter((b) => b.routeType === 'iplc');
@@ -1255,7 +1270,8 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       rightRailHtml: buildRightRailHtml({
         toc: [
           { label: '一、技术研究子频道', href: '#sec-1' },
-          { label: '二、主流线路架构与传输协议对照表', href: '#sec-2' }
+          { label: '二、主流线路架构与传输协议对照表', href: '#sec-2' },
+          { label: '三、四大技术频道 32 篇深度解析文章索引', href: '#sec-3' }
         ],
         clients: OS_RECOMMENDED_CLIENTS.windows,
         faults: [
@@ -1282,12 +1298,27 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
         {
           id: 'sec-1',
           h2: '一、技术研究子频道',
-          body: '<div class="grid-2"><div class="card"><h3><a href="/tech-lab/iepl/">IEPL 专线深度解析</a></h3><p>二层以太网透传与晚高峰抖动抑制（含 ' + ieplBrands.length + ' 家对应品牌）。</p></div><div class="card"><h3><a href="/tech-lab/iplc/">IPLC 独享电路解析</a></h3><p>点到点专有电路的溢价临界点（含 ' + iplcBrands.length + ' 家对应品牌）。</p></div><div class="card"><h3><a href="/tech-lab/vless-reality/">VLESS 与 Reality 协议解析</a></h3><p>轻量化协议头与全部 23 家 VLESS 生态兼容性。</p></div><div class="card"><h3><a href="/tech-lab/speed-stability/">跨境测速与稳态基准</a></h3><p>单线程持续吞吐与丢包方差评测。</p></div></div>'
+          body: '<div class="grid-2"><div class="card"><h3><a href="/tech-lab/iepl/">IEPL 专线深度解析</a></h3><p>二层以太网透传与晚高峰抖动抑制（含 ' + ieplBrands.length + ' 家对应品牌 + 8 篇技术专文）。</p></div><div class="card"><h3><a href="/tech-lab/iplc/">IPLC 独享电路解析</a></h3><p>点到点专有电路的溢价临界点（含 ' + iplcBrands.length + ' 家对应品牌 + 8 篇技术专文）。</p></div><div class="card"><h3><a href="/tech-lab/vless-reality/">VLESS 与 Reality 协议解析</a></h3><p>轻量化协议头与全部 23 家 VLESS 生态兼容性（+ 8 篇协议深析）。</p></div><div class="card"><h3><a href="/tech-lab/speed-stability/">跨境测速与稳态基准</a></h3><p>单线程持续吞吐与丢包方差评测（+ 8 篇实测基准教程）。</p></div></div>'
         },
         {
           id: 'sec-2',
           h2: '二、主流线路架构与传输协议对照表',
           body: '<div class="table-wrap"><table><thead><tr><th>技术层级 / 分类</th><th>代表方案</th><th>传输原理与核心特征</th><th>适用场景与建档分布</th></tr></thead><tbody><tr><td><strong>国际以太网专线</strong></td><td>IEPL / 内网专线</td><td>二层以太网透传机制，国内多线入口接入后走专有跨海通道直达落地，绕开常规国际出口公网排队拥塞</td><td>晚高峰 4K 观影、AI 日常办公与均衡性价比选型；名录含 ' + ieplBrands.length + ' 家标称品牌</td></tr><tr><td><strong>独享出租电路</strong></td><td>IPLC 专线</td><td>点到点私有国际电路架构，抗公网抖动能力强、链路路径相对固定，对底层租赁带宽预算要求更高</td><td>持续远程 SSH 开发、高频协同与高预算稳定性诉求；名录含 ' + iplcBrands.length + ' 家标称品牌</td></tr><tr><td><strong>现代传输协议</strong></td><td>VLESS + Reality</td><td>去除冗余协议头加密，并可在启用 Reality 时借用外部目标站点正常 TLS 指纹减少主动探测识别风险</td><td>全库 23 家建档品牌已全面兼容 VLESS，需搭配新版 mihomo / sing-box / Xray 内核</td></tr><tr><td><strong>传统与 QUIC 协议</strong></td><td>Trojan / Hysteria2</td><td>Trojan 依托标准 TLS 端口，Hysteria2 基于 UDP QUIC 在高丢包弱网环境改善单流拥塞恢复能力</td><td>校园网、移动复杂无线切换场景常作为备选连接方案（具体支持情况以各官网实时节点为准）</td></tr></tbody></table></div>'
+        },
+        {
+          id: 'sec-3',
+          h2: '三、四大技术频道 32 篇深度解析文章索引',
+          body: `
+            <p>以下 32 篇技术专题文章均为独立 URL 原创长文，逐篇拆解专线机理、协议握手排错与本地可复现测速方案：</p>
+            <h3>IEPL 专线深度解析（8 篇）</h3>
+            <ul>${techByChannel.iepl.map((a) => `<li><strong>${escapeHtml(a.id)}</strong> <a href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a></li>`).join('')}</ul>
+            <h3>IPLC 独享电路解析（8 篇）</h3>
+            <ul>${techByChannel.iplc.map((a) => `<li><strong>${escapeHtml(a.id)}</strong> <a href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a></li>`).join('')}</ul>
+            <h3>VLESS 与 Reality 协议解析（8 篇）</h3>
+            <ul>${techByChannel.vless.map((a) => `<li><strong>${escapeHtml(a.id)}</strong> <a href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a></li>`).join('')}</ul>
+            <h3>跨境测速与稳态基准（8 篇）</h3>
+            <ul>${techByChannel.speed.map((a) => `<li><strong>${escapeHtml(a.id)}</strong> <a href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a></li>`).join('')}</ul>
+          `
         }
       ]
     },
@@ -1303,6 +1334,7 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
         toc: [
           { label: '一、为什么 IEPL 在晚高峰更具稳定性优势', href: '#sec-1' },
           { label: `二、标称 IEPL 路线的建档品牌（${ieplBrands.length}家）`, href: '#sec-2' },
+          { label: '三、IEPL 专线深度解析专题长文（8 篇）', href: '#sec-3' },
           { label: 'IEPL 专线技术常见疑问 FAQ', href: '#page-faq' }
         ],
         clients: OS_RECOMMENDED_CLIENTS.windows,
@@ -1317,9 +1349,9 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
           { label: 'iOS 客户端规则瘦身实操', url: '/clients/ios/' }
         ],
         techArticles: [
-          { label: 'IEPL 专线内网直连深度长文（JX-05）', url: '/benchmarks/iepl-layer2-sla-and-peering/' },
-          { label: '对比 IPLC 独享电路适用边界', url: '/tech-lab/iplc/' },
-          { label: '真假专线三步核查方法（JX-04）', url: '/benchmarks/dedicated-line-airport-identification/' }
+          { label: 'IEPL 是什么？工作原理与应用场景（IEPL-01）', url: '/tech-lab/iepl/what-is-iepl-architecture/' },
+          { label: 'IEPL 和 IPLC 的架构与选购对比（IEPL-02）', url: '/tech-lab/iepl/iepl-vs-iplc-comparison/' },
+          { label: '如何验证机场宣传的 IEPL 真伪（IEPL-06）', url: '/tech-lab/iepl/how-to-verify-real-iepl-airport/' }
         ]
       }),
       sections: [
@@ -1332,6 +1364,11 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
           id: 'sec-2',
           h2: `二、数据层标称 IEPL 路线的建档品牌（${ieplBrands.length}家）`,
           body: renderBrandListInline(ieplBrands)
+        },
+        {
+          id: 'sec-3',
+          h2: '三、IEPL 专线深度解析专题长文（8 篇）',
+          body: renderTechArticleCards(techByChannel.iepl)
         }
       ]
     },
@@ -1347,6 +1384,7 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
         toc: [
           { label: '一、IPLC 的成本结构与适用场景', href: '#sec-1' },
           { label: `二、标称 IPLC 专线的建档品牌（${iplcBrands.length}家）`, href: '#sec-2' },
+          { label: '三、IPLC 独享电路解析专题长文（8 篇）', href: '#sec-3' },
           { label: 'IPLC 独享电路常见疑问 FAQ', href: '#page-faq' }
         ],
         clients: OS_RECOMMENDED_CLIENTS.macos,
@@ -1361,9 +1399,9 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
           { label: 'Windows 客户端 TUN 配置', url: '/clients/windows/' }
         ],
         techArticles: [
-          { label: 'IPLC 溢价临界点完整长文（JX-06）', url: '/benchmarks/iplc-private-circuit-scenarios/' },
-          { label: 'IEPL 国际以太网专线解析', url: '/tech-lab/iepl/' },
-          { label: '晚高峰跨网连续性实测（JX-03）', url: '/benchmarks/stable-airport-peak-hour-audit/' }
+          { label: 'IPLC 国际私人租用电路技术详解（IPLC-01）', url: '/tech-lab/iplc/what-is-iplc-private-circuit/' },
+          { label: 'IPLC 是否等于个人独享带宽？（IPLC-03）', url: '/tech-lab/iplc/does-iplc-mean-dedicated-bandwidth/' },
+          { label: 'IPLC 线路五步完整测试实操（IPLC-06）', url: '/tech-lab/iplc/how-to-test-iplc-step-by-step/' }
         ]
       }),
       sections: [
@@ -1376,6 +1414,11 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
           id: 'sec-2',
           h2: `二、数据层标称 IPLC 专线的建档品牌（${iplcBrands.length}家）`,
           body: renderBrandListInline(iplcBrands)
+        },
+        {
+          id: 'sec-3',
+          h2: '三、IPLC 独享电路解析专题长文（8 篇）',
+          body: renderTechArticleCards(techByChannel.iplc)
         }
       ]
     },
@@ -1390,6 +1433,7 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       rightRailHtml: buildRightRailHtml({
         toc: [
           { label: '一、内核升级与全库兼容检查', href: '#sec-1' },
+          { label: '二、VLESS 与 Reality 协议解析专题长文（8 篇）', href: '#sec-2' },
           { label: 'VLESS 与 Reality 协议常见疑问 FAQ', href: '#page-faq' }
         ],
         clients: OS_RECOMMENDED_CLIENTS.windows,
@@ -1404,9 +1448,9 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
           { label: 'Android Clash Meta / v2rayNG 配置', url: '/clients/android/' }
         ],
         techArticles: [
-          { label: 'VLESS + Reality 主流化长文（JX-07）', url: '/benchmarks/vless-reality-deployment-audit/' },
-          { label: '分流规则与 DNS 防泄漏实战（JX-14）', url: '/benchmarks/split-routing-and-dns-leak-defense/' },
-          { label: '订阅链接更新故障排查（JX-15）', url: '/benchmarks/subscription-format-and-node-hygiene/' }
+          { label: 'VLESS 协议原理与核心优势（VLESS-01）', url: '/tech-lab/vless-reality/what-is-vless-protocol/' },
+          { label: 'VLESS Reality 回落指纹深度拆解（VLESS-04）', url: '/tech-lab/vless-reality/what-is-vless-reality/' },
+          { label: 'Xray-core 与 sing-box 配置对照（VLESS-06）', url: '/tech-lab/vless-reality/xray-core-and-sing-box-vless-guide/' }
         ]
       }),
       sections: [
@@ -1414,6 +1458,11 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
           id: 'sec-1',
           h2: '一、内核升级与全库兼容检查',
           body: '<p>本次建档的全部 23 家品牌均确认支持 <strong>VLESS</strong> 协议。使用前请确保本地客户端运行最新版 mihomo、sing-box 或 Xray-core 内核。</p><p>关联长文：<a href="/benchmarks/vless-reality-deployment-audit/">VLESS加Reality为什么成为主流标配？（JX-07）</a> · <a href="/directory/">查看 23 家完整名录</a></p>'
+        },
+        {
+          id: 'sec-2',
+          h2: '二、VLESS 与 Reality 协议解析专题长文（8 篇）',
+          body: renderTechArticleCards(techByChannel.vless)
         }
       ]
     },
@@ -1426,7 +1475,8 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       rightRailHtml: buildRightRailHtml({
         toc: [
           { label: '一、建立可复现的本地自测流程', href: '#sec-1' },
-          { label: '二、四项核心客观测速与稳态评价指标', href: '#sec-2' }
+          { label: '二、四项核心客观测速与稳态评价指标', href: '#sec-2' },
+          { label: '三、跨境测速与稳态基准专题长文（8 篇）', href: '#sec-3' }
         ],
         clients: OS_RECOMMENDED_CLIENTS.macos,
         faults: [
@@ -1440,9 +1490,9 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
           { label: 'iPadOS 大屏流媒体规则优化', url: '/clients/ipados/' }
         ],
         techArticles: [
-          { label: '机场测速图怎么看才不被误导（JX-12）', url: '/benchmarks/bandwidth-speed-and-single-thread-test/' },
-          { label: '晚高峰 20:00–23:30 连续性拆解（JX-03）', url: '/benchmarks/stable-airport-peak-hour-audit/' },
-          { label: '2027 高速稳定梯子筛查法（A-07）', url: '/articles/fast-and-stable-proxy-2027-selection/' }
+          { label: '跨境网络完整本地测试流程（SPEED-01）', url: '/tech-lab/speed-stability/how-to-test-cross-border-network-speed/' },
+          { label: '晚高峰拥堵分层排查法（SPEED-04）', url: '/tech-lab/speed-stability/peak-hour-congestion-diagnosis/' },
+          { label: '建立长期稳定性评测基准标准（SPEED-08）', url: '/tech-lab/speed-stability/long-term-airport-stability-benchmark-standard/' }
         ]
       }),
       sections: [
@@ -1455,6 +1505,11 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
           id: 'sec-2',
           h2: '二、四项核心客观测速与稳态评价指标',
           body: '<div class="table-wrap"><table><thead><tr><th>评测指标</th><th>自测建议操作方式</th><th>合格与理想观察重点</th><th>常见误判陷阱</th></tr></thead><tbody><tr><td><strong>单线程持续下载速率</strong></td><td>晚九点用浏览器原生单流拉取 200MB 以上海外开源镜像包</td><td>观察前 30 秒能否稳步维持在 20–80 Mbps 且不骤降至零</td><td>仅看 16 并发测速跑满带宽，却忽略单流剧烈波动</td></tr><tr><td><strong>晚高峰抖动与丢包率</strong></td><td>20:00–23:30 对主力入口及落地发起连续小包探测</td><td>抖动幅度平缓收敛，连续十分钟不出现规律性丢包断片</td><td>在凌晨两点闲时截全绿图充当全天候稳定证明</td></tr><tr><td><strong>首字节响应耗时 (TTFB)</strong></td><td>连续开启技术文档页面、AI 对话框并检查控制台耗时</td><td>指令发出后页面与流式文本秒级起跑，体感干脆跟手</td><td>混用客户端 TCP 握手毫秒数当成整条网页加载时间</td></tr><tr><td><strong>4K 2160p60 起播拖拽</strong></td><td>锁定 2160p60 画质开启二倍速后随机拖动进度条三次</td><td>每次拖动可在两秒内重建缓冲且无降画质卡顿</td><td>未检查本地 2.4GHz Wi-Fi 或百兆网口瓶颈就归因节点</td></tr></tbody></table></div>'
+        },
+        {
+          id: 'sec-3',
+          h2: '三、跨境测速与稳态基准专题长文（8 篇）',
+          body: renderTechArticleCards(techByChannel.speed)
         }
       ]
     },
@@ -1620,9 +1675,9 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
     {
       path: '/articles/',
       breadcrumb: '精选评测动态流',
-      badge: '全站内容索引 · 32篇深度长文',
-      title: '机场精选评测网全站文章目录（32 篇独立长文 + 23 家品牌档案）',
-      description: '集中索引本站 20 篇核心基准研究（JX-01–JX-20）、12 篇专题深度长文（A-01–A-12）与 23 家机场品牌详情档案。',
+      badge: '全站内容索引 · 64篇深度长文',
+      title: '机场精选评测网全站文章目录（64 篇独立长文 + 23 家品牌档案）',
+      description: '集中索引本站 20 篇核心基准研究（JX-01–JX-20）、12 篇专题深度长文（A-01–A-12）、32 篇技术专题解析（IEPL/IPLC/VLESS/SPEED）与 23 家机场品牌详情档案。',
       sections: [
         {
           h2: '一、四大重点专题与选型战略深度长文（A-01 至 A-12）',
@@ -1637,7 +1692,20 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
             .join('')}</ul>`
         },
         {
-          h2: '三、23 家品牌独立档案快速索引（#01 至 #23）',
+          h2: '三、四大技术实验室专题深度长文（32 篇）',
+          body: `
+            <h3>IEPL 专线深度解析（IEPL-01 至 IEPL-08）</h3>
+            <ul>${techByChannel.iepl.map((a) => `<li><strong>${escapeHtml(a.id)}</strong> [<a href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a>] — ${escapeHtml(a.description)}</li>`).join('')}</ul>
+            <h3>IPLC 独享电路解析（IPLC-01 至 IPLC-08）</h3>
+            <ul>${techByChannel.iplc.map((a) => `<li><strong>${escapeHtml(a.id)}</strong> [<a href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a>] — ${escapeHtml(a.description)}</li>`).join('')}</ul>
+            <h3>VLESS 与 Reality 协议解析（VLESS-01 至 VLESS-08）</h3>
+            <ul>${techByChannel.vless.map((a) => `<li><strong>${escapeHtml(a.id)}</strong> [<a href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a>] — ${escapeHtml(a.description)}</li>`).join('')}</ul>
+            <h3>跨境测速与稳态基准（SPEED-01 至 SPEED-08）</h3>
+            <ul>${techByChannel.speed.map((a) => `<li><strong>${escapeHtml(a.id)}</strong> [<a href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a>] — ${escapeHtml(a.description)}</li>`).join('')}</ul>
+          `
+        },
+        {
+          h2: '四、23 家品牌独立档案快速索引（#01 至 #23）',
           body: `<ul>${brands
             .map((b) => `<li><strong>#${escapeHtml(b.displayCode)}</strong> <a href="${escapeHtml(b.detailUrl)}">${escapeHtml(b.name)}</a>（¥${escapeHtml(b.price)}/月起 · ${escapeHtml(b.routeDisplay)} · ${escapeHtml(b.protocol)}）</li>`)
             .join('')}</ul>`
@@ -1818,13 +1886,33 @@ async function loadAllArticles() {
     'benchmarks-11-15.json',
     'benchmarks-16-20.json',
     'special-budget-01-06.json',
-    'special-topics-07-12.json'
+    'special-topics-07-12.json',
+    'tech-iepl-01-04.json',
+    'tech-iepl-05-08.json',
+    'tech-iplc-01-04.json',
+    'tech-iplc-05-08.json',
+    'tech-vless-01-04.json',
+    'tech-vless-05-08.json',
+    'tech-speed-01-04.json',
+    'tech-speed-05-08.json'
   ];
   const groups = await Promise.all(files.map((f) => readJson(path.join(ARTICLES_DIR, f))));
   const all = groups.flat();
   const benchmarkArticles = all.filter((a) => a.id.startsWith('JX-'));
   const specialArticles = all.filter((a) => a.id.startsWith('A-'));
-  return { benchmarkArticles, specialArticles, allArticles: all };
+  const techByChannel = {
+    iepl: all.filter((a) => a.id.startsWith('IEPL-')),
+    iplc: all.filter((a) => a.id.startsWith('IPLC-')),
+    vless: all.filter((a) => a.id.startsWith('VLESS-')),
+    speed: all.filter((a) => a.id.startsWith('SPEED-'))
+  };
+  const techArticles = [
+    ...techByChannel.iepl,
+    ...techByChannel.iplc,
+    ...techByChannel.vless,
+    ...techByChannel.speed
+  ];
+  return { benchmarkArticles, specialArticles, techArticles, techByChannel, allArticles: all };
 }
 
 async function build() {
@@ -1834,7 +1922,7 @@ async function build() {
   const faqsByPath = await readJson(path.join(CONTENT_DIR, 'faqs.json'));
   const aiTools = await readJson(path.join(CONTENT_DIR, 'ai-tools.json'));
   const clients = await readJson(path.join(CONTENT_DIR, 'clients.json'));
-  const { benchmarkArticles, specialArticles, allArticles } = await loadAllArticles();
+  const { benchmarkArticles, specialArticles, techArticles, techByChannel, allArticles } = await loadAllArticles();
   const { publicBrands, serverRedirects } = await loadOrderedBrands();
 
   // Generate server-only redirect map module under functions/go/ (never copied into dist/)
@@ -2037,7 +2125,8 @@ function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
     specialArticles,
     faqsByPath,
     aiTools,
-    clients
+    clients,
+    techByChannel
   );
   for (const page of channelPages) {
     const crumbs = [
@@ -2187,6 +2276,65 @@ function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
     publicUrls.push(article.url);
   }
 
+  // 4.8 All 32 technical depth articles (/tech-lab/<channel>/<slug>/)
+  const TECH_CHANNEL_META = [
+    { prefix: 'IEPL-', key: 'iepl', label: 'IEPL 专线深度解析', url: '/tech-lab/iepl/' },
+    { prefix: 'IPLC-', key: 'iplc', label: 'IPLC 独享电路解析', url: '/tech-lab/iplc/' },
+    { prefix: 'VLESS-', key: 'vless', label: 'VLESS 与 Reality 协议解析', url: '/tech-lab/vless-reality/' },
+    { prefix: 'SPEED-', key: 'speed', label: '跨境测速与稳态基准', url: '/tech-lab/speed-stability/' }
+  ];
+  for (const article of techArticles) {
+    const channelMeta = TECH_CHANNEL_META.find((m) => article.id.startsWith(m.prefix)) || TECH_CHANNEL_META[0];
+    const channelList = techByChannel[channelMeta.key] || [];
+    const curIdx = channelList.findIndex((item) => item.id === article.id);
+    const sameChannelSiblings = [
+      channelList[(curIdx + 1) % channelList.length],
+      channelList[(curIdx + 2) % channelList.length]
+    ].filter(Boolean);
+    const otherChannelMeta = TECH_CHANNEL_META[(TECH_CHANNEL_META.indexOf(channelMeta) + 1) % TECH_CHANNEL_META.length];
+    const crossChannelItem = (techByChannel[otherChannelMeta.key] || [])[0];
+    const related = [...sameChannelSiblings, crossChannelItem].filter(Boolean);
+
+    const crumbs = [
+      { label: '首页', url: '/' },
+      { label: '传输与线路技术专题', url: '/tech-lab/' },
+      { label: channelMeta.label, url: channelMeta.url },
+      { label: article.id, url: article.url }
+    ];
+    const articleSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      inLanguage: 'zh-CN',
+      headline: article.title,
+      description: article.description,
+      image: `${site.domain}/assets/logo.svg`,
+      datePublished: article.updatedAt,
+      dateModified: article.updatedAt,
+      mainEntityOfPage: `${site.domain}${article.url}`,
+      author: { '@type': 'Organization', name: site.brandName },
+      publisher: {
+        '@type': 'Organization',
+        name: site.brandName,
+        url: `${site.domain}/`,
+        logo: { '@type': 'ImageObject', url: `${site.domain}/assets/logo.svg` }
+      }
+    };
+    const html = renderLayout({
+      site,
+      navigation,
+      currentPath: article.url,
+      title: `${article.title} - ${site.brandName}`,
+      description: article.description,
+      ogType: 'article',
+      breadcrumbs: crumbs,
+      jsonLd: [articleSchema, buildBreadcrumbSchema(site, crumbs), buildFaqSchema(article.faqs)],
+      rightRailHtml: buildArticleRightRail(article, related),
+      mainHtml: renderFullArticlePage(site, article, related)
+    });
+    await writeRouteHtml(article.url, html);
+    publicUrls.push(article.url);
+  }
+
   // 5. 404.html
   const notFoundHtml = renderLayout({
     site,
@@ -2286,7 +2434,7 @@ ${publicUrls
     await fs.copyFile(path.join(DIST_DIR, fileName), path.join(ROOT_DIR, fileName));
   }
 
-  console.log(`[build] 构建完成并已同步至项目根目录及 dist/: ${publicUrls.length} 个公开路由（含 ${allArticles.length} 篇完整长文、23 家品牌详情页与 47 页上下文右侧栏） + 404.html + robots.txt + sitemap.xml + _redirects`);
+  console.log(`[build] 构建完成并已同步至项目根目录及 dist/: ${publicUrls.length} 个公开路由（含 ${allArticles.length} 篇完整长文、23 家品牌详情页与 79 页上下文右侧栏） + 404.html + robots.txt + sitemap.xml + _redirects`);
 }
 
 build().catch((err) => {

@@ -270,6 +270,71 @@
 <p>在 20:00–23:30 晚高峰窗口下，脱离本地宽带运营商谈速度没有意义。应在同一台终端设备上关闭大流量后台同步后，连续记录单线程下载速度、持续 Ping 丢包率与长连接保活状态。</p><p>关联长文：<a href="/benchmarks/bandwidth-speed-and-single-thread-test/">机场测速图怎么看才不被误导？（JX-12）</a> · <a href="/benchmarks/stable-airport-peak-hour-audit/">什么是真正意义上的稳定机场？（JX-03）</a></p>
 <h2 id="sec-2">二、四项核心客观测速与稳态评价指标</h2>
 <div class="table-wrap"><table><thead><tr><th>评测指标</th><th>自测建议操作方式</th><th>合格与理想观察重点</th><th>常见误判陷阱</th></tr></thead><tbody><tr><td><strong>单线程持续下载速率</strong></td><td>晚九点用浏览器原生单流拉取 200MB 以上海外开源镜像包</td><td>观察前 30 秒能否稳步维持在 20–80 Mbps 且不骤降至零</td><td>仅看 16 并发测速跑满带宽，却忽略单流剧烈波动</td></tr><tr><td><strong>晚高峰抖动与丢包率</strong></td><td>20:00–23:30 对主力入口及落地发起连续小包探测</td><td>抖动幅度平缓收敛，连续十分钟不出现规律性丢包断片</td><td>在凌晨两点闲时截全绿图充当全天候稳定证明</td></tr><tr><td><strong>首字节响应耗时 (TTFB)</strong></td><td>连续开启技术文档页面、AI 对话框并检查控制台耗时</td><td>指令发出后页面与流式文本秒级起跑，体感干脆跟手</td><td>混用客户端 TCP 握手毫秒数当成整条网页加载时间</td></tr><tr><td><strong>4K 2160p60 起播拖拽</strong></td><td>锁定 2160p60 画质开启二倍速后随机拖动进度条三次</td><td>每次拖动可在两秒内重建缓冲且无降画质卡顿</td><td>未检查本地 2.4GHz Wi-Fi 或百兆网口瓶颈就归因节点</td></tr></tbody></table></div>
+<h2 id="sec-3">三、跨境测速与稳态基准专题长文（8 篇）</h2>
+<div class="grid-2"><article class="card">
+        <span class="badge badge-neutral">SPEED-01 · 跨境测速与稳态基准</span>
+        <h3><a href="/tech-lab/speed-stability/how-to-test-cross-border-network-speed/">跨境网络测速怎么测？排除误差的完整本地测试流程指南</a></h3>
+        <p>手把手教你在本地家庭或办公宽带环境下建立标准、去干扰的跨境测速流程，覆盖环境净场校准、真实 204 响应测试、单流下载测法与 4K 起播实战检验。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/speed-stability/how-to-test-cross-border-network-speed/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">SPEED-02 · 跨境测速与稳态基准</span>
+        <h3><a href="/tech-lab/speed-stability/latency-jitter-packet-loss-explained/">网络延迟、抖动、丢包率分别是什么意思？三大指标的体感影响</a></h3>
+        <p>用生活化传输模型讲清 Latency（延迟）、Jitter（抖动）与 Packet Loss（丢包率）各自对应的通信物理现象及它们对网页渲染、远程 SSH、AI 对话与在线影音的真实打击点。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/speed-stability/latency-jitter-packet-loss-explained/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">SPEED-03 · 跨境测速与稳态基准</span>
+        <h3><a href="/tech-lab/speed-stability/fast-download-but-laggy-experience/">下载速度很快，为什么实际使用仍然卡顿？单流、DNS与首字节拆解</a></h3>
+        <p>深度拆解明明跑分几百兆下载飞快、一开网页和看图却转半天的反常怪象，锁定并发跑分掩盖单流阻塞、DNS 解析慢与 TLS 首字节建连延迟等五大黑手。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/speed-stability/fast-download-but-laggy-experience/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">SPEED-04 · 跨境测速与稳态基准</span>
+        <h3><a href="/tech-lab/speed-stability/peak-hour-congestion-diagnosis/">晚高峰网络拥堵如何判断和排查？区分本地宽带与跨境节点瓶颈</a></h3>
+        <p>给出晚间 20:00–23:30 网速滑坡时的五步分层归因法，精准判断卡顿究竟源自小区宽带出网、国内中转入口、跨境隧道超卖还是目标站自身过载。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/speed-stability/peak-hour-congestion-diagnosis/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">SPEED-05 · 跨境测速与稳态基准</span>
+        <h3><a href="/tech-lab/speed-stability/24-hour-network-stability-testing/">如何进行24小时网络稳定性测试？分时段采样与数据记录方案</a></h3>
+        <p>阐述如何建立一套省流量、不触发限流风控且科学反映全天起伏规律的 24 小时网络稳定性自测方案，提供时段划分表、指标记录矩阵及数据解读红线。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/speed-stability/24-hour-network-stability-testing/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">SPEED-06 · 跨境测速与稳态基准</span>
+        <h3><a href="/tech-lab/speed-stability/tcp-udp-http-speedtest-differences/">TCP、UDP与HTTP测速有什么区别？协议层测试适用边界解析</a></h3>
+        <p>逐层剖析客户端常见的 Ping（ICMP）、TCPing、UDP 连通测与 HTTP/URL 测速分别测试到的网络段范围与盲区，避免被片面协议数值带偏判断。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/speed-stability/tcp-udp-http-speedtest-differences/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">SPEED-07 · 跨境测速与稳态基准</span>
+        <h3><a href="/tech-lab/speed-stability/detecting-cross-border-routing-anomalies/">如何判断跨境线路是否存在路由异常？绕路、回程劣化与漂移识别</a></h3>
+        <p>拆解跨境网络最容易出现的三类隐蔽路由异常——去程绕欧美、非对称回程劣化以及晚高峰入口动态漂移，给出清晰的实操辨识线索与应对手段。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/speed-stability/detecting-cross-border-routing-anomalies/">阅读完整深度解析</a>
+        </div>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">SPEED-08 · 跨境测速与稳态基准</span>
+        <h3><a href="/tech-lab/speed-stability/long-term-airport-stability-benchmark-standard/">如何建立机场线路长期稳定性评测标准？可复核指标与周期权重</a></h3>
+        <p>完整公开一套剔除营销水分、强调跨周期连续可复核客观采样权重的机场线路长期评测基准框架，帮助读者分辨真正可靠的长期主力选择。</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="/tech-lab/speed-stability/long-term-airport-stability-benchmark-standard/">阅读完整深度解析</a>
+        </div>
+      </article></div>
     </article>
     
   
@@ -280,6 +345,7 @@
       <ul class="rail-list">
         <li><a href="#sec-1">一、建立可复现的本地自测流程</a></li>
         <li><a href="#sec-2">二、四项核心客观测速与稳态评价指标</a></li>
+        <li><a href="#sec-3">三、跨境测速与稳态基准专题长文（8 篇）</a></li>
       </ul>
     </section>
 <section class="rail-card rail-card-jade">
@@ -310,9 +376,9 @@
 <section class="rail-card">
       <h3>关联技术文章</h3>
       <ul class="rail-list">
-        <li><a href="/benchmarks/bandwidth-speed-and-single-thread-test/">机场测速图怎么看才不被误导（JX-12）</a></li>
-        <li><a href="/benchmarks/stable-airport-peak-hour-audit/">晚高峰 20:00–23:30 连续性拆解（JX-03）</a></li>
-        <li><a href="/articles/fast-and-stable-proxy-2027-selection/">2027 高速稳定梯子筛查法（A-07）</a></li>
+        <li><a href="/tech-lab/speed-stability/how-to-test-cross-border-network-speed/">跨境网络完整本地测试流程（SPEED-01）</a></li>
+        <li><a href="/tech-lab/speed-stability/peak-hour-congestion-diagnosis/">晚高峰拥堵分层排查法（SPEED-04）</a></li>
+        <li><a href="/tech-lab/speed-stability/long-term-airport-stability-benchmark-standard/">建立长期稳定性评测基准标准（SPEED-08）</a></li>
       </ul>
     </section>
         </aside>

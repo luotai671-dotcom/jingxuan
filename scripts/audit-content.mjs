@@ -57,7 +57,15 @@ export async function runContentAudit() {
     'benchmarks-11-15.json',
     'benchmarks-16-20.json',
     'special-budget-01-06.json',
-    'special-topics-07-12.json'
+    'special-topics-07-12.json',
+    'tech-iepl-01-04.json',
+    'tech-iepl-05-08.json',
+    'tech-iplc-01-04.json',
+    'tech-iplc-05-08.json',
+    'tech-vless-01-04.json',
+    'tech-vless-05-08.json',
+    'tech-speed-01-04.json',
+    'tech-speed-05-08.json'
   ];
 
   const articles = (
@@ -72,8 +80,8 @@ export async function runContentAudit() {
   const brandFaqs = await readJson(path.join(SRC_DATA_DIR, 'brand-faqs.json'));
 
   // 1. Article count & word count check
-  if (articles.length < 30) {
-    errors.push(`Expected >= 30 standalone articles, got ${articles.length}`);
+  if (articles.length < 64) {
+    errors.push(`Expected >= 64 standalone articles, got ${articles.length}`);
   }
 
   const titleSet = new Set();
@@ -147,6 +155,15 @@ export async function runContentAudit() {
   if (oneYuanCount < 2) errors.push(`一元机场 articles < 2 (got ${oneYuanCount})`);
   if (oneCentCount < 2) errors.push(`一分机场 articles < 2 (got ${oneCentCount})`);
   if (cheapCount < 2) errors.push(`便宜机场 articles < 2 (got ${cheapCount})`);
+
+  const ieplCount = articles.filter((a) => a.id.startsWith('IEPL-')).length;
+  const iplcCount = articles.filter((a) => a.id.startsWith('IPLC-')).length;
+  const vlessCount = articles.filter((a) => a.id.startsWith('VLESS-')).length;
+  const speedCount = articles.filter((a) => a.id.startsWith('SPEED-')).length;
+  if (ieplCount < 8) errors.push(`IEPL tech articles < 8 (got ${ieplCount})`);
+  if (iplcCount < 8) errors.push(`IPLC tech articles < 8 (got ${iplcCount})`);
+  if (vlessCount < 8) errors.push(`VLESS tech articles < 8 (got ${vlessCount})`);
+  if (speedCount < 8) errors.push(`SPEED tech articles < 8 (got ${speedCount})`);
 
   // 3. Homepage 20 core questions x 3 subsections check
   if (questions.length !== 20) errors.push(`Expected 20 homepage questions, got ${questions.length}`);
@@ -311,7 +328,8 @@ export async function runContentAudit() {
       maxClosingSim: Number(maxClosingSim.toFixed(3)),
       maxFaqSim: Number(maxFaqSim.toFixed(3)),
       maxBrandSim: Number(maxBrandSim.toFixed(3)),
-      budgetTopicCounts: { freeCount, oneYuanCount, oneCentCount, cheapCount }
+      budgetTopicCounts: { freeCount, oneYuanCount, oneCentCount, cheapCount },
+      techTrackCounts: { ieplCount, iplcCount, vlessCount, speedCount }
     }
   };
 }
