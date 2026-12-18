@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JichangJingxuanBrandProfile",
+  "description": "机场精选评测网 23 家机场品牌客观档案数据结构（遵守永久规范四客观化展示与规范五服务端 302 分离）",
+  "type": "object",
+  "required": [
+    "slug",
+    "name",
+    "startingPriceCny",
+    "billingCycles",
+    "lineArchitecture",
+    "protocols",
+    "serviceFeatures",
+    "recommendedScenarios",
+    "verifiedPros",
+    "verifiedCons",
+    "detailUrl",
+    "goRoute",
+    "commercialDisclosure",
+    "dataStatus"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "startingPriceCny": { "type": "number", "minimum": 0 },
+    "billingCycles": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "lineArchitecture": { "type": "string", "minLength": 2 },
+    "protocols": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "serviceFeatures": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "recommendedScenarios": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "verifiedPros": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "verifiedCons": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "detailUrl": { "type": "string", "pattern": "^/brands/[a-z0-9-]+/$" },
+    "goRoute": { "type": "string", "pattern": "^/go/[a-z0-9-]+$" },
+    "commercialDisclosure": { "type": "string", "minLength": 4 },
+    "dataStatus": { "type": "string", "enum": ["verified", "pending_stage2"] },
+    "updatedAt": { "type": "string" }
+  }
+}

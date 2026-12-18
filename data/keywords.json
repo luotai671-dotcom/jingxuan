@@ -1,0 +1,216 @@
+{
+  "site": "https://jichangjingxuan.homes",
+  "brand": "机场精选评测网",
+  "updatedAt": "2026-12-18",
+  "levels": {
+    "tier1_head": [
+      {
+        "keyword": "机场推荐",
+        "intent": "commercial / comparison",
+        "targetUrl": "/",
+        "secondaryUrls": ["/reviews/", "/rankings/"],
+        "h1Focus": "2027 独立机场推荐与 23 家实测基准汇总"
+      },
+      {
+        "keyword": "2027机场推荐",
+        "intent": "commercial / comparison",
+        "targetUrl": "/reviews/",
+        "secondaryUrls": ["/", "/benchmarks/2027-benchmark-scoring-framework/"],
+        "h1Focus": "2027 年机场综合评鉴：晚高峰稳态、协议与性价比核验"
+      },
+      {
+        "keyword": "机场评测",
+        "intent": "informational / comparison",
+        "targetUrl": "/directory/",
+        "secondaryUrls": ["/reviews/", "/benchmarks/2027-benchmark-scoring-framework/"],
+        "h1Focus": "23 家机场品牌独立评测档案与透明评分体系"
+      },
+      {
+        "keyword": "机场排行",
+        "intent": "comparison",
+        "targetUrl": "/rankings/",
+        "secondaryUrls": ["/reviews/", "/directory/"],
+        "h1Focus": "独立机场排行与多维度客观对比表"
+      },
+      {
+        "keyword": "机场排名",
+        "intent": "comparison",
+        "targetUrl": "/rankings/",
+        "secondaryUrls": ["/reviews/", "/pricing-guide/"],
+        "h1Focus": "基于实测口径的 2027 机场综合排名参照"
+      },
+      {
+        "keyword": "梯子推荐",
+        "intent": "commercial / informational",
+        "targetUrl": "/benchmarks/reliable-proxy-selection-for-beginners/",
+        "secondaryUrls": ["/", "/reviews/"],
+        "h1Focus": "2027 好用梯子推荐与新手首次选型避雷手册"
+      },
+      {
+        "keyword": "2027梯子推荐",
+        "intent": "commercial / comparison",
+        "targetUrl": "/reviews/",
+        "secondaryUrls": ["/benchmarks/reliable-proxy-selection-for-beginners/", "/"],
+        "h1Focus": "2027 梯子推荐与主流专线/中转服务分层评鉴"
+      }
+    ],
+    "tier2_category": [
+      {
+        "keyword": "好用梯子推荐",
+        "intent": "commercial / tutorial",
+        "targetUrl": "/benchmarks/reliable-proxy-selection-for-beginners/",
+        "secondaryUrls": ["/clients/", "/reviews/"],
+        "h1Focus": "好用梯子选购标准：晚高峰稳态与多端兼容实测"
+      },
+      {
+        "keyword": "便宜梯子推荐",
+        "intent": "commercial / comparison",
+        "targetUrl": "/budget-tiers/cheap/",
+        "secondaryUrls": ["/pricing-guide/", "/benchmarks/budget-airport-price-per-gb-model/"],
+        "h1Focus": "高性价比便宜梯子筛选与真实流量单价核算"
+      },
+      {
+        "keyword": "便宜机场",
+        "intent": "commercial / comparison",
+        "targetUrl": "/budget-tiers/cheap/",
+        "secondaryUrls": ["/budget-tiers/", "/pricing-guide/"],
+        "h1Focus": "便宜机场 8–15 元档位拆解与倍率陷阱规避"
+      },
+      {
+        "keyword": "免费机场",
+        "intent": "informational / comparison",
+        "targetUrl": "/budget-tiers/free/",
+        "secondaryUrls": ["/benchmarks/free-airport-security-and-limits/", "/budget-tiers/"],
+        "h1Focus": "免费机场客观边界分析：可用率限制与隐私安全提示"
+      },
+      {
+        "keyword": "一元机场",
+        "intent": "commercial / informational",
+        "targetUrl": "/budget-tiers/one-yuan/",
+        "secondaryUrls": ["/benchmarks/one-yuan-one-cent-trial-guide/", "/budget-tiers/"],
+        "h1Focus": "一元机场试错实务：限速阈值、流量倍率与续费差异"
+      },
+      {
+        "keyword": "一分机场",
+        "intent": "informational / commercial",
+        "targetUrl": "/budget-tiers/one-cent/",
+        "secondaryUrls": ["/benchmarks/one-yuan-one-cent-trial-guide/", "/budget-tiers/"],
+        "h1Focus": "一分机场体验活动核验：风控门槛与正价落差排查"
+      },
+      {
+        "keyword": "稳定机场",
+        "intent": "commercial / comparison",
+        "targetUrl": "/benchmarks/stable-airport-peak-hour-audit/",
+        "secondaryUrls": ["/tech-lab/speed-stability/", "/rankings/"],
+        "h1Focus": "稳定机场认定标准：20:00–23:30 跨网连续性审计"
+      },
+      {
+        "keyword": "专线机场",
+        "intent": "commercial / informational",
+        "targetUrl": "/benchmarks/dedicated-line-airport-identification/",
+        "secondaryUrls": ["/tech-lab/iepl/", "/tech-lab/iplc/"],
+        "h1Focus": "专线机场真伪辨别：IEPL 与 IPLC 内网通道架构详解"
+      },
+      {
+        "keyword": "机场价格对比",
+        "intent": "comparison",
+        "targetUrl": "/pricing-guide/",
+        "secondaryUrls": ["/benchmarks/budget-airport-price-per-gb-model/", "/directory/"],
+        "h1Focus": "2027 机场套餐定价标尺与三档价格对比模型"
+      }
+    ],
+    "tier3_longtail_and_brand": [
+      {
+        "keyword": "IEPL专线机场原理与延迟表现",
+        "intent": "informational",
+        "targetUrl": "/tech-lab/iepl/",
+        "secondaryUrls": ["/benchmarks/iepl-layer2-sla-and-peering/"],
+        "h1Focus": "IEPL 专线深度解析与端到端抖动抑制"
+      },
+      {
+        "keyword": "IPLC专线与IEPL区别及溢价评估",
+        "intent": "informational",
+        "targetUrl": "/tech-lab/iplc/",
+        "secondaryUrls": ["/benchmarks/iplc-private-circuit-scenarios/"],
+        "h1Focus": "IPLC 独享电路适用场景与性价比临界点"
+      },
+      {
+        "keyword": "VLESS加Reality防探测配置与客户端兼容",
+        "intent": "informational / tutorial",
+        "targetUrl": "/tech-lab/vless-reality/",
+        "secondaryUrls": ["/benchmarks/vless-reality-deployment-audit/"],
+        "h1Focus": "VLESS 与 Reality 协议握手机制与内核版本要求"
+      },
+      {
+        "keyword": "ChatGPT与Claude纯净IP解锁节点选择",
+        "intent": "informational / tutorial",
+        "targetUrl": "/ai-directory/",
+        "secondaryUrls": ["/benchmarks/streaming-4k-and-ai-unlock-check/"],
+        "h1Focus": "主流 AI 平台访问环境要求与节点分流策略"
+      },
+      {
+        "keyword": "DNS泄漏检测与Fake-IP分流教程",
+        "intent": "tutorial",
+        "targetUrl": "/tools/diagnostics/",
+        "secondaryUrls": ["/benchmarks/split-routing-and-dns-leak-defense/"],
+        "h1Focus": "网络连通诊断与 DNS 防泄漏验证步骤"
+      },
+      {
+        "keyword": "Windows机场客户端TUN模式与WSL2设置",
+        "intent": "tutorial",
+        "targetUrl": "/clients/windows/",
+        "secondaryUrls": ["/benchmarks/windows-client-tun-and-terminal-setup/"],
+        "h1Focus": "Windows 代理软件实操配置指南"
+      },
+      {
+        "keyword": "macOS Apple Silicon机场客户端休眠重连优化",
+        "intent": "tutorial",
+        "targetUrl": "/clients/macos/",
+        "secondaryUrls": ["/benchmarks/macos-apple-silicon-client-tuning/"],
+        "h1Focus": "macOS 客户端配置与终端代理联动"
+      },
+      {
+        "keyword": "Linux sing-box与systemd透明代理部署",
+        "intent": "tutorial",
+        "targetUrl": "/clients/linux/",
+        "secondaryUrls": ["/benchmarks/linux-cli-and-transparent-proxy/"],
+        "h1Focus": "Linux 桌面与命令行代理实操"
+      },
+      {
+        "keyword": "iOS Shadowrocket Stash规则精简省电配置",
+        "intent": "tutorial",
+        "targetUrl": "/clients/ios/",
+        "secondaryUrls": ["/benchmarks/ios-ipados-client-and-rule-optimization/"],
+        "h1Focus": "iOS 客户端与规则瘦身配置"
+      },
+      {
+        "keyword": "Android分应用代理与国产手机防杀后台",
+        "intent": "tutorial",
+        "targetUrl": "/clients/android/",
+        "secondaryUrls": ["/benchmarks/android-per-app-routing-and-keepalive/"],
+        "h1Focus": "Android 手机代理与后台保活指南"
+      },
+      {
+        "keyword": "iPadOS平板机场客户端与多任务分流",
+        "intent": "tutorial",
+        "targetUrl": "/clients/ipados/",
+        "secondaryUrls": ["/benchmarks/ios-ipados-client-and-rule-optimization/"],
+        "h1Focus": "iPadOS 平板客户端配置与热点边界"
+      },
+      {
+        "keyword": "闪电鼠机场评测 / 闪电鼠套餐 / 闪电鼠线路 / 闪电鼠官网直达",
+        "intent": "navigational / commercial",
+        "targetUrl": "/featured/shandianshu/",
+        "secondaryUrls": ["/directory/"],
+        "h1Focus": "主推品牌专题：闪电鼠档案、透明披露与 Stage 2 实测入口"
+      },
+      {
+        "keyword": "<品牌名>机场评测 / <品牌名>优惠码 / <品牌名>怎么样（23家品牌长尾模板）",
+        "intent": "navigational / informational",
+        "targetUrl": "/directory/",
+        "secondaryUrls": ["/brands/<slug>/ (Stage 2 接入)"],
+        "h1Focus": "23 家品牌独立评测档案标准模板（客观展示价格、架构、协议、优缺点）"
+      }
+    ]
+  }
+}

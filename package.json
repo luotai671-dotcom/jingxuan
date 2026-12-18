@@ -1,0 +1,12 @@
+{
+  "name": "jichangjingxuan-homes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "机场精选评测网 (https://jichangjingxuan.homes) — 独立机场评测与跨境网络技术内容平台",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node server/preview-server.mjs",
+    "audit": "node scripts/audit.mjs"
+  }
+}

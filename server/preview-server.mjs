@@ -1,0 +1,164 @@
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon'
+};
+
+const SECURITY_NO_CACHE_HEADERS = {
+  'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+  'Referrer-Policy': 'no-referrer',
+  'X-Robots-Tag': 'noindex, nofollow'
+};
+
+export function loadDefaultRedirects() {
+  const localPath = path.join(__dirname, 'redirects.local.json');
+  const templatePath = path.join(__dirname, 'redirects.template.json');
+  const targetPath = existsSync(localPath) ? localPath : templatePath;
+  if (!existsSync(targetPath)) return {};
+  try {
+    const parsed = JSON.parse(readFileSync(targetPath, 'utf8'));
+    delete parsed._notice;
+    return parsed;
+  } catch {
+    return {};
+  }
+}
+
+export function resolveRedirectUrl(targetUrl, requestSearchParams) {
+  const dest = new URL(targetUrl);
+  for (const [key, value] of requestSearchParams.entries()) {
+    if (!dest.searchParams.has(key)) {
+      dest.searchParams.append(key, value);
+    }
+  }
+  return dest.toString();
+}
+
+export function createPreviewServer({
+  distDir = path.join(ROOT_DIR, 'dist'),
+  redirectsMap = loadDefaultRedirects()
+} = {}) {
+  const resolvedDist = path.resolve(distDir);
+
+  return http.createServer(async (req, res) => {
+    try {
+      const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
+      const pathname = decodeURIComponent(reqUrl.pathname);
+
+      // 1. Server-side 302 redirect endpoint (/go/<slug>)
+      if (pathname.startsWith('/go/')) {
+        const slug = pathname.slice('/go/'.length).replace(/\/+$/, '');
+        const entry = slug ? redirectsMap[slug] : null;
+        if (!entry) {
+          res.writeHead(404, {
+            'Content-Type': 'text/plain; charset=utf-8',
+            ...SECURITY_NO_CACHE_HEADERS
+          });
+          res.end('Redirect slug not found');
+          return;
+        }
+        if (!entry.target || !/^https?:\/\//i.test(entry.target)) {
+          res.writeHead(503, {
+            'Content-Type': 'text/plain; charset=utf-8',
+            ...SECURITY_NO_CACHE_HEADERS
+          });
+          res.end(`Stage 2 configuration pending for /go/${slug}`);
+          return;
+        }
+        const location = resolveRedirectUrl(entry.target, reqUrl.searchParams);
+        res.writeHead(302, {
+          Location: location,
+          ...SECURITY_NO_CACHE_HEADERS
+        });
+        res.end();
+        return;
+      }
+
+      // 2. Prevent path traversal outside distDir
+      const normalized = path.posix.normalize(pathname);
+      if (normalized.includes('..')) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Forbidden');
+        return;
+      }
+
+      const relPath = normalized.replace(/^\/+/, '');
+      let candidate = path.join(resolvedDist, relPath);
+
+      let stat = null;
+      try {
+        stat = await fs.stat(candidate);
+      } catch {
+        stat = null;
+      }
+
+      if (stat && stat.isDirectory()) {
+        candidate = path.join(candidate, 'index.html');
+        try {
+          stat = await fs.stat(candidate);
+        } catch {
+          stat = null;
+        }
+      } else if (!stat && !path.extname(candidate)) {
+        const dirIndex = path.join(resolvedDist, relPath, 'index.html');
+        try {
+          stat = await fs.stat(dirIndex);
+          candidate = dirIndex;
+        } catch {
+          stat = null;
+        }
+      }
+
+      if (stat && stat.isFile()) {
+        const ext = path.extname(candidate).toLowerCase();
+        const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+        const body = await fs.readFile(candidate);
+        res.writeHead(200, { 'Content-Type': contentType });
+        res.end(body);
+        return;
+      }
+
+      // 3. Custom 404 page
+      const notFoundPath = path.join(resolvedDist, '404.html');
+      if (existsSync(notFoundPath)) {
+        const body = await fs.readFile(notFoundPath);
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.end(body);
+        return;
+      }
+
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('404 Not Found');
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end(`Server error: ${err.message}`);
+    }
+  });
+}
+
+// Run standalone when invoked directly (`node server/preview-server.mjs`)
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const port = Number(process.env.PORT || 4173);
+  const server = createPreviewServer();
+  server.listen(port, '127.0.0.1', () => {
+    console.log(`[preview] 机场精选评测网 HTTP 预览服务器已启动: http://127.0.0.1:${port}/`);
+  });
+}

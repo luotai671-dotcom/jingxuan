@@ -1,0 +1,8 @@
+{
+  "_notice": "服务端私有跳转映射模板（绝不可打包进 dist/ 或暴露至前端）。Stage 2 请复制为 server/redirects.local.json 或在部署平台环境变量 REDIRECT_MAP_JSON 中填入真实目标地址与邀请码。",
+  "shandianshu": {
+    "target": "",
+    "status": "pending_stage2",
+    "note": "闪电鼠主推品牌服务端 302 占位槽位（Stage 2 接入真实官网与原始邀请码参数）"
+  }
+}

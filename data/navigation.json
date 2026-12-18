@@ -1,0 +1,107 @@
+{
+  "groups": [
+    {
+      "id": "overview",
+      "title": "精选评鉴总览",
+      "icon": "compass-grid",
+      "defaultOpen": true,
+      "items": [
+        { "title": "精选评测首页", "url": "/", "icon": "home-prism" },
+        { "title": "23家品牌评测名录", "url": "/directory/", "icon": "directory-cards" },
+        { "title": "2027 机场综合评鉴", "url": "/reviews/", "icon": "review-medal" },
+        { "title": "套餐定价与性价比标尺", "url": "/pricing-guide/", "icon": "scale-balance" },
+        { "title": "免费、一元与高性价比专刊", "url": "/budget-tiers/", "icon": "tier-coin" }
+      ]
+    },
+    {
+      "id": "tech",
+      "title": "专线架构与协议实验室",
+      "icon": "circuit-node",
+      "defaultOpen": true,
+      "items": [
+        { "title": "传输与线路技术专题", "url": "/tech-lab/", "icon": "lab-flask" },
+        { "title": "IEPL 专线深度解析", "url": "/tech-lab/iepl/", "icon": "cable-iepl" },
+        { "title": "IPLC 独享电路解析", "url": "/tech-lab/iplc/", "icon": "cable-iplc" },
+        { "title": "VLESS 与 Reality 协议解析", "url": "/tech-lab/vless-reality/", "icon": "shield-key" },
+        { "title": "跨境测速与稳态基准", "url": "/tech-lab/speed-stability/", "icon": "pulse-wave" }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "实测工具与 AI 资源",
+      "icon": "toolbox-cube",
+      "defaultOpen": false,
+      "items": [
+        { "title": "网络连通与链路诊断箱", "url": "/tools/diagnostics/", "icon": "radar-probe" },
+        { "title": "主流 AI 平台与工具导航", "url": "/ai-directory/", "icon": "spark-grid" }
+      ]
+    },
+    {
+      "id": "clients",
+      "title": "六端客户端配置实操",
+      "icon": "devices-stack",
+      "defaultOpen": false,
+      "items": [
+        { "title": "多端代理软件总览", "url": "/clients/", "icon": "layers-apps" },
+        { "title": "Windows 配置实操", "url": "/clients/windows/", "icon": "os-windows" },
+        { "title": "macOS 配置实操", "url": "/clients/macos/", "icon": "os-macos" },
+        { "title": "Linux 配置实操", "url": "/clients/linux/", "icon": "os-linux" },
+        { "title": "iOS 配置实操", "url": "/clients/ios/", "icon": "os-ios" },
+        { "title": "Android 配置实操", "url": "/clients/android/", "icon": "os-android" },
+        { "title": "iPadOS 配置实操", "url": "/clients/ipados/", "icon": "os-ipados" }
+      ]
+    },
+    {
+      "id": "editorial",
+      "title": "评测动态与透明准则",
+      "icon": "doc-check",
+      "defaultOpen": false,
+      "items": [
+        { "title": "精选评测动态流", "url": "/articles/", "icon": "feed-stream" },
+        { "title": "关于精选网与评测准则", "url": "/about/", "icon": "info-badge" }
+      ]
+    }
+  ],
+  "footerGroups": [
+    {
+      "title": "精选频道",
+      "links": [
+        { "title": "精选评测首页", "url": "/" },
+        { "title": "23家品牌评测名录", "url": "/directory/" },
+        { "title": "2027 机场综合评鉴", "url": "/reviews/" },
+        { "title": "独立评测排行对比", "url": "/rankings/" },
+        { "title": "主推品牌专题（闪电鼠）", "url": "/featured/shandianshu/" }
+      ]
+    },
+    {
+      "title": "技术与工具",
+      "links": [
+        { "title": "IEPL 专线深度解析", "url": "/tech-lab/iepl/" },
+        { "title": "IPLC 独享电路解析", "url": "/tech-lab/iplc/" },
+        { "title": "VLESS 与 Reality 协议解析", "url": "/tech-lab/vless-reality/" },
+        { "title": "网络连通与链路诊断箱", "url": "/tools/diagnostics/" },
+        { "title": "主流 AI 平台与工具导航", "url": "/ai-directory/" }
+      ]
+    },
+    {
+      "title": "客户端教程",
+      "links": [
+        { "title": "Windows 配置实操", "url": "/clients/windows/" },
+        { "title": "macOS 配置实操", "url": "/clients/macos/" },
+        { "title": "Linux 配置实操", "url": "/clients/linux/" },
+        { "title": "iOS / iPadOS 配置实操", "url": "/clients/ios/" },
+        { "title": "Android 配置实操", "url": "/clients/android/" }
+      ]
+    },
+    {
+      "title": "合规与透明声明",
+      "links": [
+        { "title": "关于精选网与评测准则", "url": "/about/" },
+        { "title": "常见问题 FAQ", "url": "/faq/" },
+        { "title": "商业合作与推广披露", "url": "/legal/disclosure/" },
+        { "title": "隐私保护政策", "url": "/legal/privacy/" },
+        { "title": "免责声明", "url": "/legal/disclaimer/" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "navRoutes": [
+    { "path": "/", "title": "精选评测首页", "type": "home", "group": "overview" },
+    { "path": "/directory/", "title": "23家品牌评测名录", "type": "channel", "group": "overview" },
+    { "path": "/reviews/", "title": "2027 机场综合评鉴", "type": "channel", "group": "overview" },
+    { "path": "/pricing-guide/", "title": "套餐定价与性价比标尺", "type": "channel", "group": "overview" },
+    { "path": "/budget-tiers/", "title": "免费、一元与高性价比专刊", "type": "channel", "group": "overview" },
+    { "path": "/tech-lab/", "title": "传输与线路技术专题", "type": "channel", "group": "tech" },
+    { "path": "/tech-lab/iepl/", "title": "IEPL 专线深度解析", "type": "tech", "group": "tech" },
+    { "path": "/tech-lab/iplc/", "title": "IPLC 独享电路解析", "type": "tech", "group": "tech" },
+    { "path": "/tech-lab/vless-reality/", "title": "VLESS 与 Reality 协议解析", "type": "tech", "group": "tech" },
+    { "path": "/tech-lab/speed-stability/", "title": "跨境测速与稳态基准", "type": "tech", "group": "tech" },
+    { "path": "/tools/diagnostics/", "title": "网络连通与链路诊断箱", "type": "tool", "group": "tools" },
+    { "path": "/ai-directory/", "title": "主流 AI 平台与工具导航", "type": "tool", "group": "tools" },
+    { "path": "/clients/", "title": "多端代理软件总览", "type": "client", "group": "clients" },
+    { "path": "/clients/windows/", "title": "Windows 配置实操", "type": "client", "group": "clients" },
+    { "path": "/clients/macos/", "title": "macOS 配置实操", "urlHint": "Apple Silicon / macOS", "type": "client", "group": "clients" },
+    { "path": "/clients/linux/", "title": "Linux 配置实操", "type": "client", "group": "clients" },
+    { "path": "/clients/ios/", "title": "iOS 配置实操", "type": "client", "group": "clients" },
+    { "path": "/clients/android/", "title": "Android 配置实操", "type": "client", "group": "clients" },
+    { "path": "/clients/ipados/", "title": "iPadOS 配置实操", "type": "client", "group": "clients" },
+    { "path": "/articles/", "title": "精选评测动态流", "type": "editorial", "group": "editorial" },
+    { "path": "/about/", "title": "关于精选网与评测准则", "type": "editorial", "group": "editorial" }
+  ],
+  "topicAndLegalRoutes": [
+    { "path": "/rankings/", "title": "独立机场排行与多维对比", "type": "topic" },
+    { "path": "/featured/shandianshu/", "title": "主推品牌专题：闪电鼠档案与实测框架", "type": "topic" },
+    { "path": "/budget-tiers/free/", "title": "免费机场专题：风险边界与替代建议", "type": "topic" },
+    { "path": "/budget-tiers/one-yuan/", "title": "一元机场专题：低价试错与续费核验", "type": "topic" },
+    { "path": "/budget-tiers/one-cent/", "title": "一分机场专题：活动真实性与风控门槛", "type": "topic" },
+    { "path": "/budget-tiers/cheap/", "title": "便宜机场专题：高性价比套餐筛选法", "type": "topic" },
+    { "path": "/faq/", "title": "机场选购与使用常见问题 FAQ", "type": "topic" },
+    { "path": "/legal/disclosure/", "title": "商业合作与推广披露说明", "type": "legal" },
+    { "path": "/legal/privacy/", "title": "隐私保护政策", "type": "legal" },
+    { "path": "/legal/disclaimer/", "title": "内容免责声明", "type": "legal" }
+  ],
+  "benchmarkPattern": "/benchmarks/<slug>/",
+  "dynamicStage2Patterns": [
+    "/brands/<slug>/ (23家品牌独立详情页，Stage 2 接入完整实测数据)",
+    "/go/<slug> (服务端 HTTP 302 无感直达路由，不生成静态 HTML)"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "brandName": "机场精选评测网",
+  "englishBrand": "JICHANG JINGXUAN",
+  "domain": "https://jichangjingxuan.homes",
+  "hostname": "jichangjingxuan.homes",
+  "tagline": "独立机场评测与跨境网络技术研究平台",
+  "description": "机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。",
+  "updatedAt": "2026-12-18",
+  "yearLabel": "2027",
+  "visualTheme": {
+    "name": "Porcelain & Royal Cobalt Review Studio",
+    "cnName": "瓷白靛蓝精选评测室",
+    "colors": {
+      "bgPage": "#F5F7FB",
+      "bgCard": "#FFFFFF",
+      "bgSidebar": "#EDF1F9",
+      "border": "#DCE4F2",
+      "brandPrimary": "#1D4ED8",
+      "navyDeep": "#0F1D3A",
+      "accentTeal": "#0E9F8B",
+      "accentRose": "#C2415E"
+    }
+  },
+  "disclosure": {
+    "summary": "本站部分品牌详情与跳转入口可能包含商业合作或推广披露，所有评测维度均按实测口径、套餐条款与客观优缺点独立呈现，不使用固定第一名或虚假席位宣传。",
+    "featuredSlug": "shandianshu",
+    "featuredName": "闪电鼠"
+  },
+  "seo": {
+    "lang": "zh-CN",
+    "ogLocale": "zh_CN",
+    "twitterCard": "summary_large_image"
+  }
+}
