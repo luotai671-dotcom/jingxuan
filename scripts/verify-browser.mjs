@@ -491,12 +491,20 @@ async function run() {
           const navTops = navLinks.map((a) => Math.round(a.getBoundingClientRect().top));
           const navMaxHeight = Math.max(0, ...navLinks.map((a) => Math.round(a.getBoundingClientRect().height)));
           const wrap = document.querySelector('.home-layout-wrap');
+          const hero = document.getElementById('hero');
+          const recCards = Array.from(document.querySelectorAll('#recommendations .card'));
+          const recTops = recCards.map((c) => Math.round(c.getBoundingClientRect().top));
+          const brandCards = Array.from(document.querySelectorAll('#brand-directory .brand-card'));
+          const brandFirstTop = brandCards.length ? Math.round(brandCards[0].getBoundingClientRect().top) : 0;
+          const brandRow1Count = brandCards.filter((c) => Math.abs(Math.round(c.getBoundingClientRect().top) - brandFirstTop) <= 6).length;
+          const brandQuickList = document.querySelector('#rail-brands-quick .rail-brand-list');
           const main = document.querySelector('.home-main-column');
           const right = document.querySelector('.home-right-rail');
           const rightBody = document.getElementById('homeRightRailBody');
           const rightPanel = document.querySelector('.home-right-rail .rail-panel');
           const toggle = document.getElementById('homeRightRailToggle');
           const wr = wrap.getBoundingClientRect();
+          const hr = hero.getBoundingClientRect();
           const mr = main.getBoundingClientRect();
           const rr = right.getBoundingClientRect();
           const brokenBtns = Array.from(document.querySelectorAll('.page-home .card .btn, .page-home .brand-card .btn')).filter((b) => {
@@ -516,6 +524,12 @@ async function run() {
             navToggleDisplay: getComputedStyle(navToggle).display,
             wrapWidth: Math.round(wr.width),
             wrapLeft: Math.round(wr.left),
+            heroHeight: Math.round(hr.height),
+            recCount: recCards.length,
+            recSingleRow: recCards.length === 3 && (Math.max(...recTops) - Math.min(...recTops) <= 4),
+            brandCount: brandCards.length,
+            brandRow1Count,
+            brandScrollable: brandQuickList ? (brandQuickList.scrollHeight > brandQuickList.clientHeight && brandQuickList.clientHeight <= 265) : false,
             mainWidth: Math.round(mr.width),
             mainTop: Math.round(mr.top),
             mainLeft: Math.round(mr.left),
@@ -562,8 +576,17 @@ async function run() {
         if (gap < 20 || gap > 24) {
           errors.push(`[Home ${bp.width}] Column gap outside 20-24px: gap=${gap}`);
         }
-        if (geo.rightSections !== 4 || geo.brandQuickRows !== 23 || geo.tocLinks < 8) {
-          errors.push(`[Home ${bp.width}] Populated right-rail counts mismatch: ${JSON.stringify(geo)}`);
+        if (geo.heroHeight < 220 || geo.heroHeight > 280) {
+          errors.push(`[Home ${bp.width}] Hero height outside 220-280px target: heroHeight=${geo.heroHeight}px`);
+        }
+        if (geo.recCount !== 3 || !geo.recSingleRow) {
+          errors.push(`[Home ${bp.width}] Recommendations 3 cards not laid out in one horizontal row: ${JSON.stringify(geo)}`);
+        }
+        if (geo.brandCount !== 23 || geo.brandRow1Count !== 3) {
+          errors.push(`[Home ${bp.width}] Expected 23 brand cards in 3-col desktop grid (row1=${geo.brandRow1Count}): count=${geo.brandCount}`);
+        }
+        if (geo.rightSections !== 5 || geo.brandQuickRows !== 23 || geo.tocLinks < 7 || !geo.brandScrollable) {
+          errors.push(`[Home ${bp.width}] Populated right-rail counts or scroll mismatch: ${JSON.stringify(geo)}`);
         }
         const bottomScrollCheck = await evalJs(
           cdp,
@@ -586,7 +609,13 @@ async function run() {
         if (geo.mainWidth < 680 || geo.rightWidth < 250 || geo.rightWidth > 280 || gap < 20 || gap > 24) {
           errors.push(`[Home 1024] Compact two-column proportions mismatch: main=${geo.mainWidth}, right=${geo.rightWidth}, gap=${gap}`);
         }
+        if (geo.brandRow1Count !== 2) {
+          errors.push(`[Home 1024] Expected 2-col brand grid at 1024px, got row1Count=${geo.brandRow1Count}`);
+        }
       } else if (bp.width === 768) {
+        if (geo.brandRow1Count !== 2) {
+          errors.push(`[Home 768] Expected 2-col brand grid at 768px, got row1Count=${geo.brandRow1Count}`);
+        }
         if (geo.navToggleDisplay === 'none' || geo.navDisplay !== 'none') {
           errors.push(`[Home 768] Portrait tablet should collapse topnav into #homeNavToggle: ${JSON.stringify(geo)}`);
         }
@@ -611,6 +640,9 @@ async function run() {
           errors.push(`[Home 768] Tablet #homeNavToggle drawer check failed: ${JSON.stringify(tabNavTest)}`);
         }
       } else if (bp.width === 390) {
+        if (geo.brandRow1Count !== 1) {
+          errors.push(`[Home 390] Expected 1-col brand grid at 390px, got row1Count=${geo.brandRow1Count}`);
+        }
         if (
           geo.mainWidth < 350 ||
           geo.navToggleDisplay === 'none' ||
@@ -678,11 +710,12 @@ async function run() {
 
     const clickChecks = [
       { sel: '#homeTopNav a[href="/reviews/"]', expectPath: '/reviews/', expectMinChars: 1200, label: 'Top nav Airport Recommendations' },
-      { sel: '#homeTopNav a[href="/ai-directory/"]', expectPath: '/ai-directory/', expectMinCards: 11, label: 'Top nav AI Tools Hub' },
-      { sel: '#rail-quick-hub a[href="/tools/diagnostics/#dns-leak"]', expectPath: '/tools/diagnostics/', expectId: 'dns-leak', label: 'Right rail diagnostic DNS anchor' },
+      { sel: '#recommendations a[href="/budget-tiers/"]', expectPath: '/budget-tiers/', expectMinChars: 1200, label: 'Recommendations Budget Tiers' },
+      { sel: '#rail-hot-topics a[href="/ai-directory/"]', expectPath: '/ai-directory/', expectMinCards: 11, label: 'Right rail AI Tools Hub' },
       { sel: '#rail-latest-articles a.rail-article-title', expectPath: '/articles/', expectMinChars: 1400, label: 'Right rail latest article' },
-      { sel: '#rail-quick-hub a[href="/clients/macos/"]', expectPath: '/clients/macos/', expectMinChars: 1400, label: 'Right rail macOS client tutorial' },
-      { sel: '#rail-quick-hub a[href="/faq/"]', expectPath: '/faq/', expectMinChars: 2000, label: 'Right rail all FAQ hub' }
+      { sel: '#rail-faq-quick a[href="/pricing-guide/#page-faq"]', expectPath: '/pricing-guide/', expectId: 'page-faq', label: 'Right rail FAQ link' },
+      { sel: '#tech-and-clients a[href="/tools/diagnostics/#dns-leak"]', expectPath: '/tools/diagnostics/', expectId: 'dns-leak', label: 'Main hub diagnostic DNS anchor' },
+      { sel: '#tech-and-clients a[href="/clients/macos/"]', expectPath: '/clients/macos/', expectMinChars: 1400, label: 'Main hub macOS client tutorial' }
     ];
     for (const chk of clickChecks) {
       await navigateAndSettle(cdp, sessionId, `${baseUrl}/`);
@@ -725,7 +758,7 @@ async function run() {
       const desktopSample = layoutMatrix.find((m) => m.viewport === 'Desktop' && m.route === '/clients/windows/');
       const dirSample = layoutMatrix.find((m) => m.viewport === 'Desktop' && m.route === '/directory/');
       console.log(
-        `[verify:browser] 无头 Chromium 多端实测全部通过！已实测 ${viewports.length} 档视口 × ${keyRoutes.length} 个核心页面 = ${checkedCount} 次页面渲染 + 首页 6 档宽度（1920/1440/1366/1024/768/390）+ 6 路实点跳转（0 横向滚动条、0 图片破损、0 按钮溢出、0 JS 错误）；内页侧栏=${dirSample.sidebarBg}、背景=${layoutMatrix[0].bodyBg}、内页正文区宽=${desktopSample.primaryWidth}px（右侧栏起始 x=${desktopSample.railLeft}px）；首页 6 档实测=${JSON.stringify(homeMeasurements.map((h) => ({ bp: h.label, topbar: h.topbarBg, main: h.mainWidth, right: h.rightWidth, wrap: h.wrapWidth, scrollW: h.scrollWidth })))}; 顶部横栏折叠/展开、内页侧栏折叠、手机右栏开关、目录筛选(6/23)、历史前进后退与文章直刷全部通过。`
+        `[verify:browser] 无头 Chromium 多端实测全部通过！已实测 ${viewports.length} 档视口 × ${keyRoutes.length} 个核心页面 = ${checkedCount} 次页面渲染 + 首页 6 档宽度（1920/1440/1366/1024/768/390）+ 7 路实点跳转（0 横向滚动条、0 图片破损、0 按钮溢出、0 JS 错误）；内页侧栏=${dirSample.sidebarBg}、背景=${layoutMatrix[0].bodyBg}、内页正文区宽=${desktopSample.primaryWidth}px（右侧栏起始 x=${desktopSample.railLeft}px）；首页 6 档实测=${JSON.stringify(homeMeasurements.map((h) => ({ bp: h.label, heroH: h.heroHeight, main: h.mainWidth, right: h.rightWidth, wrap: h.wrapWidth, brandCols: h.brandRow1Count, scrollW: h.scrollWidth })))}; Hero 紧凑高度(220–280px)、三栏专题推荐、23家3/2/1网格、右栏5模块内部滚动、顶部横栏折叠、手机右栏手风琴及历史前进后退全部通过。`
       );
     }
   } finally {

@@ -305,15 +305,28 @@ async function runAudit() {
           errors.push(`Homepage expected 8 top navigation links, got ${topNavLinks.length}`);
         }
         const railSections = html.match(/<section class="rail-section"[\s\S]*?<\/section>/gi) || [];
-        if (railSections.length !== 4) {
-          errors.push(`Homepage expected 4 calm right-rail sections, got ${railSections.length}`);
+        if (railSections.length !== 5) {
+          errors.push(`Homepage expected 5 right-rail sections, got ${railSections.length}`);
         } else {
+          for (const requiredId of ['rail-toc', 'rail-brands-quick', 'rail-hot-topics', 'rail-latest-articles', 'rail-faq-quick']) {
+            if (!html.includes(`id="${requiredId}"`)) {
+              errors.push(`Homepage missing required right-rail section #${requiredId}`);
+            }
+          }
           for (const rs of railSections) {
             const plain = rs.replace(/<[^>]+>/g, ' ').replace(/\s+/g, '').trim();
             if (!rs.includes('href="') || plain.length < 20) {
               errors.push(`Empty or linkless right-rail section detected on Homepage`);
             }
           }
+        }
+        const homeQuestionCards = html.match(/class="question-card"/g) || [];
+        const homeSubsections = html.match(/class="subsection-item"/g) || [];
+        const homeBrandCards = html.match(/class="brand-card"/g) || [];
+        if (homeQuestionCards.length !== 20 || homeSubsections.length !== 60 || homeBrandCards.length !== 23) {
+          errors.push(
+            `Homepage content block count mismatch: questions=${homeQuestionCards.length} (exp 20), subsections=${homeSubsections.length} (exp 60), brands=${homeBrandCards.length} (exp 23)`
+          );
         }
       } else if (route.startsWith('/benchmarks/') || route.startsWith('/articles/')) {
         if (route !== '/articles/') {
