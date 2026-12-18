@@ -571,6 +571,7 @@ async function runAudit() {
       '/src/data/services.json',
       '/scripts/build.mjs',
       '/server/preview-server.mjs',
+      '/server/offline-go-map.js',
       '/data/site.json',
       '/package.json',
       '/.gitignore'
@@ -645,6 +646,27 @@ async function runAudit() {
       if (/\b(alert|confirm)\s*\(|window\.confirm\s*\(|<meta\s+http-equiv=["']refresh["']/i.test(content)) {
         errors.push(`Forbidden popup/confirm/meta-refresh in ${path.relative(ROOT_DIR, file)}`);
       }
+      if (/jxOfflineNotice|showOfflineNotice|暂不支持服务端 302|离线双击模式暂不支持/.test(content)) {
+        errors.push(`Forbidden offline redirect blocking notice in ${path.relative(ROOT_DIR, file)}`);
+      }
+    }
+
+    // 10. Verify local-only server/offline-go-map.js contains exact 23 brand targets & invite codes
+    try {
+      const offlineRaw = await fs.readFile(path.join(ROOT_DIR, 'server', 'offline-go-map.js'), 'utf8');
+      const mapMatch = offlineRaw.match(/__JX_OFFLINE_GO_MAP__\s*=\s*(\{[\s\S]*?\});/);
+      if (!mapMatch) {
+        errors.push('server/offline-go-map.js missing __JX_OFFLINE_GO_MAP__ payload');
+      } else {
+        const offlineMap = JSON.parse(mapMatch[1]);
+        for (const svc of services) {
+          if (offlineMap[svc.id] !== svc.url) {
+            errors.push(`Offline go map mismatch for ${svc.id}: expected "${svc.url}", got "${offlineMap[svc.id]}"`);
+          }
+        }
+      }
+    } catch (err) {
+      errors.push(`Unable to read server/offline-go-map.js: ${err.message}`);
     }
 
     const contentAudit = await runContentAudit();

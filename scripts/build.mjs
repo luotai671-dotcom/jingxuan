@@ -1842,6 +1842,13 @@ async function build() {
   const redirectsModuleCode = `// Auto-generated server-side redirect map by scripts/build.mjs. Never bundle into dist/.\nexport const REDIRECT_MAP = ${JSON.stringify(serverRedirects, null, 2)};\n`;
   await fs.writeFile(path.join(FUNCTIONS_GO_DIR, '_redirects-map.js'), redirectsModuleCode, 'utf8');
 
+  // Generate local offline redirect map under server/ (only read by client under local file protocol preview; never published to dist/ or public root dirs)
+  const offlineGoMap = Object.fromEntries(
+    Object.entries(serverRedirects).map(([id, entry]) => [id, entry.target])
+  );
+  const offlineMapCode = `// Auto-generated from src/data/services.json by scripts/build.mjs for local file-protocol preview only.\n// Never copied into dist/ and blocked with HTTP 404 on HTTP preview and production servers.\nglobalThis.__JX_OFFLINE_GO_MAP__ = ${JSON.stringify(offlineGoMap, null, 2)};\n`;
+  await fs.writeFile(path.join(ROOT_DIR, 'server', 'offline-go-map.js'), offlineMapCode, 'utf8');
+
   await fs.rm(DIST_DIR, { recursive: true, force: true });
   await fs.mkdir(DIST_DIR, { recursive: true });
 

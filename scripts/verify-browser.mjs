@@ -416,13 +416,18 @@ async function run() {
         });
         const brokenImgs = imgs.filter((img) => !img.complete || img.naturalWidth === 0).map((i) => i.getAttribute('src'));
         const topbar = document.querySelector('.home-topbar');
+        const offlineMap = window.__JX_OFFLINE_GO_MAP__ || {};
         return {
           overflow: document.documentElement.scrollWidth > window.innerWidth,
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth: window.innerWidth,
           topbarBg: topbar ? getComputedStyle(topbar).backgroundColor : '',
           bodyBg: getComputedStyle(document.body).backgroundColor,
-          brokenImgs
+          brokenImgs,
+          offlineMapCount: Object.keys(offlineMap).length,
+          offlineShandianshu: offlineMap.shandianshu || '',
+          offlineDalaoyun: offlineMap.dalaoyun || '',
+          hasOfflineNoticeEl: Boolean(document.getElementById('jxOfflineNotice'))
         };
       })()`
     );
@@ -430,10 +435,47 @@ async function run() {
       fileModeHome.overflow ||
       fileModeHome.brokenImgs.length > 0 ||
       fileModeHome.topbarBg !== 'rgb(22, 51, 46)' ||
-      fileModeHome.bodyBg !== 'rgb(249, 247, 244)'
+      fileModeHome.bodyBg !== 'rgb(249, 247, 244)' ||
+      fileModeHome.offlineMapCount !== 23 ||
+      !fileModeHome.offlineShandianshu.includes('code=m28TvPVX') ||
+      !fileModeHome.offlineDalaoyun.includes('code=GQ6CL6Km') ||
+      fileModeHome.hasOfflineNoticeEl
     ) {
       errors.push(`Local file mode home check failed: ${JSON.stringify(fileModeHome)}`);
     }
+
+    // Verify clicking /go/shandianshu and /go/dalaoyun over file:// navigates directly without any blocking popup
+    const shandianshuReq = cdp.waitForEvent('Page.frameRequestedNavigation', sessionId, 8000);
+    await evalJs(cdp, sessionId, `document.querySelector('#brand-directory a[href="/go/shandianshu"]')?.click()`);
+    const shandianshuNav = await shandianshuReq;
+    await cdp.send('Page.stopLoading', {}, sessionId).catch(() => {});
+    const noticeAfterShandianshu = await evalJs(cdp, sessionId, `Boolean(document.getElementById('jxOfflineNotice'))`);
+    if (shandianshuNav.url !== 'https://chenpin.shandianshuaff.com/#/?code=m28TvPVX' || noticeAfterShandianshu) {
+      errors.push(`Local file /go/shandianshu direct navigation failed: url=${shandianshuNav.url}, notice=${noticeAfterShandianshu}`);
+    }
+
+    await navigateAndSettle(cdp, sessionId, rootIndexFileUrl);
+    const dalaoyunReq = cdp.waitForEvent('Page.frameRequestedNavigation', sessionId, 8000);
+    await evalJs(cdp, sessionId, `document.querySelector('#brand-directory a[href="/go/dalaoyun"]')?.click()`);
+    const dalaoyunNav = await dalaoyunReq;
+    await cdp.send('Page.stopLoading', {}, sessionId).catch(() => {});
+    const noticeAfterDalaoyun = await evalJs(cdp, sessionId, `Boolean(document.getElementById('jxOfflineNotice'))`);
+    if (dalaoyunNav.url !== 'https://chenpin01.dalaoyunaff.com/#/?code=GQ6CL6Km' || noticeAfterDalaoyun) {
+      errors.push(`Local file /go/dalaoyun direct navigation failed: url=${dalaoyunNav.url}, notice=${noticeAfterDalaoyun}`);
+    }
+
+    // Verify depth-2 brand detail page under file:// resolves ../../server/offline-go-map.js and navigates directly
+    const brandDetailFileUrl = pathToFileURL(path.join(ROOT_DIR, 'brands', 'shandianshu', 'index.html')).href;
+    await navigateAndSettle(cdp, sessionId, brandDetailFileUrl);
+    const brandDetailReq = cdp.waitForEvent('Page.frameRequestedNavigation', sessionId, 8000);
+    await evalJs(cdp, sessionId, `document.querySelector('a[href="/go/shandianshu"]')?.click()`);
+    const brandDetailNav = await brandDetailReq;
+    await cdp.send('Page.stopLoading', {}, sessionId).catch(() => {});
+    if (brandDetailNav.url !== 'https://chenpin.shandianshuaff.com/#/?code=m28TvPVX') {
+      errors.push(`Local file depth-2 /brands/shandianshu/ purchase CTA navigation failed: ${brandDetailNav.url}`);
+    }
+
+    await navigateAndSettle(cdp, sessionId, rootIndexFileUrl);
 
     const dirNavLoaded = cdp.waitForEvent('Page.loadEventFired', sessionId, 15000);
     await evalJs(cdp, sessionId, `document.querySelector('#homeTopNav a[href="/directory/"]')?.click()`);
@@ -744,7 +786,9 @@ async function run() {
           descLen: desc.trim().length,
           canonical,
           h1Count: document.querySelectorAll('h1').length,
-          ldTypes
+          ldTypes,
+          hasOfflineGlobalOnHttp: typeof window.__JX_OFFLINE_GO_MAP__ !== 'undefined',
+          hasOfflineScriptTagOnHttp: Boolean(document.querySelector('script[src*="offline-go-map"]'))
         };
       })()`
     );
@@ -755,9 +799,11 @@ async function run() {
       seoCheck.h1Count !== 1 ||
       !seoCheck.ldTypes.includes('WebSite') ||
       !seoCheck.ldTypes.includes('Organization') ||
-      !seoCheck.ldTypes.includes('FAQPage')
+      !seoCheck.ldTypes.includes('FAQPage') ||
+      seoCheck.hasOfflineGlobalOnHttp ||
+      seoCheck.hasOfflineScriptTagOnHttp
     ) {
-      errors.push(`Homepage SEO/GEO DOM verification failed: ${JSON.stringify(seoCheck)}`);
+      errors.push(`Homepage SEO/GEO/HTTP-mode verification failed: ${JSON.stringify(seoCheck)}`);
     }
 
     const topNavHrefs = await evalJs(
