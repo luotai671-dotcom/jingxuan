@@ -69,7 +69,13 @@ export async function runContentAudit() {
     'tech-vless-01-04.json',
     'tech-vless-05-08.json',
     'tech-speed-01-04.json',
-    'tech-speed-05-08.json'
+    'tech-speed-05-08.json',
+    'ai-01-04.json',
+    'ai-05-08.json',
+    'ai-09-12.json',
+    'ai-13-16.json',
+    'ai-17-20.json',
+    'ai-21-22.json'
   ];
 
   const articles = (
@@ -84,8 +90,8 @@ export async function runContentAudit() {
   const brandFaqs = await readJson(path.join(SRC_DATA_DIR, 'brand-faqs.json'));
 
   // 1. Article count & word count check
-  if (articles.length < 64) {
-    errors.push(`Expected >= 64 standalone articles, got ${articles.length}`);
+  if (articles.length < 86) {
+    errors.push(`Expected >= 86 standalone articles, got ${articles.length}`);
   }
 
   const titleSet = new Set();
@@ -223,6 +229,74 @@ export async function runContentAudit() {
   const missingTechKeywords = requiredTechKeywords.filter((k) => !techCorpus.includes(k));
   for (const k of missingTechKeywords) {
     errors.push(`Tech articles corpus missing required keyword: "${k}"`);
+  }
+
+  // 2.6 AI Directory articles strict quality gates (22 articles across 11 categories)
+  const aiArticles = articles.filter((a) => a.id.startsWith('AI-'));
+  if (aiArticles.length < 22) {
+    errors.push(`Expected >= 22 AI directory articles, got ${aiArticles.length}`);
+  }
+  const aiStatsList = [];
+  let minAiFaqCnChars = Infinity;
+  let aiFaqCount = 0;
+  for (const tool of aiTools) {
+    const countForCat = aiArticles.filter((a) => a.aiCategoryId === tool.id).length;
+    if (countForCat < 2) {
+      errors.push(`AI category ${tool.id} expected >= 2 dedicated articles, got ${countForCat}`);
+    }
+  }
+  for (const a of aiArticles) {
+    const proseWithHeadings = [
+      a.opening,
+      a.closing,
+      ...(a.sections || []).flatMap((s) => [
+        s.h2,
+        ...(s.paragraphs || []),
+        ...(s.h3s || []).flatMap((h) => [h.heading, ...(h.paragraphs || [])])
+      ])
+    ].join('\n');
+    const cnCount = cnCharLen(proseWithHeadings);
+    aiStatsList.push({ id: a.id, cnChars: cnCount, h2Count: (a.sections || []).length });
+    if (cnCount < 1800) {
+      errors.push(`AI article ${a.id} pure Chinese chars ${cnCount} < 1800`);
+    }
+    if ((a.sections || []).length < 5) {
+      errors.push(`AI article ${a.id} expected >= 5 H2 sections, got ${(a.sections || []).length}`);
+    }
+    if (!Array.isArray(a.faqs) || a.faqs.length < 3) {
+      errors.push(`AI article ${a.id} expected >= 3 FAQs, got ${a.faqs?.length || 0}`);
+    }
+    for (const f of a.faqs || []) {
+      aiFaqCount++;
+      const fCn = cnCharLen(f.a);
+      if (fCn < minAiFaqCnChars) minAiFaqCnChars = fCn;
+      if (fCn < 200) {
+        errors.push(`AI article ${a.id} FAQ answer pure Chinese chars ${fCn} < 200: "${f.q}"`);
+      }
+    }
+  }
+  const requiredAiKeywords = [
+    'ChatGPT教程',
+    'ChatGPT使用方法',
+    'Claude教程',
+    'Claude使用指南',
+    'Gemini使用教程',
+    'Gemini功能介绍',
+    'Perplexity AI搜索教程',
+    'Cursor使用教程',
+    'Cursor AI编程',
+    'GitHub Copilot教程',
+    'Codex使用教程',
+    '2027 AI工具推荐',
+    '2027 AI编程工具推荐',
+    'AI绘图工具推荐',
+    'AI视频生成工具推荐',
+    'AI语音工具推荐'
+  ];
+  const aiCorpus = aiArticles.map((a) => JSON.stringify(a)).join('\n');
+  const missingAiKeywords = requiredAiKeywords.filter((k) => !aiCorpus.includes(k));
+  for (const k of missingAiKeywords) {
+    errors.push(`AI articles corpus missing required keyword: "${k}"`);
   }
 
   // 3. Homepage 20 core questions x 3 subsections check
@@ -418,6 +492,14 @@ export async function runContentAudit() {
         techFaqCount,
         minTechFaqCnChars,
         missingTechKeywords
+      },
+      aiQualitySummary: {
+        aiArticleCount: aiArticles.length,
+        minCnChars: Math.min(...aiStatsList.map((s) => s.cnChars)),
+        maxCnChars: Math.max(...aiStatsList.map((s) => s.cnChars)),
+        aiFaqCount,
+        minAiFaqCnChars,
+        missingAiKeywords
       }
     }
   };

@@ -217,6 +217,7 @@ async function run() {
       '/tools/diagnostics/',
       '/ai-directory/',
       '/ai-directory/chatgpt/',
+      '/ai-directory/chatgpt/chatgpt-usage-and-workflow-guide/',
       '/clients/',
       '/clients/windows/',
       '/clients/macos/',
@@ -999,7 +1000,7 @@ async function run() {
         };
       })()`
     );
-    if (!claudePageCheck.h1.includes('Claude') || !claudePageCheck.hasHubLink || !claudePageCheck.firstArticleHref || claudePageCheck.faqs < 2) {
+    if (!claudePageCheck.h1.includes('Claude') || !claudePageCheck.hasHubLink || !claudePageCheck.firstArticleHref.startsWith('/ai-directory/claude/') || claudePageCheck.faqs < 2) {
       errors.push(`Standalone AI category check failed on /ai-directory/claude/: ${JSON.stringify(claudePageCheck)}`);
     } else {
       const artNav = cdp.waitForEvent('Page.loadEventFired', sessionId, 15000);
@@ -1011,7 +1012,7 @@ async function run() {
         sessionId,
         `({ path: location.pathname, h1: document.querySelector('h1')?.textContent?.trim() || '', len: (document.querySelector('main')?.textContent || '').replace(/\\s+/g, '').length })`
       );
-      if (!artRes.h1 || artRes.len < 1400) {
+      if (!artRes.path.startsWith('/ai-directory/claude/') || !artRes.h1 || artRes.len < 1800) {
         errors.push(`AI standalone -> article navigation failed: ${JSON.stringify(artRes)}`);
       }
       // Return via browser Back to /ai-directory/claude/ then click "返回 AI 工具导航中心"

@@ -128,6 +128,7 @@ async function runAudit() {
     ...routesData.navRoutes.map((r) => r.path),
     ...routesData.topicAndLegalRoutes.map((r) => r.path),
     ...(routesData.aiCategoryRoutes || []).map((r) => r.path),
+    ...(routesData.aiArticleRoutes || []).map((r) => r.path),
     ...orderedIds.map((id) => `/brands/${id}/`),
     ...questions.map((q) => q.url),
     ...(routesData.specialArticleRoutes || []).map((r) => r.path),
@@ -364,6 +365,7 @@ async function runAudit() {
       '/tools/diagnostics/',
       '/ai-directory/',
       ...(routesData.aiCategoryRoutes || []).map((r) => r.path),
+      ...(routesData.aiArticleRoutes || []).map((r) => r.path),
       ...questions.map((q) => q.url),
       ...(routesData.specialArticleRoutes || []).map((r) => r.path),
       ...(routesData.techArticleRoutes || []).map((r) => r.path)

@@ -756,7 +756,7 @@ function renderFullArticlePage(site, article, relatedArticles) {
           <h2>相关深度文章推荐</h2>
           <p class="section-subtitle">继续阅览同系列专题长文，或返回全站文章目录检索。</p>
         </div>
-        <a class="btn btn-outline" href="/articles/">查看全站 64 篇文章</a>
+        <a class="btn btn-outline" href="/articles/">查看全站 86 篇文章</a>
       </div>
       <div class="grid-3">
         ${relatedHtml}
@@ -1163,7 +1163,7 @@ function renderTechArticleCards(list) {
     .join('\n')}</div>`;
 }
 
-function getChannelPagesData(site, questions, brands, specialArticles, faqsByPath, aiTools, clients, techByChannel) {
+function getChannelPagesData(site, questions, brands, specialArticles, faqsByPath, aiTools, clients, techByChannel, aiArticles) {
   const shandianshu = brands.find((b) => b.id === 'shandianshu') || brands[0];
   const ieplBrands = brands.filter((b) => b.routeType === 'iepl');
   const iplcBrands = brands.filter((b) => b.routeType === 'iplc');
@@ -1867,9 +1867,9 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
     {
       path: '/articles/',
       breadcrumb: '精选评测动态流',
-      badge: '全站内容索引 · 64篇深度长文',
-      title: '机场精选评测网全站文章目录（64 篇独立长文 + 23 家品牌档案）',
-      description: '集中索引本站 20 篇核心基准研究（JX-01–JX-20）、12 篇专题深度长文（A-01–A-12）、32 篇技术专题解析（IEPL/IPLC/VLESS/SPEED）与 23 家机场品牌详情档案。',
+      badge: '全站内容索引 · 86篇深度长文',
+      title: '机场精选评测网全站文章目录（86 篇独立长文 + 23 家品牌档案）',
+      description: '集中索引本站 20 篇核心基准研究（JX-01–JX-20）、12 篇专题深度长文（A-01–A-12）、32 篇技术专题解析（IEPL/IPLC/VLESS/SPEED）、22 篇 AI 工具导航长文（AI-01–AI-22）与 23 家机场品牌详情档案。',
       sections: [
         {
           h2: '一、四大重点专题与选型战略深度长文（A-01 至 A-12）',
@@ -1897,7 +1897,13 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
           `
         },
         {
-          h2: '四、23 家品牌独立档案快速索引（#01 至 #23）',
+          h2: '四、11 类 AI 平台与生产力工具深度实战长文（AI-01 至 AI-22）',
+          body: `<ul>${aiArticles
+            .map((a) => `<li><strong>${escapeHtml(a.id)}</strong>（${escapeHtml(a.category)}）[<a href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a>] — ${escapeHtml(a.description)}</li>`)
+            .join('')}</ul>`
+        },
+        {
+          h2: '五、23 家品牌独立档案快速索引（#01 至 #23）',
           body: `<ul>${brands
             .map((b) => `<li><strong>#${escapeHtml(b.displayCode)}</strong> <a href="${escapeHtml(b.detailUrl)}">${escapeHtml(b.name)}</a>（¥${escapeHtml(b.price)}/月起 · ${escapeHtml(b.routeDisplay)} · ${escapeHtml(b.protocol)}）</li>`)
             .join('')}</ul>`
@@ -2086,12 +2092,19 @@ async function loadAllArticles() {
     'tech-vless-01-04.json',
     'tech-vless-05-08.json',
     'tech-speed-01-04.json',
-    'tech-speed-05-08.json'
+    'tech-speed-05-08.json',
+    'ai-01-04.json',
+    'ai-05-08.json',
+    'ai-09-12.json',
+    'ai-13-16.json',
+    'ai-17-20.json',
+    'ai-21-22.json'
   ];
   const groups = await Promise.all(files.map((f) => readJson(path.join(ARTICLES_DIR, f))));
   const all = groups.flat();
   const benchmarkArticles = all.filter((a) => a.id.startsWith('JX-'));
   const specialArticles = all.filter((a) => a.id.startsWith('A-'));
+  const aiArticles = all.filter((a) => a.id.startsWith('AI-'));
   const techByChannel = {
     iepl: all.filter((a) => a.id.startsWith('IEPL-')),
     iplc: all.filter((a) => a.id.startsWith('IPLC-')),
@@ -2104,7 +2117,7 @@ async function loadAllArticles() {
     ...techByChannel.vless,
     ...techByChannel.speed
   ];
-  return { benchmarkArticles, specialArticles, techArticles, techByChannel, allArticles: all };
+  return { benchmarkArticles, specialArticles, techArticles, techByChannel, aiArticles, allArticles: all };
 }
 
 async function build() {
@@ -2114,7 +2127,7 @@ async function build() {
   const faqsByPath = await readJson(path.join(CONTENT_DIR, 'faqs.json'));
   const aiTools = await readJson(path.join(CONTENT_DIR, 'ai-tools.json'));
   const clients = await readJson(path.join(CONTENT_DIR, 'clients.json'));
-  const { benchmarkArticles, specialArticles, techArticles, techByChannel, allArticles } = await loadAllArticles();
+  const { benchmarkArticles, specialArticles, techArticles, techByChannel, aiArticles, allArticles } = await loadAllArticles();
   const { publicBrands, serverRedirects } = await loadOrderedBrands();
 
   // Generate server-only redirect map module under functions/go/ (never copied into dist/)
@@ -2318,7 +2331,8 @@ function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
     faqsByPath,
     aiTools,
     clients,
-    techByChannel
+    techByChannel,
+    aiArticles
   );
   for (const page of channelPages) {
     const crumbs = [
@@ -2569,6 +2583,56 @@ function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
     publicUrls.push(article.url);
   }
 
+  // 4.9 All 22 dedicated AI tool depth articles (/ai-directory/<cat>/<slug>/)
+  const aiToolById = new Map(aiTools.map((t) => [t.id, t]));
+  for (let i = 0; i < aiArticles.length; i++) {
+    const article = aiArticles[i];
+    const toolMeta = aiToolById.get(article.aiCategoryId) || aiTools[0];
+    const siblingSameCat = aiArticles.find((a) => a.aiCategoryId === article.aiCategoryId && a.id !== article.id);
+    const nextAiA = aiArticles[(i + 2) % aiArticles.length];
+    const nextAiB = aiArticles[(i + 4) % aiArticles.length];
+    const related = [siblingSameCat, nextAiA, nextAiB].filter(Boolean).slice(0, 3);
+
+    const crumbs = [
+      { label: '首页', url: '/' },
+      { label: '主流 AI 平台与工具导航', url: '/ai-directory/' },
+      { label: toolMeta.name, url: toolMeta.route },
+      { label: article.id, url: article.url }
+    ];
+    const articleSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      inLanguage: 'zh-CN',
+      headline: article.title,
+      description: article.description,
+      image: `${site.domain}/assets/logo.svg`,
+      datePublished: article.updatedAt,
+      dateModified: article.updatedAt,
+      mainEntityOfPage: `${site.domain}${article.url}`,
+      author: { '@type': 'Organization', name: site.brandName },
+      publisher: {
+        '@type': 'Organization',
+        name: site.brandName,
+        url: `${site.domain}/`,
+        logo: { '@type': 'ImageObject', url: `${site.domain}/assets/logo.svg` }
+      }
+    };
+    const html = renderLayout({
+      site,
+      navigation,
+      currentPath: article.url,
+      title: `${article.title} - ${site.brandName}`,
+      description: article.description,
+      ogType: 'article',
+      breadcrumbs: crumbs,
+      jsonLd: [articleSchema, buildBreadcrumbSchema(site, crumbs), buildFaqSchema(article.faqs)],
+      rightRailHtml: buildArticleRightRail(article, related),
+      mainHtml: renderFullArticlePage(site, article, related)
+    });
+    await writeRouteHtml(article.url, html);
+    publicUrls.push(article.url);
+  }
+
   // 5. 404.html
   const notFoundHtml = renderLayout({
     site,
@@ -2668,7 +2732,7 @@ ${publicUrls
     await fs.copyFile(path.join(DIST_DIR, fileName), path.join(ROOT_DIR, fileName));
   }
 
-  console.log(`[build] 构建完成并已同步至项目根目录及 dist/: ${publicUrls.length} 个公开路由（含 ${allArticles.length} 篇完整长文、${publicBrands.length} 家品牌详情页、${aiTools.length} 个 AI 独立分类专题与 90 页上下文右侧栏） + 404.html + robots.txt + sitemap.xml + _redirects`);
+  console.log(`[build] 构建完成并已同步至项目根目录及 dist/: ${publicUrls.length} 个公开路由（含 ${allArticles.length} 篇完整长文、${publicBrands.length} 家品牌详情页、${aiTools.length} 个 AI 独立分类专题与 112 页上下文右侧栏） + 404.html + robots.txt + sitemap.xml + _redirects`);
 }
 
 build().catch((err) => {

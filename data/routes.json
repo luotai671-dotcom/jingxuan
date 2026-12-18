@@ -120,6 +120,30 @@
     { "id": "ai-video-tools", "name": "AI视频工具", "path": "/ai-directory/ai-video-tools/" },
     { "id": "ai-voice-tools", "name": "AI语音工具", "path": "/ai-directory/ai-voice-tools/" }
   ],
+  "aiArticleRoutes": [
+    { "id": "AI-01", "aiCategoryId": "chatgpt", "path": "/ai-directory/chatgpt/chatgpt-usage-and-workflow-guide/", "title": "ChatGPT使用方法与进阶工作流：网页版、画布协作、联网核验与语音模式实操教程" },
+    { "id": "AI-02", "aiCategoryId": "chatgpt", "path": "/ai-directory/chatgpt/chatgpt-prompts-data-and-network-guide/", "title": "ChatGPT教程之提示词工程、数据表格分析与跨境固定节点防风控避坑手册" },
+    { "id": "AI-03", "aiCategoryId": "claude", "path": "/ai-directory/claude/claude-projects-artifacts-usage-guide/", "title": "Claude使用指南：长文档分析、Projects项目知识库与Artifacts实时预览全流程" },
+    { "id": "AI-04", "aiCategoryId": "claude", "path": "/ai-directory/claude/claude-code-workflow-and-risk-control/", "title": "Claude教程之复杂代码重构、Claude Code终端协作与高信誉网络出口配置" },
+    { "id": "AI-05", "aiCategoryId": "gemini", "path": "/ai-directory/gemini/gemini-features-and-multimodal-context/", "title": "Gemini功能介绍与长上下文实操：百万Token文档、音视频解析与Workspace联动" },
+    { "id": "AI-06", "aiCategoryId": "gemini", "path": "/ai-directory/gemini/gemini-ai-studio-tutorial-and-region-fix/", "title": "Gemini使用教程与Google AI Studio原型调试：账号地区校验及API接入避坑" },
+    { "id": "AI-07", "aiCategoryId": "perplexity", "path": "/ai-directory/perplexity/perplexity-ai-search-and-deep-research/", "title": "Perplexity AI搜索教程：Focus学术过滤、信源角标核验与Deep Research深度报告" },
+    { "id": "AI-08", "aiCategoryId": "perplexity", "path": "/ai-directory/perplexity/perplexity-vs-search-and-llm-comparison/", "title": "Perplexity与传统搜索引擎及对话大模型对比：行业调研与跨语种资料核查实务" },
+    { "id": "AI-09", "aiCategoryId": "cursor", "path": "/ai-directory/cursor/cursor-tutorial-tab-and-agent-workflow/", "title": "Cursor使用教程：代码库索引、Tab智能补全与Agent多文件重构分步指南" },
+    { "id": "AI-10", "aiCategoryId": "cursor", "path": "/ai-directory/cursor/cursor-rules-mcp-and-network-tuning/", "title": "Cursor AI编程进阶配置：项目规则规范、MCP文档扩展与HTTP/2断流排障" },
+    { "id": "AI-11", "aiCategoryId": "github-copilot", "path": "/ai-directory/github-copilot/github-copilot-ide-and-pr-tutorial/", "title": "GitHub Copilot教程：VS Code与JetBrains多模型补全、PR审查及团队协作实践" },
+    { "id": "AI-12", "aiCategoryId": "github-copilot", "path": "/ai-directory/github-copilot/github-copilot-vs-cursor-and-ssh-fixes/", "title": "GitHub Copilot与Cursor深度对比：插件生态、远程SSH开发与证书握手故障解决" },
+    { "id": "AI-13", "aiCategoryId": "codex", "path": "/ai-directory/codex/codex-cli-installation-and-sandbox-guide/", "title": "Codex使用教程：命令行智能体安装、沙盒测试闭环与Git补丁审阅实操" },
+    { "id": "AI-14", "aiCategoryId": "codex", "path": "/ai-directory/codex/codex-terminal-proxy-and-automation-cases/", "title": "Codex终端代理穿透与自动化工程案例：Shell变量、NO_PROXY白名单与断连排查" },
+    { "id": "AI-15", "aiCategoryId": "ai-coding-tools", "path": "/ai-directory/ai-coding-tools/2027-ai-coding-tools-selection-matrix/", "title": "2027 AI编程工具推荐与选型框架：IDE插件、原生编辑器与终端Agent分工矩阵" },
+    { "id": "AI-16", "aiCategoryId": "ai-coding-tools", "path": "/ai-directory/ai-coding-tools/fullstack-ai-dev-mcp-docker-wsl2-guide/", "title": "全栈AI辅助开发链路搭建：MCP协议集成、Docker容器出站与WSL2网络协同" },
+    { "id": "AI-17", "aiCategoryId": "ai-image-tools", "path": "/ai-directory/ai-image-tools/ai-image-generation-tools-workflow-guide/", "title": "AI绘图工具推荐与选型实操：文生图、参考垫图、局部重绘与商拍排版工作流" },
+    { "id": "AI-18", "aiCategoryId": "ai-image-tools", "path": "/ai-directory/ai-image-tools/ai-image-cdn-routing-and-quota-control/", "title": "AI图像创作分辨率放大、裂图CDN分流排查与1x低倍率流量控制指南" },
+    { "id": "AI-19", "aiCategoryId": "ai-video-tools", "path": "/ai-directory/ai-video-tools/ai-video-generation-storyboarding-guide/", "title": "AI视频生成工具推荐与分镜实务：文生视频、首尾帧运镜控制与角色一致性技巧" },
+    { "id": "AI-20", "aiCategoryId": "ai-video-tools", "path": "/ai-directory/ai-video-tools/ai-video-upload-throughput-and-billing/", "title": "AI视频大文件上传防断传与4K成片下载优化：上行单流吞吐、倍率核算与排障" },
+    { "id": "AI-21", "aiCategoryId": "ai-voice-tools", "path": "/ai-directory/ai-voice-tools/ai-voice-synthesis-and-cloning-guide/", "title": "AI语音工具推荐与应用场景拆解：多语种配音克隆、播客合成与口语陪练配置" },
+    { "id": "AI-22", "aiCategoryId": "ai-voice-tools", "path": "/ai-directory/ai-voice-tools/ai-realtime-voice-udp-webrtc-tuning/", "title": "AI实时全双工语音通话低延迟调优：UDP转发、WebRTC防阻塞与抖动排障手册" }
+  ],
   "benchmarkPattern": "/benchmarks/<slug>/",
   "server302Pattern": "/go/<id> (服务端 HTTP 302 无感直达路由，不生成静态 HTML)"
 }

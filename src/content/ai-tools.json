@@ -17,22 +17,22 @@
     ],
     "featuredArticles": [
       {
+        "id": "AI-01",
+        "title": "ChatGPT使用方法与进阶工作流：网页版、画布协作、联网核验与语音模式实操教程",
+        "url": "/ai-directory/chatgpt/chatgpt-usage-and-workflow-guide/",
+        "angle": "拆解标准对话、深度推理、Canvas 画布编辑、联网核验与语音模式分步操作流程。"
+      },
+      {
+        "id": "AI-02",
+        "title": "ChatGPT教程之提示词工程、数据表格分析与跨境固定节点防风控避坑手册",
+        "url": "/ai-directory/chatgpt/chatgpt-prompts-data-and-network-guide/",
+        "angle": "详解四要素提示词、表格 Python 分析沙盒校验、定制作业区及防风控分流实务。"
+      },
+      {
         "id": "A-11",
         "title": "ChatGPT、Claude、Cursor与Codex网络连通实战：纯净IP分流、HTTP/2与终端代理排障",
         "url": "/articles/ai-coding-tools-network-setup-guide/",
-        "angle": "拆解 OpenAI 登录域与接口域完整分流、固定策略组搭建及验证拦截排查。"
-      },
-      {
-        "id": "JX-13",
-        "title": "流媒体解锁与AI平台访问双兼顾指南：Netflix、YouTube、ChatGPT与Claude节点筛选法",
-        "url": "/benchmarks/streaming-4k-and-ai-unlock-check/",
-        "angle": "说明如何为 ChatGPT 与海外音视频服务分配互不干扰的策略分组与 IP 纯净度核验。"
-      },
-      {
-        "id": "JX-14",
-        "title": "分流规则配置与DNS防泄漏实战：国内外流量精准分治与访问提速核心原理",
-        "url": "/benchmarks/split-routing-and-dns-leak-defense/",
-        "angle": "通过 Fake-IP 与 DoH 规则分离国内直连与海外 AI 会话，杜绝本地 DNS 污染误判。"
+        "angle": "对照四大核心 AI 工具的跨境策略组搭建、DNS 防泄漏与人机验证排障步骤。"
       }
     ],
     "relatedLinks": [
@@ -69,22 +69,22 @@
     ],
     "featuredArticles": [
       {
-        "id": "A-11",
-        "title": "ChatGPT、Claude、Cursor与Codex网络连通实战：纯净IP分流、HTTP/2与终端代理排障",
-        "url": "/articles/ai-coding-tools-network-setup-guide/",
-        "angle": "深入讲解 Claude 风控敏感域、IP 纯净度验证及 Claude Code 终端代理变量联调。"
+        "id": "AI-03",
+        "title": "Claude使用指南：长文档分析、Projects项目知识库与Artifacts实时预览全流程",
+        "url": "/ai-directory/claude/claude-projects-artifacts-usage-guide/",
+        "angle": "全面拆解长篇 PDF XML 引用控制、Projects 知识库与 Artifacts 交互原型预览实务。"
+      },
+      {
+        "id": "AI-04",
+        "title": "Claude教程之复杂代码重构、Claude Code终端协作与高信誉网络出口配置",
+        "url": "/ai-directory/claude/claude-code-workflow-and-risk-control/",
+        "angle": "详解 CLAUDE.md 规约建设、命令行智能体双阶段重构与防风控双栈防泄漏策略。"
       },
       {
         "id": "JX-13",
         "title": "流媒体解锁与AI平台访问双兼顾指南：Netflix、YouTube、ChatGPT与Claude节点筛选法",
         "url": "/benchmarks/streaming-4k-and-ai-unlock-check/",
         "angle": "提供针对 Claude 高敏感风控的独立线路筛选与账号地区一致性核对清单。"
-      },
-      {
-        "id": "JX-17",
-        "title": "macOS端代理软件选型与稳态优化：Apple Silicon原生性能、休眠重连与开发终端联动",
-        "url": "/benchmarks/macos-apple-silicon-client-tuning/",
-        "angle": "覆盖 macOS 终端运行 Claude Code 时的环境变量协同与笔记本合盖休眠恢复。"
       }
     ],
     "relatedLinks": [
@@ -121,22 +121,22 @@
     ],
     "featuredArticles": [
       {
+        "id": "AI-05",
+        "title": "Gemini功能介绍与长上下文实操：百万Token文档、音视频解析与Workspace联动",
+        "url": "/ai-directory/gemini/gemini-features-and-multimodal-context/",
+        "angle": "详解原生多模态超长上下文原理、长音视频时间轴提取及谷歌办公套件联动流程。"
+      },
+      {
+        "id": "AI-06",
+        "title": "Gemini使用教程与Google AI Studio原型调试：账号地区校验及API接入避坑",
+        "url": "/ai-directory/gemini/gemini-ai-studio-tutorial-and-region-fix/",
+        "angle": "手把手指导 AI Studio 参数调校、JSON Schema 结构化输出导出与地区限制排查。"
+      },
+      {
         "id": "JX-14",
         "title": "分流规则配置与DNS防泄漏实战：国内外流量精准分治与访问提速核心原理",
         "url": "/benchmarks/split-routing-and-dns-leak-defense/",
         "angle": "解决 Google 相关域名因本地 DNS 抢答或分流拆分导致的 Gemini 区域判定错位。"
-      },
-      {
-        "id": "A-12",
-        "title": "AI图像、视频与语音工具稳定加速指南：大文件传输、WebSocket保活与区域风控应对",
-        "url": "/articles/ai-multimodal-tools-proxy-optimization/",
-        "angle": "面向 Gemini 百万 Token 文档及长视频上传场景的单流吞吐优化与倍率避坑。"
-      },
-      {
-        "id": "IEPL-05",
-        "title": "IEPL专线适合哪些跨境网络应用场景？办公、AI与流媒体适配",
-        "url": "/tech-lab/iepl/iepl-cross-border-use-cases/",
-        "angle": "解析高负载跨境多模态文档传输在二层专线上的延迟与稳定性表现。"
       }
     ],
     "relatedLinks": [
@@ -173,22 +173,22 @@
     ],
     "featuredArticles": [
       {
-        "id": "JX-07",
-        "title": "VLESS加Reality为什么成为主流标配？抗主动探测机制与客户端版本兼容实测",
-        "url": "/benchmarks/vless-reality-deployment-audit/",
-        "angle": "解释轻量低延迟协议头与流控如何在高峰期稳住长时间流式检索输出不掉线。"
+        "id": "AI-07",
+        "title": "Perplexity AI搜索教程：Focus学术过滤、信源角标核验与Deep Research深度报告",
+        "url": "/ai-directory/perplexity/perplexity-ai-search-and-deep-research/",
+        "angle": "解析实时 RAG 溯源机制、Focus 学术来源过滤、深度长报告步骤及防验证技巧。"
+      },
+      {
+        "id": "AI-08",
+        "title": "Perplexity与传统搜索引擎及对话大模型对比：行业调研与跨语种资料核查实务",
+        "url": "/ai-directory/perplexity/perplexity-vs-search-and-llm-comparison/",
+        "angle": "明确三类信息查证工具界限，并给出跨语种行业与合规调研的五步协同工作流。"
       },
       {
         "id": "SPEED-03",
         "title": "下载速度很快，为什么实际使用仍然卡顿？单流、DNS与首字节拆解",
         "url": "/tech-lab/speed-stability/fast-download-but-laggy-experience/",
         "angle": "拆解为何千兆测速节点打开实时搜索与引用网页仍感首字节发粘的真实根因。"
-      },
-      {
-        "id": "A-08",
-        "title": "梯子哪个好？按远程开发、AI办公、4K流媒体与多设备家庭拆解选型答案",
-        "url": "/articles/which-proxy-is-better-decision-matrix/",
-        "angle": "对照轻量资讯检索与重度多模态 AI 办公场景匹配不同价位套餐及线路档次。"
       }
     ],
     "relatedLinks": [
@@ -225,22 +225,22 @@
     ],
     "featuredArticles": [
       {
-        "id": "A-11",
-        "title": "ChatGPT、Claude、Cursor与Codex网络连通实战：纯净IP分流、HTTP/2与终端代理排障",
-        "url": "/articles/ai-coding-tools-network-setup-guide/",
-        "angle": "完整演示 Cursor `disableHttp2` 参数设置、规则分流白名单与账号地区报错处置。"
+        "id": "AI-09",
+        "title": "Cursor使用教程：代码库索引、Tab智能补全与Agent多文件重构分步指南",
+        "url": "/ai-directory/cursor/cursor-tutorial-tab-and-agent-workflow/",
+        "angle": "覆盖 `.cursorignore` 索引过滤、Tab 光标预测、Agent Diff 审阅及连接失灵排障。"
+      },
+      {
+        "id": "AI-10",
+        "title": "Cursor AI编程进阶配置：项目规则规范、MCP文档扩展与HTTP/2断流排障",
+        "url": "/ai-directory/cursor/cursor-rules-mcp-and-network-tuning/",
+        "angle": "演示 `.cursor/rules/` 分域规约、MCP 外部文档扩展配置与 HTTP/2 重置解决。"
       },
       {
         "id": "JX-16",
         "title": "Windows端机场客户端精选与深度调优：系统代理、TUN全局接管与命令行工具协同",
         "url": "/benchmarks/windows-client-tun-and-terminal-setup/",
         "angle": "针对 Electron 内核 IDE 与集成终端容易忽略系统代理的痛点给出 TUN 配置指南。"
-      },
-      {
-        "id": "SPEED-02",
-        "title": "网络延迟、抖动、丢包率分别是什么意思？三大指标的体感影响",
-        "url": "/tech-lab/speed-stability/latency-jitter-packet-loss-explained/",
-        "angle": "解释为什么 Tab 补全更依赖 50–100ms 稳态低抖动而非几百兆峰值测速。"
       }
     ],
     "relatedLinks": [
@@ -277,22 +277,22 @@
     ],
     "featuredArticles": [
       {
-        "id": "JX-16",
-        "title": "Windows端机场客户端精选与深度调优：系统代理、TUN全局接管与命令行工具协同",
-        "url": "/benchmarks/windows-client-tun-and-terminal-setup/",
-        "angle": "解决 VS Code、JetBrains 等 Java/Node 插件宿主绕开系统代理导致的连接断链。"
+        "id": "AI-11",
+        "title": "GitHub Copilot教程：VS Code与JetBrains多模型补全、PR审查及团队协作实践",
+        "url": "/ai-directory/github-copilot/github-copilot-ide-and-pr-tutorial/",
+        "angle": "解析跨 IDE 插件机制、自定义指令集与 Pull Request 协同审阅及认证排查。"
+      },
+      {
+        "id": "AI-12",
+        "title": "GitHub Copilot与Cursor深度对比：插件生态、远程SSH开发与证书握手故障解决",
+        "url": "/ai-directory/github-copilot/github-copilot-vs-cursor-and-ssh-fixes/",
+        "angle": "横向对照两款工具决策适用界限，拆解 Remote-SSH 远端扩展主机出网与私网直连。"
       },
       {
         "id": "JX-17",
         "title": "macOS端代理软件选型与稳态优化：Apple Silicon原生性能、休眠重连与开发终端联动",
         "url": "/benchmarks/macos-apple-silicon-client-tuning/",
         "angle": "说明 macOS 环境下如何为多模型切换面板保持长期零报错与证书正常放行。"
-      },
-      {
-        "id": "JX-14",
-        "title": "分流规则配置与DNS防泄漏实战：国内外流量精准分治与访问提速核心原理",
-        "url": "/benchmarks/split-routing-and-dns-leak-defense/",
-        "angle": "核查 Copilot 专有域名是否被错误归入直连或受到污染 DNS 返回错误解析。"
       }
     ],
     "relatedLinks": [
@@ -329,22 +329,22 @@
     ],
     "featuredArticles": [
       {
-        "id": "A-11",
-        "title": "ChatGPT、Claude、Cursor与Codex网络连通实战：纯净IP分流、HTTP/2与终端代理排障",
-        "url": "/articles/ai-coding-tools-network-setup-guide/",
-        "angle": "给出 PowerShell、zsh 与 Linux bash 下验证 `api.openai.com` 连通性的完整命令模板。"
+        "id": "AI-13",
+        "title": "Codex使用教程：命令行智能体安装、沙盒测试闭环与Git补丁审阅实操",
+        "url": "/ai-directory/codex/codex-cli-installation-and-sandbox-guide/",
+        "angle": "系统演示 Codex CLI 安装、AGENTS.md 团队规范制定、安全分级审批与回归验证。"
+      },
+      {
+        "id": "AI-14",
+        "title": "Codex终端代理穿透与自动化工程案例：Shell变量、NO_PROXY白名单与断连排查",
+        "url": "/ai-directory/codex/codex-terminal-proxy-and-automation-cases/",
+        "angle": "覆盖 PowerShell/zsh/WSL2 代理环境变量函数、防回环外送拦截与工程实例。"
       },
       {
         "id": "JX-18",
         "title": "Linux桌面与服务器代理部署指南：sing-box配置、systemd守护与局域网透明转发",
         "url": "/benchmarks/linux-cli-and-transparent-proxy/",
         "angle": "聚焦无桌面服务器与终端环境下通过 sing-box 为 CLI 智能体提供稳定出站路由。"
-      },
-      {
-        "id": "VLESS-06",
-        "title": "Xray-core与sing-box如何配置和使用VLESS？核心参数与选型指南",
-        "url": "/tech-lab/vless-reality/xray-core-and-sing-box-vless-guide/",
-        "angle": "展示如何在纯命令行开发机配置标准 VLESS + DNS 分流管线与直连绕行规则。"
       }
     ],
     "relatedLinks": [
@@ -381,22 +381,22 @@
     ],
     "featuredArticles": [
       {
+        "id": "AI-15",
+        "title": "2027 AI编程工具推荐与选型框架：IDE插件、原生编辑器与终端Agent分工矩阵",
+        "url": "/ai-directory/ai-coding-tools/2027-ai-coding-tools-selection-matrix/",
+        "angle": "从语言基座、改造深度与企业合规视角横向评估三大开发工具流派及协同策略。"
+      },
+      {
+        "id": "AI-16",
+        "title": "全栈AI辅助开发链路搭建：MCP协议集成、Docker容器出站与WSL2网络协同",
+        "url": "/ai-directory/ai-coding-tools/fullstack-ai-dev-mcp-docker-wsl2-guide/",
+        "angle": "打通宿主、MCP 子进程、Docker 构建网桥及 WSL2 镜像模式下的四层开发出站。"
+      },
+      {
         "id": "A-11",
         "title": "ChatGPT、Claude、Cursor与Codex网络连通实战：纯净IP分流、HTTP/2与终端代理排障",
         "url": "/articles/ai-coding-tools-network-setup-guide/",
         "angle": "总览常见 AI 编码客户端、终端 CLI 与 MCP 扩展协同接入固定非港代理的关键技巧。"
-      },
-      {
-        "id": "JX-18",
-        "title": "Linux桌面与服务器代理部署指南：sing-box配置、systemd守护与局域网透明转发",
-        "url": "/benchmarks/linux-cli-and-transparent-proxy/",
-        "angle": "涵盖 dockerd 守护进程、WSL2 及 Linux 开发环境的持久化代理配置方法。"
-      },
-      {
-        "id": "JX-16",
-        "title": "Windows端机场客户端精选与深度调优：系统代理、TUN全局接管与命令行工具协同",
-        "url": "/benchmarks/windows-client-tun-and-terminal-setup/",
-        "angle": "演示如何在 Windows 主机同步覆盖桌面 IDE、WSL2 子系统与命令行构建脚本。"
       }
     ],
     "relatedLinks": [
@@ -433,22 +433,22 @@
     ],
     "featuredArticles": [
       {
+        "id": "AI-17",
+        "title": "AI绘图工具推荐与选型实操：文生图、参考垫图、局部重绘与商拍排版工作流",
+        "url": "/ai-directory/ai-image-tools/ai-image-generation-tools-workflow-guide/",
+        "angle": "拆解参考控制原理、五步垫图重绘实战、电商实物换景案例及商用授权核查。"
+      },
+      {
+        "id": "AI-18",
+        "title": "AI图像创作分辨率放大、裂图CDN分流排查与1x低倍率流量控制指南",
+        "url": "/ai-directory/ai-image-tools/ai-image-cdn-routing-and-quota-control/",
+        "angle": "结合 F12 抓包修复图床 CDN 裂图问题，给出放大选型对比与 1x 节流核算实录。"
+      },
+      {
         "id": "A-12",
         "title": "AI图像、视频与语音工具稳定加速指南：大文件传输、WebSocket保活与区域风控应对",
         "url": "/articles/ai-multimodal-tools-proxy-optimization/",
         "angle": "深入拆解海外图像 CDN 域名漏配排查、参考图上传丢包与 1x 倍率流量精算。"
-      },
-      {
-        "id": "JX-15",
-        "title": "机场订阅链接无法更新怎么办？订阅转换风险、鉴权重置与客户端节点分组维护",
-        "url": "/benchmarks/subscription-format-and-node-hygiene/",
-        "angle": "讲清如何安全维护并更新内置规则集，并按倍率与地区为设计重流量单独分组。"
-      },
-      {
-        "id": "JX-12",
-        "title": "机场测速图怎么看才不被误导？多线程峰值、单线程持续下载与4K起播耗时的区别",
-        "url": "/benchmarks/bandwidth-speed-and-single-thread-test/",
-        "angle": "区分并发拉图列表与单个大尺寸原图下载时各自考验的不同网络指标。"
       }
     ],
     "relatedLinks": [
@@ -485,22 +485,22 @@
     ],
     "featuredArticles": [
       {
-        "id": "A-12",
-        "title": "AI图像、视频与语音工具稳定加速指南：大文件传输、WebSocket保活与区域风控应对",
-        "url": "/articles/ai-multimodal-tools-proxy-optimization/",
-        "angle": "详述 AI 视频大体积文件上传防断传技巧、低倍率核算及高信誉地区固定法。"
+        "id": "AI-19",
+        "title": "AI视频生成工具推荐与分镜实务：文生视频、首尾帧运镜控制与角色一致性技巧",
+        "url": "/ai-directory/ai-video-tools/ai-video-generation-storyboarding-guide/",
+        "angle": "解析时空一致生成机制、静态底图锁定首尾帧分镜步骤、口型合成与短片拼接实操。"
+      },
+      {
+        "id": "AI-20",
+        "title": "AI视频大文件上传防断传与4K成片下载优化：上行单流吞吐、倍率核算与排障",
+        "url": "/ai-directory/ai-video-tools/ai-video-upload-throughput-and-billing/",
+        "angle": "专注百兆素材上行排障、签名链接防掉线机制、高倍率流量节流与双线容灾建议。"
       },
       {
         "id": "JX-12",
         "title": "机场测速图怎么看才不被误导？多线程峰值、单线程持续下载与4K起播耗时的区别",
         "url": "/benchmarks/bandwidth-speed-and-single-thread-test/",
         "angle": "讲解为什么浏览器拉取单条成片 MP4 取决于单线程吞吐而非多线程跑分截图。"
-      },
-      {
-        "id": "SPEED-01",
-        "title": "跨境网络测速怎么测？排除误差的完整本地测试流程指南",
-        "url": "/tech-lab/speed-stability/how-to-test-cross-border-network-speed/",
-        "angle": "建立测上行、测单流以及分时段复测视频工作节点的标准化操作台账。"
       }
     ],
     "relatedLinks": [
@@ -537,22 +537,22 @@
     ],
     "featuredArticles": [
       {
-        "id": "A-12",
-        "title": "AI图像、视频与语音工具稳定加速指南：大文件传输、WebSocket保活与区域风控应对",
-        "url": "/articles/ai-multimodal-tools-proxy-optimization/",
-        "angle": "涵盖实时 AI 语音流传输所需的 UDP 开关核对、WebRTC 放行及低抖动节点实操。"
+        "id": "AI-21",
+        "title": "AI语音工具推荐与应用场景拆解：多语种配音克隆、播客合成与口语陪练配置",
+        "url": "/ai-directory/ai-voice-tools/ai-voice-synthesis-and-cloning-guide/",
+        "angle": "覆盖多语种克隆干声采样规范、文案断句与多音字控音技巧、声纹法律授权红线。"
+      },
+      {
+        "id": "AI-22",
+        "title": "AI实时全双工语音通话低延迟调优：UDP转发、WebRTC防阻塞与抖动排障手册",
+        "url": "/ai-directory/ai-voice-tools/ai-realtime-voice-udp-webrtc-tuning/",
+        "angle": "深入传输层解决语音撕裂抢话问题，对比三网环境与移动端跨网切线保活方案。"
       },
       {
         "id": "SPEED-02",
         "title": "网络延迟、抖动、丢包率分别是什么意思？三大指标的体感影响",
         "url": "/tech-lab/speed-stability/latency-jitter-packet-loss-explained/",
         "angle": "直观对比平均延迟与抖动方差对实时音频卡顿和对话抢话体验的决定性影响。"
-      },
-      {
-        "id": "VLESS-08",
-        "title": "VLESS传输方式、流控与客户端兼容性详解：Vision、gRPC与全端适配",
-        "url": "/tech-lab/vless-reality/vless-transport-flow-and-client-compatibility/",
-        "angle": "说明原生传输层与常见封装在实时双向流传输时的延迟及 UDP 兼容性差异。"
       }
     ],
     "relatedLinks": [
