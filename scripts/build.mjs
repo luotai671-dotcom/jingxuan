@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadOrderedBrands } from './load-brands.mjs';
-import { buildBreadcrumbSchema, escapeHtml, renderLayout } from './templates.mjs';
+import { buildBreadcrumbSchema, escapeHtml, getAssetPrefix, renderLayout } from './templates.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -715,6 +715,10 @@ function renderFullArticlePage(site, article, relatedArticles) {
     )
     .join('\n');
 
+  const diagramHtml = article.diagram
+    ? `<figure class="tech-diagram-figure"><img class="tech-diagram-img" src="${escapeHtml(getAssetPrefix(article.url))}assets/${escapeHtml(article.diagram)}" alt="${escapeHtml(article.imageAlt || article.title)}" width="800" height="300" loading="lazy"><figcaption>${escapeHtml(article.imageAlt || article.title)}</figcaption></figure>`
+    : '';
+
   return `
     <section class="page-header-card">
       <div class="brand-meta-row">
@@ -732,6 +736,7 @@ function renderFullArticlePage(site, article, relatedArticles) {
 
     <article class="content-article">
       <div class="article-opening">${escapeHtml(article.opening)}</div>
+      ${diagramHtml}
       ${sectionsHtml}
       <div class="article-closing-box">
         <strong>总结与核验建议：</strong>${escapeHtml(article.closing)}
@@ -751,7 +756,7 @@ function renderFullArticlePage(site, article, relatedArticles) {
           <h2>相关深度文章推荐</h2>
           <p class="section-subtitle">继续阅览同系列专题长文，或返回全站文章目录检索。</p>
         </div>
-        <a class="btn btn-outline" href="/articles/">查看全站 32 篇文章</a>
+        <a class="btn btn-outline" href="/articles/">查看全站 64 篇文章</a>
       </div>
       <div class="grid-3">
         ${relatedHtml}
@@ -2202,7 +2207,7 @@ function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
       inLanguage: 'zh-CN',
       headline: article.title,
       description: article.description,
-      image: `${site.domain}/assets/logo.svg`,
+      image: article.diagram ? `${site.domain}/assets/${article.diagram}` : `${site.domain}/assets/logo.svg`,
       datePublished: article.updatedAt,
       dateModified: article.updatedAt,
       mainEntityOfPage: `${site.domain}${article.url}`,
@@ -2248,7 +2253,7 @@ function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
       inLanguage: 'zh-CN',
       headline: article.title,
       description: article.description,
-      image: `${site.domain}/assets/logo.svg`,
+      image: article.diagram ? `${site.domain}/assets/${article.diagram}` : `${site.domain}/assets/logo.svg`,
       datePublished: article.updatedAt,
       dateModified: article.updatedAt,
       mainEntityOfPage: `${site.domain}${article.url}`,
@@ -2307,7 +2312,7 @@ function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
       inLanguage: 'zh-CN',
       headline: article.title,
       description: article.description,
-      image: `${site.domain}/assets/logo.svg`,
+      image: article.diagram ? `${site.domain}/assets/${article.diagram}` : `${site.domain}/assets/logo.svg`,
       datePublished: article.updatedAt,
       dateModified: article.updatedAt,
       mainEntityOfPage: `${site.domain}${article.url}`,

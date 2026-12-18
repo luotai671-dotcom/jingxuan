@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-labelledby="vlessTitle">
+  <title id="vlessTitle">VLESS 与 Reality 握手机制及探测回落分流架构图</title>
+  <rect width="800" height="300" rx="14" fill="#F9F7F4" stroke="#D8D2C5" stroke-width="1.5"/>
+  <rect x="24" y="20" width="752" height="40" rx="8" fill="#16332E"/>
+  <text x="40" y="45" fill="#F2C166" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700">VLESS 轻量化无状态协议头与 Reality 借壳握手分流流程示意图</text>
+
+  <rect x="28" y="80" width="214" height="86" rx="10" fill="#FFFFFF" stroke="#2D5A50" stroke-width="1.5"/>
+  <text x="135" y="106" text-anchor="middle" fill="#16332E" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">合法客户端（uTLS 模拟）</text>
+  <text x="135" y="128" text-anchor="middle" fill="#4B5563" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">携带 UUID + 公钥 pbk + sid</text>
+  <text x="135" y="148" text-anchor="middle" fill="#477A68" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">XTLS-rprx-vision 打散嵌套特征</text>
+
+  <rect x="28" y="186" width="214" height="86" rx="10" fill="#FDFBF7" stroke="#9A8C78" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="135" y="212" text-anchor="middle" fill="#2A1926" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">陌生扫描器 / 普通浏览器</text>
+  <text x="135" y="234" text-anchor="middle" fill="#4B5563" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">未持有对应 ShortId 鉴权凭证</text>
+  <text x="135" y="254" text-anchor="middle" fill="#8A6320" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">发起标准 HTTPS 443 端口探测</text>
+
+  <line x1="242" y1="123" x2="296" y2="152" stroke="#1D423A" stroke-width="2.5"/>
+  <polygon points="292,144 303,156 287,156" fill="#1D423A"/>
+  <line x1="242" y1="229" x2="296" y2="196" stroke="#8A6320" stroke-width="2" stroke-dasharray="4 3"/>
+  <polygon points="288,194 303,192 294,205" fill="#8A6320"/>
+
+  <rect x="304" y="114" width="184" height="122" rx="10" fill="#2A1926" stroke="#C89A4B" stroke-width="2"/>
+  <text x="396" y="142" text-anchor="middle" fill="#F2C166" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">服务端鉴权分流器</text>
+  <text x="396" y="166" text-anchor="middle" fill="#F9F7F4" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">Xray-core / sing-box / mihomo</text>
+  <text x="396" y="188" text-anchor="middle" fill="#E5D4A8" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">校验 ClientHello 隐藏信物</text>
+  <text x="396" y="214" text-anchor="middle" fill="#F2C166" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="10.5">无自建小域名/证书暴露痕迹</text>
+
+  <line x1="488" y1="142" x2="544" y2="122" stroke="#477A68" stroke-width="2.5"/>
+  <polygon points="539,117 552,119 543,129" fill="#477A68"/>
+  <line x1="488" y1="208" x2="544" y2="228" stroke="#C89A4B" stroke-width="2"/>
+  <polygon points="543,221 552,231 539,233" fill="#C89A4B"/>
+
+  <rect x="554" y="80" width="218" height="86" rx="10" fill="#1D423A" stroke="#477A68" stroke-width="1.5"/>
+  <text x="663" y="106" text-anchor="middle" fill="#F2C166" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">进入 VLESS 数据转发</text>
+  <text x="663" y="128" text-anchor="middle" fill="#F9F7F4" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">去除内层重复加密损耗</text>
+  <text x="663" y="148" text-anchor="middle" fill="#E5D4A8" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">仅外层 TLS 1.3 保障安全传流</text>
+
+  <rect x="554" y="186" width="218" height="86" rx="10" fill="#FFFFFF" stroke="#C89A4B" stroke-width="1.5"/>
+  <text x="663" y="212" text-anchor="middle" fill="#16332E" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">透明回落至真实目标大站</text>
+  <text x="663" y="234" text-anchor="middle" fill="#4B5563" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">原封不动转发探测 ClientHello</text>
+  <text x="663" y="254" text-anchor="middle" fill="#8A6320" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">回传目标大站原厂 TLS 1.3 证书</text>
+</svg>

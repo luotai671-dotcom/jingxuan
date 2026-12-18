@@ -278,6 +278,7 @@
 
     <article class="content-article">
       <div class="article-opening">许多用户在挑选到一条延迟超低、速度飞快的香港专线节点后，满心欢喜地打开网页准备用 ChatGPT 写代码或向 Claude 提问，结果迎面撞上“所在地区不支持服务”或者无休止的人机验证转圈。另一边，好不容易切到美国节点连上了 AI，打开 Netflix 又提示只显示自制剧集。想要流媒体解锁与 AI 访问鱼和熊掌兼得，靠单个节点硬扛不如用策略分流精准分工。</div>
+      
       <h2 id="sec-1">一、AI 风控与流媒体版权背后的 IP 识别逻辑</h2>
       <p>流媒体平台与生成式 AI 平台虽然都看重出口 IP，但两者的校验重点截然不同。Netflix、Disney+ 等版权流媒体高度依赖 IP 归属的地理注册地以及该 IP 段是否被商业数据库标记为数据中心代理。部分落地机房虽位于香港或新加坡，但如果用的是高共享 IDC 机房 IP 且未配 DNS 解锁，流媒体平台就会自动屏蔽第三方版权片库，仅开放自家原创剧集。</p>
 <p>ChatGPT、Claude、Gemini 等主流 AI 平台则叠加了区域合规限制与反滥用风控评分两道关卡。首先，香港与少数地区被直接排除在多家大模型厂商的服务支持列表之外，因此无论香港专线有多快都无法直连；其次，面对多人共用同一个公网出口 IP 发起高频 API 请求的情况，风控模型会迅速降权该 IP 信誉分，导致弹出验证甚至触发账号异常封禁警示。</p>
@@ -334,7 +335,7 @@
           <h2>相关深度文章推荐</h2>
           <p class="section-subtitle">继续阅览同系列专题长文，或返回全站文章目录检索。</p>
         </div>
-        <a class="btn btn-outline" href="/articles/">查看全站 32 篇文章</a>
+        <a class="btn btn-outline" href="/articles/">查看全站 64 篇文章</a>
       </div>
       <div class="grid-3">
         <article class="card">

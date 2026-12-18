@@ -278,6 +278,7 @@
 
     <article class="content-article">
       <div class="article-opening">对于如今每天离不开 AI 辅助写作与编码的工程师来说，连不上外网只是最浅层的阻碍；更让人抓狂的往往是明明浏览器已经能打开谷歌搜索，Cursor 里的代码补全却转半天吐不出一个字、GitHub Copilot 频频报错 TLS 握手超时、或者命令行里的 Codex/Claude Code 一运行就直接中断。AI 编程工具与大模型网页端对链路稳定性、协议支持与出口洁净度有着远超普通网页的严苛胃口。</div>
+      
       <h2 id="sec-1">一、AI 编程工具为什么比普通网页更容易断连或风控</h2>
       <p>无论是网页端的 ChatGPT、Claude、Gemini，还是深度嵌入 IDE 和终端的 Cursor、GitHub Copilot 与 OpenAI Codex，它们在底层都重度依赖长生命周期的流式传输（Server-Sent Events / HTTP/2 / gRPC 多路复用）。当代理节点在晚高峰出现轻微瞬时丢包、或者客户端为了降延迟自动切换了出口节点时，一条正在逐字输出代码重构方案的 HTTP/2 流会被瞬间掐断，IDE 里往往直接弹出网络请求失败红框。</p>
 <p>另一方面，相比只读网页，AI 编程插件每天会向 API 网关发出极高密度的补全与上下文切片请求。如果用户连接在出口 IP 被大量同机场用户共用的低信誉节点上，极易触发 Cloudflare 质询拦截或 Anthropic/OpenAI 的区域风控锁定；更严重的情况是 IDE 默认走系统代理，可内置终端跑命令行智能体时却完全没走代理，造成插件通、终端死的两难割裂。</p>
@@ -334,7 +335,7 @@
           <h2>相关深度文章推荐</h2>
           <p class="section-subtitle">继续阅览同系列专题长文，或返回全站文章目录检索。</p>
         </div>
-        <a class="btn btn-outline" href="/articles/">查看全站 32 篇文章</a>
+        <a class="btn btn-outline" href="/articles/">查看全站 64 篇文章</a>
       </div>
       <div class="grid-3">
         <article class="card">

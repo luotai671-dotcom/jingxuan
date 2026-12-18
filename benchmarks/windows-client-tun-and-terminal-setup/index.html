@@ -278,6 +278,7 @@
 
     <article class="content-article">
       <div class="article-opening">在 Windows 桌面环境下配置代理，新手常常遇到一种令人抓狂的割裂现象：明明 Chrome 和 Edge 浏览器已经畅通无阻，可一打开桌面版聊天客户端、游戏启动器或者 PowerShell、Git 命令行拉取代码，依然原地卡死超时。症结并不在机场线路坏了，而在于 Windows 的系统代理机制本身存在天然盲区，需要结合 TUN 虚拟网卡模式与开发环境链路协同加以打通。</div>
+      
       <h2 id="sec-1">一、Windows 主流开源软件架构对比与系统代理边界</h2>
       <p>目前 Windows 10/11 生态中彻底告别早已停止维护的旧版 Clash 后，主流选择已收敛到四款积极更新的开源客户端。Clash Verge Rev 基于 Rust 与 Tauri 框架构建，界面清爽、内存占用低，内置最新 mihomo 核心，完全支持 23 家名录普遍采用的 VLESS 协议；FlClash 在跨平台界面一致性与轻量交互上表现出色；v2rayN 作为老牌开源工具原生兼容 Xray 与 sing-box 双核心，适合习惯按节点列表直接切换的用户；而 GUI.for.SingBox 则深受喜欢原生 sing-box 规则语法的进阶玩家青睐。</p>
 <p>理解 Windows 代理行为的关键在于分清“系统代理（System Proxy）”与“虚拟网卡（TUN Mode）”。系统代理只是往 Windows 注册表写入本地环回端口（如 127.0.0.1:7897），只有遵循这套 WinINET 接口的浏览器会主动读取；大量桌面端软件、命令行工具、Node/Python 包管理器乃至 UWP 应用默认完全无视系统代理。</p>
@@ -334,7 +335,7 @@
           <h2>相关深度文章推荐</h2>
           <p class="section-subtitle">继续阅览同系列专题长文，或返回全站文章目录检索。</p>
         </div>
-        <a class="btn btn-outline" href="/articles/">查看全站 32 篇文章</a>
+        <a class="btn btn-outline" href="/articles/">查看全站 64 篇文章</a>
       </div>
       <div class="grid-3">
         <article class="card">

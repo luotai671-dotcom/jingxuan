@@ -17,6 +17,10 @@ function charLen(text = '') {
   return String(text).replace(/\s+/g, '').length;
 }
 
+function cnCharLen(text = '') {
+  return (String(text).match(/[\u4e00-\u9fff]/g) || []).length;
+}
+
 function getTrigrams(text = '') {
   const clean = String(text).replace(/[\s\p{P}]/gu, '');
   const set = new Set();
@@ -164,6 +168,62 @@ export async function runContentAudit() {
   if (iplcCount < 8) errors.push(`IPLC tech articles < 8 (got ${iplcCount})`);
   if (vlessCount < 8) errors.push(`VLESS tech articles < 8 (got ${vlessCount})`);
   if (speedCount < 8) errors.push(`SPEED tech articles < 8 (got ${speedCount})`);
+
+  // 2.5 Technical articles strict quality gates (32 articles across 4 channels)
+  const techArticles = articles.filter((a) => /^(IEPL|IPLC|VLESS|SPEED)-/.test(a.id));
+  const seenAlts = new Set();
+  const techStatsList = [];
+  let minTechFaqCnChars = Infinity;
+  let techFaqCount = 0;
+  for (const a of techArticles) {
+    const proseWithHeadings = [
+      a.opening,
+      a.closing,
+      ...(a.sections || []).flatMap((s) => [
+        s.h2,
+        ...(s.paragraphs || []),
+        ...(s.h3s || []).flatMap((h) => [h.heading, ...(h.paragraphs || [])])
+      ])
+    ].join('\n');
+    const cnCount = cnCharLen(proseWithHeadings);
+    techStatsList.push({ id: a.id, cnChars: cnCount, h2Count: (a.sections || []).length });
+    if (cnCount < 1800) {
+      errors.push(`Tech article ${a.id} pure Chinese chars ${cnCount} < 1800`);
+    }
+    if ((a.sections || []).length < 5) {
+      errors.push(`Tech article ${a.id} expected >= 5 H2 sections, got ${(a.sections || []).length}`);
+    }
+    if (!a.diagram || !a.imageAlt || charLen(a.imageAlt) < 10) {
+      errors.push(`Tech article ${a.id} missing diagram or descriptive imageAlt`);
+    } else if (seenAlts.has(a.imageAlt)) {
+      errors.push(`Duplicate imageAlt on tech article ${a.id}: "${a.imageAlt}"`);
+    } else {
+      seenAlts.add(a.imageAlt);
+    }
+    if (!Array.isArray(a.faqs) || a.faqs.length < 3) {
+      errors.push(`Tech article ${a.id} expected >= 3 FAQs, got ${a.faqs?.length || 0}`);
+    }
+    for (const f of a.faqs || []) {
+      techFaqCount++;
+      const fCn = cnCharLen(f.a);
+      if (fCn < minTechFaqCnChars) minTechFaqCnChars = fCn;
+      if (fCn < 200) {
+        errors.push(`Tech article ${a.id} FAQ answer pure Chinese chars ${fCn} < 200: "${f.q}"`);
+      }
+    }
+  }
+  const requiredTechKeywords = [
+    'IEPL是什么', 'IPLC是什么', 'VLESS是什么', '跨境网络测速', '网络稳定性', '机场线路评测',
+    'IEPL和IPLC区别', 'IEPL专线', 'IPLC独享电路', 'VLESS Reality', 'Reality与TLS区别',
+    '网络延迟测试', '丢包率测试', '晚高峰测速', '跨境线路稳定性',
+    'IEPL专线是否稳定', 'IPLC线路怎么测试', 'VLESS配置教程', 'Xray-core配置',
+    'sing-box兼容性', '跨境网络延迟高怎么办', '网络抖动如何解决', '机场线路如何选择'
+  ];
+  const techCorpus = techArticles.map((a) => JSON.stringify(a)).join('\n');
+  const missingTechKeywords = requiredTechKeywords.filter((k) => !techCorpus.includes(k));
+  for (const k of missingTechKeywords) {
+    errors.push(`Tech articles corpus missing required keyword: "${k}"`);
+  }
 
   // 3. Homepage 20 core questions x 3 subsections check
   if (questions.length !== 20) errors.push(`Expected 20 homepage questions, got ${questions.length}`);
@@ -329,7 +389,14 @@ export async function runContentAudit() {
       maxFaqSim: Number(maxFaqSim.toFixed(3)),
       maxBrandSim: Number(maxBrandSim.toFixed(3)),
       budgetTopicCounts: { freeCount, oneYuanCount, oneCentCount, cheapCount },
-      techTrackCounts: { ieplCount, iplcCount, vlessCount, speedCount }
+      techTrackCounts: { ieplCount, iplcCount, vlessCount, speedCount },
+      techQualitySummary: {
+        minCnChars: Math.min(...techStatsList.map((s) => s.cnChars)),
+        maxCnChars: Math.max(...techStatsList.map((s) => s.cnChars)),
+        techFaqCount,
+        minTechFaqCnChars,
+        missingTechKeywords
+      }
     }
   };
 }

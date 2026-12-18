@@ -20,9 +20,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../../../styles/tokens.css">
   <link rel="stylesheet" href="../../../styles/main.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"Xray-core与sing-box如何配置和使用VLESS？核心参数与选型指南","description":"逐字段拆解 Xray-core 与 sing-box 两大主流现代开源代理核心在配置 VLESS、XTLS Vision 与 Reality 时的 JSON 映射关系及终端选型准则。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":"https://jichangjingxuan.homes/tech-lab/vless-reality/xray-core-and-sing-box-vless-guide/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"Xray-core与sing-box如何配置和使用VLESS？核心参数与选型指南","description":"逐字段拆解 Xray-core 与 sing-box 两大主流现代开源代理核心在配置 VLESS、XTLS Vision 与 Reality 时的 JSON 映射关系及终端选型准则。","image":"https://jichangjingxuan.homes/assets/diagram-vless-reality.svg","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":"https://jichangjingxuan.homes/tech-lab/vless-reality/xray-core-and-sing-box-vless-guide/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"传输与线路技术专题","item":"https://jichangjingxuan.homes/tech-lab/"},{"@type":"ListItem","position":3,"name":"VLESS 与 Reality 协议解析","item":"https://jichangjingxuan.homes/tech-lab/vless-reality/"},{"@type":"ListItem","position":4,"name":"VLESS-06","item":"https://jichangjingxuan.homes/tech-lab/vless-reality/xray-core-and-sing-box-vless-guide/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我的机场提供的是一键 Clash Meta 订阅链接，还能用 sing-box 官方原版客户端直接导入吗？","acceptedAnswer":{"@type":"Answer","text":"不能直接原封不动导入。Clash Meta（mihomo）采用的是特定格式的 YAML 配置文件（通常包含 `proxies`、`proxy-groups` 与 `rules` 字段），而 sing-box 核心读取的是另一套自己独有的模块化 JSON 结构文件（分为 `dns`、`inbounds`、`outbounds` 和 `route`）。目前有些高配机场官网面板会在「一键导入 / 复制订阅」菜单旁同时原生给出针对 sing-box 格式的专用订阅链接；若官方暂无直接输出，建议直接在本地桌面选用内置 mihomo 的 Clash Verge Rev 等客户端即可完美适配全套新特性，不必强求去陌生网页在线转换暴露鉴权链接。"}},{"@type":"Question","name":"在自己写 sing-box 或 Xray 配置时，为什么开了 `xtls-rprx-vision` 后反而提示不允许和 WebSocket 传输一起开启？","acceptedAnswer":{"@type":"Answer","text":"因为 `xtls-rprx-vision` 流控机制在底层设计上依赖直接控制原始 TCP 套接字（`network: tcp`）外加原生 TLS 或 Reality 会话接管内部 TLS 帧结构，从而达成打散识别并跳过二次加解密的目的；而一旦你选用了基于上层应用的 WebSocket、gRPC 或 HTTPUpgrade 传输方式，数据包已经被打包交由 HTTP 消息框架按块传输了，Vision 流控就无法直接控制裸 TCP 包边界，所以校验程序会报错互斥。搭配 WebSocket 或 gRPC 时直接留空 `flow` 字段即可正常连接。"}},{"@type":"Question","name":"电脑上同时安装了 v2rayN（底层可选 Xray/sing-box）和 Clash Verge Rev，能同时开着使用吗？","acceptedAnswer":{"@type":"Answer","text":"绝对不要在同一时间让两款代理软件一起开着并接管系统流量。无论软件底层采用的是 Xray、sing-box 还是 mihomo 内核，同一台操作系统里任何时刻只应允许一款代理工具启用系统 HTTP 代理或打开 TUN 虚拟网卡。如果两款工具互抢 Windows/macOS 系统代理端口配置、或同时生成冲突虚拟网卡接管默认路由表，轻则立刻引发本地环回流量死循环导致全机瞬间断网报错，重则把本地网络接口卡死。对比两款软件手感前，务必完整退出前一个再开下一个。"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我的机场提供的是一键 Clash Meta 订阅链接，还能用 sing-box 官方原版客户端直接导入吗？","acceptedAnswer":{"@type":"Answer","text":"不能直接原封不动导入，这是因为两者所读取的配置结构语法规范完全不同。Clash Meta（mihomo）体系读取的是遵循 YAML 缩进语法格式的描述文件，主要围绕代理服务器清单、策略组以及路由规则列表组织；而 sing-box 核心则坚持使用自身独创的纯模块化 JSON 结构文件，将本地 DNS 解析、入站接管、出站代理以及路由规则严格分块编排。当前部分功能完善的服务商会在面板「一键导出订阅」菜单旁同时原生提供对应两种格式的专用地址；若官方暂时未列出单独格式，推荐直接在电脑上选用内置兼容引擎的开源图形软件即可完美使用全部节点，切忌把私人鉴权订阅地址上传给来源未知的第三方在线转换网站以防令牌被窃。"}},{"@type":"Question","name":"在自己写 sing-box 或 Xray 配置时，为什么开了 `xtls-rprx-vision` 后反而提示不允许和 WebSocket 传输一起开启？","acceptedAnswer":{"@type":"Answer","text":"原因在于流控机制 `xtls-rprx-vision` 的底层算法在设计原理上，高度依赖于直接控制原生最底层的连续传输控制协议套接字连接，并配合外层原生加密会话去动态接管内部数据包边界，从而达到打散内嵌加密套娃特征、消除双重校验拖累的目标。然而一旦你在配置文件里切换使用了基于上层应用分帧转发的 WebSocket、gRPC 或者是 HTTPUpgrade 传输方式时，原本的数据包已经被打包重新装进了应用层长连接 HTTP 报文块之中，流控模块再也无法直接感知和调度裸数据流边界，因此配置校验引擎会在启动阶段直接阻止二者同时生效，此时留空流控参数字段即可顺利通过加载并正常转发流量。"}},{"@type":"Question","name":"电脑上同时安装了 v2rayN（底层可选 Xray/sing-box）和 Clash Verge Rev，能同时开着使用吗？","acceptedAnswer":{"@type":"Answer","text":"绝对不要在同一时间让两款代理客户端软件一起保持开启状态并尝试同步接管操作系统的上网流量。无论软件背后具体调度的是哪一个开源核心，同一台正在运行的个人电脑操作系统中任何时候都只应允许单一一款主力代理工具配置系统 HTTP 代理端口或者接管虚拟网卡接口。如果两款功能重叠的软件在后台同时开启，它们极易互相反复改写 Windows/macOS 的系统默认网关代理表或互相抢占 `7890` 等本机监听端口，轻则立刻产生本地网络回环死循环造成整台设备瞬间全面断网，重则彻底把默认网卡路由卡乱。切换对比不同工具手感前，务必确认前一个软件已完全退出托盘进程后再开启另一个。"}},{"@type":"Question","name":"Linux 服务器部署 sing-box 配置 VLESS 时，老版 rule_set 和新式本地规则文件有什么需要注意的？","acceptedAnswer":{"@type":"Answer","text":"近年来开源多协议内核社区在规则库演化方面进行了大幅度格式迭代：早年常用的臃肿二进制本地规则大文件，正在快速被轻量化、可分主题按需异步更新的现代标准 `.srs` 编译规则集格式取代。如果在服务器或软路由里仍盲目照搬两三年前网贴里的老旧配置模板字段，极易在升级新版核心后遇到废弃参数警告甚至报错崩溃停服。动手编写或调试脚本前务必先行前往官方 GitHub 文档对照当前安装版本号的完整 schema 说明，测试阶段优先通过命令行检查参数语法验证命令过关后，再交由系统后台守护运行。"}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至正文</a>
@@ -278,6 +278,7 @@
 
     <article class="content-article">
       <div class="article-opening">全库 23 家已建档服务商全面支持 VLESS 协议的今天，真正落地到个人桌面上负责解析、连接和分流的底层引擎，绕不开 Xray-core 与 sing-box（以及基于 Clash.Meta 演进而来的 mihomo）三大主流开源内核。无论你是直接使用桌面 GUI 壳子一键导入订阅，还是喜欢在 Linux/软路由手写配置文件，看懂这两大引擎对 VLESS 核心参数的定义和差异都能帮你少走大量排错弯路。</div>
+      <figure class="tech-diagram-figure"><img class="tech-diagram-img" src="../../../assets/diagram-vless-reality.svg" alt="Xray-core 与 sing-box 核心解析 VLESS、Vision 流控与分流规则配置架构图" width="800" height="300" loading="lazy"><figcaption>Xray-core 与 sing-box 核心解析 VLESS、Vision 流控与分流规则配置架构图</figcaption></figure>
       <h2 id="sec-1">一、Xray-core 与 sing-box 的工程基因及适用端环境区分</h2>
       <p>Xray-core 直接继承自 V2Ray 技术谱系，是目前所有新式 VLESS 特性——特别是 XTLS-rprx-vision 流控和 Reality 机制——最原汁原味的首发发源地。在 Windows 经典的 v2rayN、Android 的 v2rayNG 以及众多第三方自建服务器后端脚本上，它至今依然占有极其庞大的基数。</p>
 <p>sing-box 则是从零重新构想打造的「通用现代全栈代理平台核心」，特点是配置文件高度模块化、内置极其强悍严谨的 TUN 虚拟网卡、规则集路由与多协议同构转发引擎，同时保持着对桌面 GUI 客户端（如 SFI/SFM/SFA、GUI.for.SingBox、Hiddify）和 Linux 服务器 `systemd` 守护进程的原生极简跨端一致性。</p>
@@ -297,10 +298,22 @@
           <p>无论在 Xray 的 `dns` + `routing` 里还是 sing-box 1.8+ 专属 `route.rules` 中，都务必将境外未知请求优先经由无污染 DoH 解析，同时用规则集明确把 `geosite-cn`、`geoip-cn` 和局域网私有保留 IP 段划归 `direct` 直连出站，避免看国内视频或下载手机更新消耗昂贵专线配额。</p>
 <h3>借助机场自带订阅转换工具减轻纯手工编排负担</h3>
           <p>普通商业机场通常在面板直接提供一键对应 Clash Meta 或 sing-box/通用链接的标准化导出地址，不推荐把个人宝贵的鉴权链接喂给来源陌生的网上在线转换工具。确认主客户端选定并更新好内置订阅核心，点击一键同步后再单独补充少量自定义 AI/开发规则即可长期省心使用。</p>
+<h2 id="sec-4">四、Xray-core、sing-box 与 mihomo 选型对比及配置验收步骤</h2>
+      <p>把核心生态放入真实日常使用场景对照时，三大开源内核各有鲜明定位：原厂 Xray-core 与服务端创新特性保持零延迟同步；sing-box 以多端模块化与极其精简的规则/DNS 统一路由管线见长（桌面路由与移动端都保持良好 sing-box兼容性）；而 mihomo（Clash Meta）配合 Clash Verge Rev 等桌面壳，则在可视化节点分组切换、便捷订阅管理上对中文普通用户最友好。同样提示：本站当前未对具体 23 家品牌测出实测速率（统一标记待核验），请自行配置后按统一时间窗口、城市地点、网络环境及 204/单流下载法验证。</p>
+      <h3>配置完成后必跑的四步本地分流与泄漏核对</h3>
+          <p>第一确认客户端已按官方文档写清本地入站端口或 TUN 虚拟网卡参数，并在路由表中置入最新的中国大陆 GeoSite/GeoIP 直连列表；第二打开诊断箱执行 IP 归属与 DNS 防泄漏检测确保国内外域名各自出站不串道；第三锁定单节点分别于早十点闲时与晚九点高峰测试 204 响应与开源软件镜像单连接下载曲线；第四检查面板扣费流量确定无国内媒体误走代理漏算。</p>
+<h3>如何在单订阅格式与自定义手写配置之间稳妥衔接</h3>
+          <p>即便主订阅来源于机场一键导出，用户仍可在现代桌面客户端内运用「覆写（Override/Script）」脚本安全注入局部专属的 AI 域名或公司内网直连白名单，既不覆盖官方订阅的节点自动刷新，又能灵活实现精细化分流。</p>
+<h2 id="sec-5">五、手写配置文件常见致命报错排查及不同设备用户指南</h2>
+      <p>不管是手写 JSON 配置还是使用可视化客户端切换内核，只要字段拼写与参数互斥规矩有一处疏漏，程序就会在启动日志直接抛出失败退出提示。</p>
+      <h3>核对 JSON 逗号语法、互斥流控开关与核心版本不对齐故障</h3>
+          <p>配置启动报解码失败，最常见的低级坑就是手写配置文件里多出一个末尾多余逗号或用了旧模板废弃字段；如在日志看到流控与非纯连接协议报错冲突，务必记住启用 WebSocket/gRPC 时须把 `flow` 置空，仅有标准 TCP 外加 TLS/Reality 时才填 `xtls-rprx-vision`；并保持核芯定期跟上最新发行版。</p>
+<h3>给 Linux 网关、日常办公与极简新手的分层软件推荐</h3>
+          <p>硬核服务器与开源路由折腾者推荐原生 sing-box 配合体系化守护进程；多端上班族与新手日常直接上基于 mihomo 或兼容多核的开源图形客户端并一键导入标准官方订阅最为省心可靠。</p>
       <div class="article-closing-box">
         <strong>总结与核验建议：</strong>无论桌面和服务器最终采用 Xray-core 的原汁原味还是 sing-box 的统一架构体系，掌握 `uuid`、无内加密占位、`flow` 流控、`uTLS` 指纹模拟与 `Reality` 密钥对这几项关键字段，配合好内置直连规则和版本更新校验，就能让你从容应对任何现代 VLESS 订阅导入与手工编排。
       </div>
-      <h2 id="sec-4" style="margin-top:24px;">延伸阅读与站内关联入口</h2><ul><li><a href="/tech-lab/vless-reality/vless-connection-failures-troubleshooting/">排查 VLESS 连接报错与握手异常</a></li>
+      <h2 id="sec-6" style="margin-top:24px;">延伸阅读与站内关联入口</h2><ul><li><a href="/tech-lab/vless-reality/vless-connection-failures-troubleshooting/">排查 VLESS 连接报错与握手异常</a></li>
 <li><a href="/tech-lab/vless-reality/vless-transport-flow-and-client-compatibility/">了解 VLESS 全端传输流控与客户端兼容</a></li>
 <li><a href="/clients/linux/">查看 Linux sing-box 与透明转发教程</a></li></ul>
     </article>
@@ -315,15 +328,19 @@
     <div class="faq-list">
       <div class="faq-item">
         <h3>我的机场提供的是一键 Clash Meta 订阅链接，还能用 sing-box 官方原版客户端直接导入吗？</h3>
-        <p>不能直接原封不动导入。Clash Meta（mihomo）采用的是特定格式的 YAML 配置文件（通常包含 `proxies`、`proxy-groups` 与 `rules` 字段），而 sing-box 核心读取的是另一套自己独有的模块化 JSON 结构文件（分为 `dns`、`inbounds`、`outbounds` 和 `route`）。目前有些高配机场官网面板会在「一键导入 / 复制订阅」菜单旁同时原生给出针对 sing-box 格式的专用订阅链接；若官方暂无直接输出，建议直接在本地桌面选用内置 mihomo 的 Clash Verge Rev 等客户端即可完美适配全套新特性，不必强求去陌生网页在线转换暴露鉴权链接。</p>
+        <p>不能直接原封不动导入，这是因为两者所读取的配置结构语法规范完全不同。Clash Meta（mihomo）体系读取的是遵循 YAML 缩进语法格式的描述文件，主要围绕代理服务器清单、策略组以及路由规则列表组织；而 sing-box 核心则坚持使用自身独创的纯模块化 JSON 结构文件，将本地 DNS 解析、入站接管、出站代理以及路由规则严格分块编排。当前部分功能完善的服务商会在面板「一键导出订阅」菜单旁同时原生提供对应两种格式的专用地址；若官方暂时未列出单独格式，推荐直接在电脑上选用内置兼容引擎的开源图形软件即可完美使用全部节点，切忌把私人鉴权订阅地址上传给来源未知的第三方在线转换网站以防令牌被窃。</p>
       </div>
 <div class="faq-item">
         <h3>在自己写 sing-box 或 Xray 配置时，为什么开了 `xtls-rprx-vision` 后反而提示不允许和 WebSocket 传输一起开启？</h3>
-        <p>因为 `xtls-rprx-vision` 流控机制在底层设计上依赖直接控制原始 TCP 套接字（`network: tcp`）外加原生 TLS 或 Reality 会话接管内部 TLS 帧结构，从而达成打散识别并跳过二次加解密的目的；而一旦你选用了基于上层应用的 WebSocket、gRPC 或 HTTPUpgrade 传输方式，数据包已经被打包交由 HTTP 消息框架按块传输了，Vision 流控就无法直接控制裸 TCP 包边界，所以校验程序会报错互斥。搭配 WebSocket 或 gRPC 时直接留空 `flow` 字段即可正常连接。</p>
+        <p>原因在于流控机制 `xtls-rprx-vision` 的底层算法在设计原理上，高度依赖于直接控制原生最底层的连续传输控制协议套接字连接，并配合外层原生加密会话去动态接管内部数据包边界，从而达到打散内嵌加密套娃特征、消除双重校验拖累的目标。然而一旦你在配置文件里切换使用了基于上层应用分帧转发的 WebSocket、gRPC 或者是 HTTPUpgrade 传输方式时，原本的数据包已经被打包重新装进了应用层长连接 HTTP 报文块之中，流控模块再也无法直接感知和调度裸数据流边界，因此配置校验引擎会在启动阶段直接阻止二者同时生效，此时留空流控参数字段即可顺利通过加载并正常转发流量。</p>
       </div>
 <div class="faq-item">
         <h3>电脑上同时安装了 v2rayN（底层可选 Xray/sing-box）和 Clash Verge Rev，能同时开着使用吗？</h3>
-        <p>绝对不要在同一时间让两款代理软件一起开着并接管系统流量。无论软件底层采用的是 Xray、sing-box 还是 mihomo 内核，同一台操作系统里任何时刻只应允许一款代理工具启用系统 HTTP 代理或打开 TUN 虚拟网卡。如果两款工具互抢 Windows/macOS 系统代理端口配置、或同时生成冲突虚拟网卡接管默认路由表，轻则立刻引发本地环回流量死循环导致全机瞬间断网报错，重则把本地网络接口卡死。对比两款软件手感前，务必完整退出前一个再开下一个。</p>
+        <p>绝对不要在同一时间让两款代理客户端软件一起保持开启状态并尝试同步接管操作系统的上网流量。无论软件背后具体调度的是哪一个开源核心，同一台正在运行的个人电脑操作系统中任何时候都只应允许单一一款主力代理工具配置系统 HTTP 代理端口或者接管虚拟网卡接口。如果两款功能重叠的软件在后台同时开启，它们极易互相反复改写 Windows/macOS 的系统默认网关代理表或互相抢占 `7890` 等本机监听端口，轻则立刻产生本地网络回环死循环造成整台设备瞬间全面断网，重则彻底把默认网卡路由卡乱。切换对比不同工具手感前，务必确认前一个软件已完全退出托盘进程后再开启另一个。</p>
+      </div>
+<div class="faq-item">
+        <h3>Linux 服务器部署 sing-box 配置 VLESS 时，老版 rule_set 和新式本地规则文件有什么需要注意的？</h3>
+        <p>近年来开源多协议内核社区在规则库演化方面进行了大幅度格式迭代：早年常用的臃肿二进制本地规则大文件，正在快速被轻量化、可分主题按需异步更新的现代标准 `.srs` 编译规则集格式取代。如果在服务器或软路由里仍盲目照搬两三年前网贴里的老旧配置模板字段，极易在升级新版核心后遇到废弃参数警告甚至报错崩溃停服。动手编写或调试脚本前务必先行前往官方 GitHub 文档对照当前安装版本号的完整 schema 说明，测试阶段优先通过命令行检查参数语法验证命令过关后，再交由系统后台守护运行。</p>
       </div>
     </div>
   </section>
@@ -334,7 +351,7 @@
           <h2>相关深度文章推荐</h2>
           <p class="section-subtitle">继续阅览同系列专题长文，或返回全站文章目录检索。</p>
         </div>
-        <a class="btn btn-outline" href="/articles/">查看全站 32 篇文章</a>
+        <a class="btn btn-outline" href="/articles/">查看全站 64 篇文章</a>
       </div>
       <div class="grid-3">
         <article class="card">
@@ -363,6 +380,8 @@
         <li><a href="#sec-1">一、Xray-core 与 sing-box 的工程基因及适用端环境区分</a></li>
         <li><a href="#sec-2">二、VLESS 节点在 Xray 与 sing-box 出站配置里的必填字段对照</a></li>
         <li><a href="#sec-3">三、打通规则集、Fake-IP 与系统 TUN 的实操收尾步骤</a></li>
+        <li><a href="#sec-4">四、Xray-core、sing-box 与 mihomo 选型对比及配置验收步骤</a></li>
+        <li><a href="#sec-5">五、手写配置文件常见致命报错排查及不同设备用户指南</a></li>
         <li><a href="#page-faq">VLESS-06 常见问答 FAQ</a></li>
       </ul>
     </section>

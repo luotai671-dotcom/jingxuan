@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-labelledby="speedTitle">
+  <title id="speedTitle">跨境网络测速与 24 小时稳态基准验收流程及测试四要素标注图</title>
+  <rect width="800" height="300" rx="14" fill="#F9F7F4" stroke="#D8D2C5" stroke-width="1.5"/>
+  <rect x="24" y="20" width="752" height="40" rx="8" fill="#16332E"/>
+  <text x="40" y="45" fill="#F2C166" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700">跨境测速与长期稳态基准：可复现四步测试闭环与必录环境要素</text>
+
+  <rect x="28" y="82" width="166" height="114" rx="10" fill="#FFFFFF" stroke="#2D5A50" stroke-width="1.5"/>
+  <text x="111" y="108" text-anchor="middle" fill="#16332E" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">Step 1 本地净场</text>
+  <text x="111" y="130" text-anchor="middle" fill="#4B5563" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">千兆有线 / 近距 5GHz</text>
+  <text x="111" y="149" text-anchor="middle" fill="#4B5563" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">关网盘/BT/系统更新</text>
+  <text x="111" y="171" text-anchor="middle" fill="#8A6320" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">锁定 Rule 手动单节点</text>
+
+  <line x1="194" y1="139" x2="216" y2="139" stroke="#C89A4B" stroke-width="2.5"/>
+  <polygon points="214,134 224,139 214,144" fill="#C89A4B"/>
+
+  <rect x="226" y="82" width="166" height="114" rx="10" fill="#FFFFFF" stroke="#2D5A50" stroke-width="1.5"/>
+  <text x="309" y="108" text-anchor="middle" fill="#16332E" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">Step 2 204 连续采样</text>
+  <text x="309" y="130" text-anchor="middle" fill="#4B5563" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">端到端 HTTP 204 探针</text>
+  <text x="309" y="149" text-anchor="middle" fill="#4B5563" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">记录均值/P95 抖动与丢包</text>
+  <text x="309" y="171" text-anchor="middle" fill="#8A6320" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">早十点对比晚九点半</text>
+
+  <line x1="392" y1="139" x2="414" y2="139" stroke="#C89A4B" stroke-width="2.5"/>
+  <polygon points="412,134 422,139 412,144" fill="#C89A4B"/>
+
+  <rect x="424" y="82" width="166" height="114" rx="10" fill="#1D423A" stroke="#C89A4B" stroke-width="2"/>
+  <text x="507" y="108" text-anchor="middle" fill="#F2C166" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">Step 3 单流持续曲线</text>
+  <text x="507" y="130" text-anchor="middle" fill="#F9F7F4" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">晚高峰拉取 200MB 镜像</text>
+  <text x="507" y="149" text-anchor="middle" fill="#F9F7F4" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">看前 30 秒平滑稳定度</text>
+  <text x="507" y="171" text-anchor="middle" fill="#E5D4A8" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">拒绝 16 并发虚高跑分</text>
+
+  <line x1="590" y1="139" x2="612" y2="139" stroke="#C89A4B" stroke-width="2.5"/>
+  <polygon points="610,134 620,139 610,144" fill="#C89A4B"/>
+
+  <rect x="622" y="82" width="150" height="114" rx="10" fill="#FFFFFF" stroke="#2D5A50" stroke-width="1.5"/>
+  <text x="697" y="108" text-anchor="middle" fill="#16332E" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">Step 4 会话与倍率</text>
+  <text x="697" y="130" text-anchor="middle" fill="#4B5563" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">SSH 15 分钟保活检查</text>
+  <text x="697" y="149" text-anchor="middle" fill="#4B5563" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">AI 流式吐字 + 4K 拖拽</text>
+  <text x="697" y="171" text-anchor="middle" fill="#8A6320" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11">对照面板流量倍率扣费</text>
+
+  <rect x="28" y="214" width="744" height="64" rx="8" fill="#2A1926"/>
+  <text x="44" y="239" fill="#F2C166" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700">客观测速数据记录规范（必须随结果一并写明）：</text>
+  <text x="44" y="261" fill="#F9F7F4" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="12">① 测试时间窗口（早间/晚 20:00–23:30）  ② 测试城市地点  ③ 本地宽带运营商（电信/联通/移动/5G）  ④ 单流与端到端测试方法</text>
+</svg>

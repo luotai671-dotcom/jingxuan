@@ -1287,6 +1287,30 @@ tr:last-child td {
   margin-bottom: 18px;
 }
 
+.tech-diagram-figure {
+  margin: 0 0 22px;
+  padding: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.tech-diagram-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.tech-diagram-figure figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: center;
+}
+
 .article-closing-box {
   margin-top: 22px;
   padding: 16px 18px;
