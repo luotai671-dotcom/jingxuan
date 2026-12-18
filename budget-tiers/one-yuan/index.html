@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="拆解一元机场套餐的真实带宽、节点倍率与风控策略，指导用户将其合理定位为轻量备用线路。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/budget-tiers/one-yuan/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/budget-tiers/one-yuan/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"一元机场专题","item":"https://jichangjingxuan.homes/budget-tiers/one-yuan/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"一元机场和八元起步的正规建档入门机场，在实际架构和运维上差在哪里？","acceptedAnswer":{"@type":"Answer","text":"两者虽然在价格上看似只差了七块钱，但在底层资源预算空间上却是两个截然不同的世界。一元月付套餐几乎只能支撑成本最低的普通公网直连大盘机或极高并发共享中转，并且往往砍掉了人工工单客服、限制较低端口速率或严格限定节点数量；而本站建档名录中的八元起步品牌（如闪电鼠、大佬云、云界线、神行加速、榴莲云、环球梯）则普遍采用了现代 VLESS 协议与 IEPL/内网专线定位。虽然具体实测数据仍待核验，但从成本逻辑上看，八元档显然更有余地配置稳定的国内多线接入。"}},{"@type":"Question","name":"打算花一块钱买个一元机场当备用线路，下单前要重点核对哪几项条款？","acceptedAnswer":{"@type":"Answer","text":"用极低成本构建第二备用订阅是非常聪明且实用的策略，但即便只花一块钱也要快速过一遍四项核心条件：第一，确认标价一元究竟是常态月付价格，还是仅限新客首月一元的引流优惠（避免次月突然涨价）；第二，看清流量有效天数与每月配额，确认至少包含数 GB 到数十 GB 足以应付临时突发故障；第三，确认是否提供标准的 Clash/mihomo 或通用订阅链接，绝不装专用软件；第四，核对是否限制为单设备且记录备用面板域名，提前在本地客户端保存好备份配置。"}},{"@type":"Question","name":"可以把一元机场作为主力用来长期挂着看 4K 视频或者跑远程 SSH 开发吗？","acceptedAnswer":{"@type":"Answer","text":"极不建议。一元档位的商业模式决定了单台服务器并发负载通常较高、且缺乏对跨境公网晚高峰拥塞的专线隔离能力。看 4K 高清流媒体需要长期维持三十至五十 Mbps 以上的平直单线程吞吐，一元线路在晚八点半后几乎必然频繁降画质或转圈缓冲；而远程 SSH 和终端编码对网络抖动极为敏感，公网直连频繁丢包会导致终端频繁卡死断开。因此一元服务应明确锁定在轻度浏览或极端断网救急场景；真正需要长期看 4K 或稳定开发运维的用户，建议转向十五至二十五元档位的专线架构服务，并务必先以月付周期验证自家宽带适应度。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -299,7 +299,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -348,7 +348,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

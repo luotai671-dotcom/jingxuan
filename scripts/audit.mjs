@@ -204,20 +204,24 @@ async function runAudit() {
         }
       }
 
+      const pageBase = `https://jichangjingxuan.homes${route}`;
       const hrefs = extractAttr(html, /href="([^"]+)"/gi);
       for (const href of hrefs) {
         if (href.startsWith('http://') || href.startsWith('https://')) continue;
-        if (href.startsWith('/styles/') || href.startsWith('/assets/')) {
-          allAssetRefs.add(href);
-        } else if (href.startsWith('/go/')) {
+        if (href.startsWith('/go/')) {
           // Checked via real 302 tests below
         } else if (href.startsWith('/') || href.startsWith('#')) {
           allInternalLinks.add(JSON.stringify({ from: route, href }));
+        } else {
+          const resolvedAsset = new URL(href, pageBase).pathname;
+          allAssetRefs.add(resolvedAsset);
         }
       }
       const srcs = extractAttr(html, /src="([^"]+)"/gi);
       for (const src of srcs) {
-        if (src.startsWith('/')) allAssetRefs.add(src);
+        if (src.startsWith('http://') || src.startsWith('https://')) continue;
+        const resolvedSrc = src.startsWith('/') ? src : new URL(src, pageBase).pathname;
+        allAssetRefs.add(resolvedSrc);
       }
 
       if (/href=["'][^"']*sitemap\.xml["']/i.test(html)) {

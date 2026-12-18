@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="辨析一分钱试用活动背后的注册绑定限制、体验流量上限以及转正续费后的真实套餐价格。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/budget-tiers/one-cent/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/budget-tiers/one-cent/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"一分机场专题","item":"https://jichangjingxuan.homes/budget-tiers/one-cent/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"一分机场体验活动到期后，如果我想继续使用正价套餐需要注意什么过渡问题？","acceptedAnswer":{"@type":"Answer","text":"从零点零一元的短期试错过渡到正式月付服务时，最容易出现“短期测试样本偏差”引起的误判。由于一分体验往往只有二十四小时到三天时间、流量也只有几个 GB，你试用的那两天可能恰好避开了周末晚高峰，甚至部分平台会专门分配低负载体验专属池节点。因此过渡时的黄金准则依然是：点击转正时只购买最短的一个月周期月付，不要跳过单月测试期直接冲季付或年付，同时把正式账户内原本的“试用节点组”替换为正价区主力节点重新观察一周。"}},{"@type":"Question","name":"如何一眼辨别“一分钱诚意验真活动”和“诱导签约自动高价续费陷阱”？","acceptedAnswer":{"@type":"Answer","text":"辨别方法其实非常直观，重点盯住支付确认页和条款说明的两个细节：真正的防刷试用券会在结账页面明确写清「单次一次性体验订单，到期后自动失效、不会自动扣费」，并且允许用普通扫码一次付清零点零一元；相反，凡是弹窗提示必须开通某支付平台“免密代扣/周期自动续费协议”，或者在极小字号处写明“体验期结束后默认以二十几元每月自动续约”的活动，均属于高风险诱导扣款套路。建议每次完成 0.01 元支付后顺手打开微信或支付宝的免密/自动扣款管理页面核查一次，发现非预期签约立刻解除即可守住资金安全。"}},{"@type":"Question","name":"如果一分体验的额度只有两三个 GB，怎样测试才不会还没试完晚高峰就耗光？","acceptedAnswer":{"@type":"Answer","text":"拿到极小流量的试用体验包后，第一条禁忌就是千万不要去点击任何客户端里的一键全节点测速，因为全量跑一轮几十个节点可能瞬间吸走大半可用流量。正确的高效测试方法只需消耗不到两百兆流量：等到晚上八点半至十点的高峰时段，在代理下手动打开两三个平时常看的海外文字新闻站，再用浏览器播放两分钟 1080p 或 4K 视频记录首帧加载快慢，最后如果自己有写代码或用 AI 的需求，试着拉个小仓库和发十条对话测试连续性，就能得出清晰判断。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -299,7 +299,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -348,7 +348,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

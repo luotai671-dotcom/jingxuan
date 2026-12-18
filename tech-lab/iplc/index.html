@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="对比 IPLC 与 IEPL 的电路结构差异与成本门槛，并列出名录中标称 IPLC专线的品牌档案。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/tech-lab/iplc/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/tech-lab/iplc/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"IPLC 独享电路解析","item":"https://jichangjingxuan.homes/tech-lab/iplc/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IPLC 独享国际电路在普通用户体验上，真的比优质 IEPL 专线明显强一大截吗？","acceptedAnswer":{"@type":"Answer","text":"从底层电信传输标准来看，IPLC 偏重物理或专有通道级的点对点国际私用出租电路，而 IEPL 则侧重于基于以太网协议封装的二层专线电路。然而站在个人代理用户终端使用角度，两者的核心目的都是避开拥堵的国际公共互联网出口。只要后端采购的总带宽余量充足、超售率控制得当、且国内入口均采用多线 BGP 接入，普通用户在实际网页加载、视频播放与远程开发手感上极难感知到两者电路封装差异。选型时更该关注真实负载状态，而非盲目迷信缩写名称。"}},{"@type":"Question","name":"面对名录中十几家标称 IPLC 专线的品牌，从 15 元到 30 元跨度这么大怎么合理挑选？","acceptedAnswer":{"@type":"Answer","text":"名录中标称 IPLC 专线的品牌横跨 ¥15 档（速界、鲲鹏加速）、¥20 档（云图、暮光加速、灵动云、瞬云、星岛梦）、¥24–¥25 档（光速云、隐形人、梯子云）以及 ¥30 档（浪网）。价格阶梯差异主要体现在套餐流量大小、同时在线设备限制以及单用户可用带宽期望上。如果只是想体验低抖动日常科研与办公，可先从十五至二十元档且带公开优惠码的品牌月付切入；若属于对晚高峰断流零容忍、且预算宽裕的重度远程协作用户，再重点考察二十四至三十元档位，购前核清官网实际流量与倍率表。"}},{"@type":"Question","name":"很多主打 IPLC 的高端机场为什么节点总数反而没有一些中低价机场看起来那么多？","acceptedAnswer":{"@type":"Answer","text":"这是一个符合商业现实的正常现象。真正租赁高质量跨境 IPLC 电路需要按每条电路与固定端口带宽月租付费，成本极高，运营方不可能像部署普通低价公网 VPS 那样一口气在冷门国家买上几十上百台服务器撑门面。因此优质专线服务往往把精力与预算集中到香港、日本、新加坡、台湾与美国这五个最核心高频的区域节点上，依靠精选少而精的稳健节点保障晚高峰不断流。选机场时请重点测试核心工作区域节点的晚高峰连续性与单线程吞吐表现，远比单纯去数订阅列表里的冷门国家凑数更有实际参考意义。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -532,7 +532,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -581,7 +581,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

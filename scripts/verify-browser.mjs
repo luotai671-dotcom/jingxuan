@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createPreviewServer, loadDefaultRedirects } from '../server/preview-server.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -397,6 +397,70 @@ async function run() {
     );
     if (!mobileInteractive.opened || !mobileInteractive.closed || mobileInteractive.activeLink !== '/clients/windows/') {
       errors.push(`Mobile drawer interaction failed: ${JSON.stringify(mobileInteractive)}`);
+    }
+
+    // Verify direct local file opening (file: URL) at Desktop 1440x900
+    await cdp.send(
+      'Emulation.setDeviceMetricsOverride',
+      { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false },
+      sessionId
+    );
+    const rootIndexFileUrl = pathToFileURL(path.join(ROOT_DIR, 'index.html')).href;
+    await navigateAndSettle(cdp, sessionId, rootIndexFileUrl);
+    const fileModeHome = await evalJs(
+      cdp,
+      sessionId,
+      `(() => {
+        const imgs = Array.from(document.querySelectorAll('img')).filter((img) => {
+          const s = getComputedStyle(img);
+          return s.display !== 'none' && s.visibility !== 'hidden';
+        });
+        const brokenImgs = imgs.filter((img) => !img.complete || img.naturalWidth === 0).map((i) => i.getAttribute('src'));
+        const sidebar = document.querySelector('.sidebar');
+        return {
+          overflow: document.documentElement.scrollWidth > window.innerWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+          sidebarBg: sidebar ? getComputedStyle(sidebar).backgroundColor : '',
+          bodyBg: getComputedStyle(document.body).backgroundColor,
+          brokenImgs
+        };
+      })()`
+    );
+    if (
+      fileModeHome.overflow ||
+      fileModeHome.brokenImgs.length > 0 ||
+      fileModeHome.sidebarBg !== 'rgb(42, 25, 38)' ||
+      fileModeHome.bodyBg !== 'rgb(249, 247, 244)'
+    ) {
+      errors.push(`Local file mode home check failed: ${JSON.stringify(fileModeHome)}`);
+    }
+
+    const dirNavLoaded = cdp.waitForEvent('Page.loadEventFired', sessionId, 15000);
+    await evalJs(cdp, sessionId, `document.querySelector('.nav-item-link[href="/directory/"]')?.click()`);
+    await dirNavLoaded;
+    await new Promise((r) => setTimeout(r, 150));
+    const fileModeDir = await evalJs(
+      cdp,
+      sessionId,
+      `(() => {
+        const btn8 = document.querySelector('.filter-btn[data-filter="entry8"]');
+        btn8?.click();
+        return {
+          url: location.href,
+          overflow: document.documentElement.scrollWidth > window.innerWidth,
+          bodyBg: getComputedStyle(document.body).backgroundColor,
+          count8: document.querySelectorAll('#brandDirectoryGrid .brand-card:not([hidden])').length
+        };
+      })()`
+    );
+    if (
+      !fileModeDir.url.endsWith('/directory/index.html') ||
+      fileModeDir.overflow ||
+      fileModeDir.bodyBg !== 'rgb(249, 247, 244)' ||
+      fileModeDir.count8 !== 6
+    ) {
+      errors.push(`Local file mode directory navigation/filter failed: ${JSON.stringify(fileModeDir)}`);
     }
 
     if (runtimeErrors.length > 0) {

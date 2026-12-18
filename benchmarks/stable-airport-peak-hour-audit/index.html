@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="拆解国际公网出口拥塞机制与三大运营商路由差异，以连续握手成功率、延迟抖动方差与 SSH 保活定义真正的稳定机场。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/stable-airport-peak-hour-audit/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/stable-airport-peak-hour-audit/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"什么是真正意义上的稳定机场？晚高峰20:00–23:30跨网连续性实测拆解","description":"拆解国际公网出口拥塞机制与三大运营商路由差异，以连续握手成功率、延迟抖动方差与 SSH 保活定义真正的稳定机场。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/stable-airport-peak-hour-audit/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-03","item":"https://jichangjingxuan.homes/benchmarks/stable-airport-peak-hour-audit/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么很多机场早上和下午飞快，一到晚上八点以后就打不开网页？","acceptedAnswer":{"@type":"Answer","text":"这是跨境公网带宽周期性拥塞的典型症状。白天工作时段国际出口带宽负载较低，普通公网中转甚至境外直连 VPS 都能保持充足吞吐；但到了晚上八点至十一点半，海量家庭娱乐与流媒体流量涌入国际出口，若机场服务商未采购高冗余的国内多线接入与 IEPL/IPLC 跨境专线，或者在同一入口过度超售用户，队列丢包就会急速升高。排查时可对照白天与夜间同节点的单线程下载速率，若衰减超过七成即表明线路抗拥塞能力不足，建议更换专线架构或切换更契合本地宽带的入口。"}},{"@type":"Question","name":"客户端开启自动测速切换（url-test）能提升稳定机场的体验吗？","acceptedAnswer":{"@type":"Answer","text":"不一定，在生产力与 AI 办公场景下反而常常适得其反。自动测速组每隔数分钟对节点发起一次延迟探测，一旦某条主力节点瞬时波动几毫秒，客户端就会强制将后续新建连接切换至另一台服务器，从而导致远程 SSH 断开、网页登录态失效甚至触发 ChatGPT/Claude 风控验证。建议日常使用手动选择（select）策略组锁定经过验证的稳定节点，仅在纯备用容灾组中使用自动测速，并定期手动检验主力节点晚高峰真实可用率水平。"}},{"@type":"Question","name":"电信、联通、移动宽带在挑选稳定机场时分别需要注意什么？","acceptedAnswer":{"@type":"Answer","text":"三大运营商的国际互联网出口结构截然不同：电信普通 163 线路晚高峰对境外公网极易丢包，最依赖优质国内多线入口加内网专线；联通骨干网亚太出口冗余相对充裕，但仍需避开过度超售的低价入口；移动宽带在部分地区国际路由容易绕远路。无论使用哪种宽带，最可靠的方法都是先购买目标品牌最短月付周期，在实际使用的晚高峰时段测试三到七天再定长期方案；若处于校园网或企业内网环境，还需同步测试基于 TCP 的 VLESS 节点抗阻断能力。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

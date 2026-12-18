@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="深入拆解 VLESS 无状态轻量化架构与 Reality 借用真实外部站 TLS 指纹的安全逻辑，并提供全端客户端升级核查清单。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/vless-reality-deployment-audit/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/vless-reality-deployment-audit/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"VLESS加Reality为什么成为主流标配？抗主动探测机制与客户端版本兼容实测","description":"深入拆解 VLESS 无状态轻量化架构与 Reality 借用真实外部站 TLS 指纹的安全逻辑，并提供全端客户端升级核查清单。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/vless-reality-deployment-audit/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-07","item":"https://jichangjingxuan.homes/benchmarks/vless-reality-deployment-audit/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"导入支持 VLESS 或 Reality 的订阅后，客户端提示格式错误或节点全部无法连接怎么办？","acceptedAnswer":{"@type":"Answer","text":"出现此类问题超过八成原因在于本地客户端内核版本过旧。原版 Clash 及其早期桌面衍生版本身不支持 VLESS 协议及 Reality 指纹参数，强行导入会直接报解析错误或跳过相关节点。解决步骤非常简单：先卸载旧款停更软件，前往 GitHub 官方仓库下载内置 mihomo 或 sing-box 内核的 Clash Verge Rev、FlClash、v2rayN，或更新苹果端 Shadowrocket/Stash 至最新版本，再重新拉取订阅链接即可正常识别。"}},{"@type":"Question","name":"VLESS 协议相比传统 Trojan 或 Shadowsocks 在网速上会更快吗？","acceptedAnswer":{"@type":"Answer","text":"在单机算力充沛的现代电脑上，两者绝对峰值带宽几乎都取决于物理线路而非协议开销，因此不会出现仅靠更换协议就翻倍提速的情况。VLESS 的真实优势在于去除了冗余加解密计算，降低了老旧路由器与手机设备的 CPU 负载和发热，同时配合 Vision 流控及 Reality 指纹借用能够显著增强握手隐蔽性，从而减少异常断流重置。但务必注意先将本地客户端升级至 mihomo、sing-box 或 Xray 最新维护内核以免解析失败。"}},{"@type":"Question","name":"数据层显示全部 23 家品牌支持 VLESS，是否意味着所有节点都自动启用了 Reality？","acceptedAnswer":{"@type":"Answer","text":"并非完全等同。VLESS 是应用层代理协议，而 Reality 是运行在其外层的传输伪装技术。部分机场可能会在部分节点采用 VLESS 配合常规 TLS 或内网专线透传（因为专线内网段本身不直接暴露于公网探测），而将公网暴露面较大的落地或中转节点升级为 Reality。具体某家品牌是否全量启用了 Reality 参数目前均标为待核验，可在导入新版客户端后查看节点详情字段确认；无论哪种组合均需校准好设备系统时钟以免握手失败。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

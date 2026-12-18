@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="专为首次接触机场与梯子服务的新手打造：梳理月流量估算、月付试错流程、主流客户端匹配与账号邮箱隔离实务。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/reliable-proxy-selection-for-beginners/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/reliable-proxy-selection-for-beginners/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"2027好用梯子怎么挑不踩坑？新手首次选购机场服务的全流程避雷手册","description":"专为首次接触机场与梯子服务的新手打造：梳理月流量估算、月付试错流程、主流客户端匹配与账号邮箱隔离实务。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/reliable-proxy-selection-for-beginners/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-02","item":"https://jichangjingxuan.homes/benchmarks/reliable-proxy-selection-for-beginners/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"新手第一次买机场应该选月付还是直接趁打折买年付？","acceptedAnswer":{"@type":"Answer","text":"结论非常明确：新手首单务必选择月付。虽然年付或半年付常伴随八折优惠，但国内不同地区、不同宽带运营商（电信、联通、移动、校园网）到各家机场入口的路由表现差异很大，部分品牌甚至可能在你所在城市晚高峰表现欠佳。建议先用一个月付周期实测一周晚高峰与售后工单响应，同时核对多端客户端分流兼容性与目标节点地区覆盖情况，确认完全契合个人日常使用环境与宽带后再考虑季付或更长周期，切勿因贪图首单折扣锁死整年宝贵预算。"}},{"@type":"Question","name":"为什么不建议直接下载某些机场面板里提供的自制一键客户端？","acceptedAnswer":{"@type":"Answer","text":"部分机场为降低新手配置门槛会打包第三方修改版客户端，但非官方开源构建的程序往往缺乏代码审计与数字签名校验，更新也常滞后于上游内核，存在配置篡改或漏洞风险。正确做法是前往 GitHub 官方发布页或正规应用商店下载开源的 Clash Verge Rev、v2rayN、Shadowrocket 等主流软件，核对 SHA256 校验和后仅导入订阅链接使用；如涉及 iOS 外区商店获取，请仅在 App Store 切换账号切勿登出主 iCloud。"}},{"@type":"Question","name":"如果买完月付套餐后发现完全连不上或速度极慢怎么办？","acceptedAnswer":{"@type":"Answer","text":"首先不要急于判定机场完全失效，应按四步快速排查：第一，核对电脑或手机系统时钟是否与网络时间同步（误差超过一分钟会导致 TLS/VLESS 握手失败）；第二，查看是否开启了旧代理软件或系统私人 DNS 冲突；第三，在客户端内切换非自动选优的单个地区节点逐一测试；第四，若所有节点均超时，截图客户端报错日志（注意打码隐藏个人订阅 Token 避免泄露）联系机场面板客服工单，核实订阅域名是否需要更换最新备用拉取地址。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

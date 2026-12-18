@@ -107,4 +107,47 @@
       if (window.innerWidth <= 960) closeMobileMenu();
     });
   });
+
+  // Progressive fallback when viewing HTML directly via local file protocol
+  if (window.location.protocol === 'file:') {
+    let noticeTimer = null;
+    function showOfflineNotice(text) {
+      let box = document.getElementById('jxOfflineNotice');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'jxOfflineNotice';
+        box.style.cssText =
+          'position:fixed;right:18px;bottom:18px;z-index:999;max-width:360px;background:#261522;color:#FAF5F0;border:1px solid #EBB866;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;box-shadow:0 10px 24px rgba(0,0,0,0.22);';
+        document.body.appendChild(box);
+      }
+      box.textContent = text;
+      box.hidden = false;
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => {
+        box.hidden = true;
+      }, 6000);
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('/')) return;
+
+      if (href.startsWith('/go/')) {
+        e.preventDefault();
+        showOfflineNotice(`离线双击模式暂不支持服务端 302 跳转（${href}）。请运行 npm run preview 后访问 http://127.0.0.1:4173/ 或线上域名测试直达。`);
+        return;
+      }
+
+      e.preventDefault();
+      const parts = href.split('#');
+      const rawPath = parts[0] || '/';
+      const hash = parts[1] ? `#${parts[1]}` : '';
+      const prefix = document.documentElement.getAttribute('data-root-prefix') || './';
+      const cleanRel = rawPath.replace(/^\/+/, '');
+      const dirPart = cleanRel ? `${cleanRel.replace(/\/?$/, '/')}` : '';
+      window.location.href = `${prefix}${dirPart}index.html${hash}`;
+    });
+  }
 })();

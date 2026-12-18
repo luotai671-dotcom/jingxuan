@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="面向 Mac 用户的 10 步实操教程：涵盖 M 系列芯片原生软件选型、Gatekeeper 安装放行、Network Extension 授权、休眠唤醒断流修复与 zsh 终端快捷代理。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/clients/macos/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/clients/macos/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"macOS 配置实操","item":"https://jichangjingxuan.homes/clients/macos/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"macOS 上的 Clash Verge Rev、Mihomo Party 和付费的 Stash / Surge，普通用户该怎么选？","acceptedAnswer":{"@type":"Answer","text":"三者核心能力都很出色，选型主要取决于使用习惯与预算：如果你追求免费开源、希望与 Windows/Linux 共用完全一致的界面和操作逻辑，选择提供 Apple Silicon 原生 `arm64` 构建的 Clash Verge Rev 或 Mihomo Party 已经绰绰有余，所有 VLESS 与规则功能免费全开；如果你同时拥有 iPhone 和 iPad，特别看重苹果生态全端界面统一性、通过 iCloud 自动同步全部节点规则配置、以及系统级苹果扩展 API 带来的更低休眠待机功耗，一次性购买原生苹果生态软件 Stash 等会更贴合苹果工作流。"}},{"@type":"Question","name":"为什么在 Mac 菜单栏关闭并退出了代理软件后，打开 Safari 还是显示无法连接到网络？","acceptedAnswer":{"@type":"Answer","text":"这通常是软件在异常强制退出（如直接杀进程或电脑电量耗尽关机）时，未来得及清除写入在 macOS 网络服务里的“网页代理（HTTP）/ 安全网页代理（HTTPS）”本地端口设置。解决方法只需十秒：打开苹果「系统设置 -> 网络」，点击当前正在连接的 Wi-Fi 或以太网进入「详细信息 -> 代理」，手动把「网页代理」「安全网页代理」和「SOCKS 代理」全部拨回关闭状态并点击好保存，所有国内与本地网页立刻恢复正常；若同时开过系统增强模式，也顺手确认一下网络接口列表中没有残余虚拟网卡占用。"}},{"@type":"Question","name":"M 系列芯片 MacBook 开启终端（zsh）访问 GitHub 慢，必须长期开启全系统 TUN 增强模式吗？","acceptedAnswer":{"@type":"Answer","text":"并非必须常驻 TUN 模式。对于喜欢桌面端保持极简低负载状态的开发者而言，平时完全可以只开启普通系统代理供浏览器和部分客户端使用；然后在 `~/.zshrc` 配置文件里添加两行简短的代理开关别名函数（例如 `proxyon` 导出 `http_proxy`、`https_proxy`、`all_proxy` 指向本地软件端口，`proxyoff` 则使用 `unset` 取消环境变量）。每次需要在终端拉取海外依赖库或跑脚本时敲入 `proxyon`，跑完敲 `proxyoff`，既优雅又零多余系统开销。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -377,7 +377,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -426,7 +426,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

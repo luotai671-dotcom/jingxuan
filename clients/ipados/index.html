@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="面向 iPad 用户的 10 步实操指南：涵盖 iPad 横屏多任务 客户端适配、通用购买免费共享、VLESS 导入、台前调度 50MB 内存控制以及蜂窝个人热点边界说明。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/clients/ipados/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/clients/ipados/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"iPadOS 配置实操","item":"https://jichangjingxuan.homes/clients/ipados/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"iPad 已经买了外区 Shadowrocket，换成新款 Mac 或 iPhone 还需要再买一次吗？","acceptedAnswer":{"@type":"Answer","text":"这取决于具体软件在 App Store 是否开启了通用购买（Universal Purchase）。Shadowrocket、Stash 与 Loon 等主流苹果网络工具在当前版本中普遍支持同一购买用 Apple ID 下跨 iPhone 与 iPad 共享安装（其中部分软件还进一步原生适配了 Apple Silicon macOS）。实际操作时，只要在新 iPad 的「App Store」商店（注意不要去系统顶栏退出个人 iCloud 主账户）登录此前买过该软件的外区 Apple ID，点击云朵图标即可免费重下，无需二次付费；下载完毕随时切回常用商店 ID 即可。"}},{"@type":"Question","name":"使用 iPadOS 台前调度分屏同时开着 YouTube 4K 和海外笔记 App 时经常断流怎么解决？","acceptedAnswer":{"@type":"Answer","text":"iPad 屏幕大、用户往往习惯同时分屏运行多个重网络任务（比如一边放高画质在线网课视频、一边开着海外 AI 绘画或云端白板应用），多并发流叠加大型规则集极易让底层 Network Extension 扩展进程撞上约 50MB 内存红线引发静默闪退。排查优化建议为：第一，在客户端配置里删减掉几万行的第三方去广告规则集，改用轻量核心直连分流模板；第二，检查软件是否有内存缓存清理设置并保持更新至最新 App Store 版本，避免分屏多开期间内存泄露。"}},{"@type":"Question","name":"把插卡版蜂窝数据 iPad 当成移动 Wi-Fi 开个人热点给旁边电脑用，能靠 iPad 代理翻墙吗？","acceptedAnswer":{"@type":"Answer","text":"不能。与 iPhone 的系统限制完全一致，iPadOS 系统的个人热点共享机制在底层网络栈是直接桥接蜂窝移动数据网卡对外派发 NAT 连接的，运行在 iPad 系统沙盒中的第三方 VPN 代理扩展并不会介入个人热点分享出去的流量。因此旁边的笔记本电脑哪怕连上了 iPad 热点，依然必须要在电脑本机开启 Clash Verge Rev 或其他对应客户端才能正常访问海外服务，除非电脑走的是外接特殊局域网代理软件且双方处于同一可互通路由环境（纯蜂窝个人热点默认隔离无法互通）。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -377,7 +377,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -426,7 +426,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

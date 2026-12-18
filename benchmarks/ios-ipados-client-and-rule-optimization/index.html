@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="全面比较苹果移动与平板端热门客户端差异，拆解外区账号下载注意项、iOS Network Extension 50MB 内存红线规则瘦身法及 iPadOS 多任务与热点边界。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/ios-ipados-client-and-rule-optimization/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/ios-ipados-client-and-rule-optimization/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"iOS与iPadOS客户端选购及省电配置：Shadowrocket、Stash与Loon的规则精简实务","description":"全面比较苹果移动与平板端热门客户端差异，拆解外区账号下载注意项、iOS Network Extension 50MB 内存红线规则瘦身法及 iPadOS 多任务与热点边界。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/ios-ipados-client-and-rule-optimization/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-19","item":"https://jichangjingxuan.homes/benchmarks/ios-ipados-client-and-rule-optimization/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么 iPhone 用着用着顶部状态栏的 VPN 图标突然消失，重启软件才恢复？","acceptedAnswer":{"@type":"Answer","text":"绝大多数情况都是触碰了 iOS 系统对 VPN 扩展进程的硬性内存天花板（约 50MB）。一旦客户端加载了几十万条第三方去广告或全域名列表、或者开启了庞大的日志记录与 HTTPS 脚本抓包，系统会在后台检测到内存超标并强制销毁 Network Extension。解决步骤是打开客户端配置，删除不必要的巨型去广告或全量分流规则集、清空大体积本地缓存并关闭不必要的高级脚本功能，同时升级至新版软件，通常就能彻底根治闪退。"}},{"@type":"Question","name":"下载美区/港区小火箭等客户端时，直接把手机主系统的 iCloud 账号退出换号登录有风险吗？","acceptedAnswer":{"@type":"Answer","text":"有较大不便与潜在混淆风险。正确的安全操作绝对不是退出「系统设置顶部的个人主 Apple ID（iCloud）」，而应该打开蓝色图标的「App Store」应用本身，点击右上角个人头像滑到最底部退出商店登录，再登录仅用于下载软件的自持外区 Apple ID；下载安装完毕后立刻在 App Store 切回自己常用的国内 Apple ID 即可，既不影响个人照片与备忘录同步，也完全隔离安全边界，切勿购买或登录来历不明的共享号防远程锁机。"}},{"@type":"Question","name":"外出开 iPhone 个人热点给 MacBook 或 Windows 电脑用，电脑上还要开代理软件吗？","acceptedAnswer":{"@type":"Answer","text":"需要！根据 iOS 与 iPadOS 的网络栈设计，手机开启个人热点共享网络时，移动热点模块直接桥接底层蜂窝数据接口，并不会把连接入热点的下游设备流量导进手机里第三方 VPN 扩展隧道中。因此即便你的 iPhone 自己挂着梯子能打开海外网站，连上它热点的电脑如果不自己运行 Clash Verge Rev 或 v2rayN，依然无法访问外网；同时开启热点时请确保机场套餐并发设备上限允许双端同时在线，以免触发超限断流或封号告警。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

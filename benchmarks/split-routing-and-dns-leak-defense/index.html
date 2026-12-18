@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="全面解释规则分流匹配优先级、Fake-IP 与 Redir-Host 两种 DNS 解析架构的真实差异，以及三步完成本地 DNS 泄漏验证与修复。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/split-routing-and-dns-leak-defense/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/split-routing-and-dns-leak-defense/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"分流规则配置与DNS防泄漏实战：国内外流量精准分治与访问提速核心原理","description":"全面解释规则分流匹配优先级、Fake-IP 与 Redir-Host 两种 DNS 解析架构的真实差异，以及三步完成本地 DNS 泄漏验证与修复。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/split-routing-and-dns-leak-defense/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-14","item":"https://jichangjingxuan.homes/benchmarks/split-routing-and-dns-leak-defense/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"开启代理软件后访问国内淘宝、网银或高清视频变慢，甚至打不开怎么办？","acceptedAnswer":{"@type":"Answer","text":"这个问题九成以上是由于客户端被误设为“全局模式（Global）”或者配置中缺乏有效的中国大陆 IP/域名直连规则导致的。在全局模式下，你打开国内视频网站的每一帧数据都要先飞到香港或日本绕一圈再飞回来，不仅卡顿还会疯狂扣掉机场套餐流量。解决步骤：打开客户端主面板，将出站模式由 Global 切换回 Rule（规则模式），并点击更新或启用标准的 China 直连规则集，即可让国内流量直接走本地宽带恢复满速；同时在安卓端可额外开启分应用绕过。"}},{"@type":"Question","name":"普通用户日常使用到底应该选择 Fake-IP 还是 Redir-Host 模式？","acceptedAnswer":{"@type":"Answer","text":"对于绝大多数个人电脑与手机日常上网用户，推荐默认使用 Fake-IP 模式：因为它省去了本地等待真实 DNS 解析结果的时间，网页响应感更干脆，且几乎彻底隔绝了本地宽带 DNS 污染与泄漏。但如果你是需要在电脑上同时运行企业内部 VPN、Docker 容器网络互访、局域网开发调试，或者习惯通过连接日志看真实目标 IP 地址的用户，建议切换为 Redir-Host 模式，以免虚拟网段引发内网寻址冲突，同时注意定期用泄漏测试页复核解析出口。"}},{"@type":"Question","name":"为什么我在电脑终端里用 nslookup 测出假 IP 段 198.18.x.x，是不是中毒了？","acceptedAnswer":{"@type":"Answer","text":"完全不是中毒，这正是代理客户端开启 Fake-IP 模式后的正常技术特征。198.18.0.0/15 是国际互联网工程任务组专门保留用于基准测试与内部虚拟映射的私有网段，Clash/mihomo 和 sing-box 开启 Fake-IP 接管后，会对符合条件的域名暂先分配这个网段的虚拟地址供浏览器立即发起连接，随后客户端核心会根据内部映射表还原真实域名再由远端代理完成真正解析与访问。若临时需要看到真实 IP 排查故障，可暂切回 Redir-Host。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

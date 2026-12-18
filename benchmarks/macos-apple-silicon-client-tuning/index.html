@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="面向 Mac 用户的 Apple Silicon 原生客户端选型指南，涵盖系统安全放行、Network Extension 授权、合盖休眠断流自愈及 zsh 终端一键代理别名。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/macos-apple-silicon-client-tuning/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/macos-apple-silicon-client-tuning/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"macOS端代理软件选型与稳态优化：Apple Silicon原生性能、休眠重连与开发终端联动","description":"面向 Mac 用户的 Apple Silicon 原生客户端选型指南，涵盖系统安全放行、Network Extension 授权、合盖休眠断流自愈及 zsh 终端一键代理别名。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/macos-apple-silicon-client-tuning/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-17","item":"https://jichangjingxuan.homes/benchmarks/macos-apple-silicon-client-tuning/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"从 GitHub 下载的开源 Mac 客户端双击提示“无法打开”或“已损坏，建议移至废纸篓”怎么办？","acceptedAnswer":{"@type":"Answer","text":"这是 macOS Gatekeeper 门禁针对未支付苹果官方公证年费的开源软件触发的默认保护拦截，并不一定说明安装包真的受损。正确核验与放行流程为：第一步，回 GitHub Releases 原页面核对下载文件的校验码与架构（M 系列芯片应下 `aarch64` 或 `arm64`，Intel 芯片下 `x64`）；第二步，打开系统设置 -> 隐私与安全性页面查看底部是否有「仍要打开」按钮；若仍被拦截，可在确认来源绝对可信后打开终端利用 `xattr -cr /Applications/对应软件.app` 移除下载隔离标记即可正常启动。"}},{"@type":"Question","name":"MacBook 合盖休眠再打开后，Safari 能打开网页但部分软件或网络经常卡顿半分钟怎么办？","acceptedAnswer":{"@type":"Answer","text":"这大多是因为休眠期间原 Wi-Fi 的网关租约或代理长连接早已失效，而唤醒瞬间客户端尚未清理过期套接字或本地 DNS 缓存还锁着旧状态。改善方法如下：一、将客户端和内置 mihomo/sing-box 内核更新至最新版本，开启“休眠恢复/网络变更时断开旧连接”特性；二、检查 Mac DNS 设置中是否手动残留了不响应的局域网网关地址；三、遇突发无响应时点一下软件菜单栏的“断开现有连接”或开关一次系统代理即可立刻重建通道。"}},{"@type":"Question","name":"为什么 Mac 浏览器访问谷歌和 ChatGPT 都很顺畅，在终端里执行 brew 或 git clone 却一直卡住？","acceptedAnswer":{"@type":"Answer","text":"因为 macOS 的图形系统代理开关默认主要通知 Safari、Chrome 等桌面应用层程序，而 Terminal、iTerm2 里的 Homebrew、Git、Curl 和 npm 等命令行进程默认直接发起直连请求，不会自动读取图形界面的代理开关。解决方法有两种：要么在代理软件中启用「增强模式 / TUN 模式」从底层虚拟网卡接管全部系统进程；要么更轻量地直接在 `~/.zshrc` 里设置 `proxyon` 别名临时导出 `http_proxy` 与 `https_proxy` 环境变量指向本地代理端口。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

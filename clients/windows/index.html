@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="面向 Windows 10/11 用户的 10 步实操教程：涵盖 Clash Verge Rev 与 v2rayN 选型、SHA256 安装验证、VLESS 订阅导入、Fake-IP DNS 设置、服务模式 TUN 启用及 WSL2 代理协同。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/clients/windows/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/clients/windows/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"Windows 配置实操","item":"https://jichangjingxuan.homes/clients/windows/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"在 Windows 10/11 上已经安装了 Clash Verge Rev，还需要额外装其他客户端软件吗？","acceptedAnswer":{"@type":"Answer","text":"通常完全不需要。Clash Verge Rev 基于活跃维护的 mihomo 内核构建，已经完整原生支持 23 家建档名录全员使用的 VLESS 协议，也同时支持规则分流、Fake-IP DNS 防泄漏以及一键安装系统服务开启 TUN 虚拟网卡。在电脑上同时装两套以上代理软件不仅毫无必要，反而极易在开机自启时互相抢占 7890/7897 本地端口或系统代理注册表引起断网冲突。除非特定场景偏好原生 sing-box 语法或轻量列表模式（如 v2rayN），保留单一主力客户端足矣。"}},{"@type":"Question","name":"Windows 开启系统服务安装 TUN 模式之后，会不会影响平时打国内联机游戏或用国内网盘满速下载？","acceptedAnswer":{"@type":"Answer","text":"只要你的配置运行在规则模式（Rule）下且加载了完整的中国大陆 IP 与域名直连列表，就不会造成国内网盘掉速，因为国内连接会直接被路由绕过代理发往本地物理网卡。不过需要注意极少数对虚拟网卡极度敏感的大型网游反作弊系统（如部分强驱反作弊模块）或国内网银安全控件：一旦发现开启 TUN 时国内特定游戏延迟异常或触发反作弊冲突，可在客户端将对应游戏进程名或网段加入 TUN 绕过配置，或者游戏期间临时关闭 TUN 开关即可。"}},{"@type":"Question","name":"Windows 上如果之前用过老旧停止维护的 Clash for Windows，迁移升级时要注意什么？","acceptedAnswer":{"@type":"Answer","text":"迁移时切忌直接覆盖安装，务必按四步彻底清理过渡：第一，先在旧版软件内手动关闭“System Proxy”和“TUN Mode”开关再彻底退出软件并卸载，防止遗留错误注册表设置或服务残留；第二，从桌面确认已清空无效代理设置后，再前往 GitHub 官方仓库下载最新 Clash Verge Rev 或 v2rayN 安装包并核对校验码；第三，使用原有或重置后的最新机场订阅重新拉取节点配置；第四，迁移完成后打开 DNS 泄漏检测页面核查规则分流是否全绿通过。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -377,7 +377,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -426,7 +426,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

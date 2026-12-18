@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="面向 Ubuntu/Debian/Arch 桌面与无头终端用户的部署实务，讲解原生内核安装、systemd 守护、apt/docker 单独代理及安全透明转发防环回。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/linux-cli-and-transparent-proxy/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/linux-cli-and-transparent-proxy/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"Linux桌面与服务器代理部署指南：sing-box配置、systemd守护与局域网透明转发","description":"面向 Ubuntu/Debian/Arch 桌面与无头终端用户的部署实务，讲解原生内核安装、systemd 守护、apt/docker 单独代理及安全透明转发防环回。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/linux-cli-and-transparent-proxy/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-18","item":"https://jichangjingxuan.homes/benchmarks/linux-cli-and-transparent-proxy/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"在 Linux 终端已经 export 了 http_proxy，为什么执行 docker pull 还是直接连接超时？","acceptedAnswer":{"@type":"Answer","text":"这是因为 Docker 客户端命令仅负责向后台常驻的 `dockerd` 守护进程发送指令，真正去远端仓库拉取镜像层的是后台的 `dockerd` 系统服务，而 systemd 启动的系统服务完全不会继承你当前登录用户终端里的 shell 环境变量。正确做法是在 `/etc/systemd/system/docker.service.d/` 目录下新建 `http-proxy.conf`，配置好 `HTTP_PROXY`、`HTTPS_PROXY` 和 `NO_PROXY` 后执行 `systemctl daemon-reload` 并重启 docker 服务即可。"}},{"@type":"Question","name":"Linux 服务器启动带有 TUN 模式的 sing-box 或 mihomo 时报错权限不足怎么办？","acceptedAnswer":{"@type":"Answer","text":"Linux 内核默认禁止普通非特权进程创建和操控虚拟网卡设备并修改系统全局路由表。首先请运行 `ls -l /dev/net/tun` 确认系统内核已开启 TUN 设备支持（部分极简容器或低配虚拟机可能未挂载）；其次，如果你不想直接以 root 身份启动整个代理程序，可以使用 `sudo setcap cap_net_admin,cap_net_bind_service=+ep /usr/local/bin/对应程序` 单独赋予该二进制文件网络管理能力，或者在 systemd service 文件中通过 `AmbientCapabilities=CAP_NET_ADMIN` 精确授权。"}},{"@type":"Question","name":"Linux 无头服务器没有图形界面，机场给的订阅链接该怎么自动定时同步更新？","acceptedAnswer":{"@type":"Answer","text":"如果机场支持原生输出 clash yaml 或 sing-box json 格式订阅，你可以编写一个简短的 shell 脚本配合 `curl -fsSL -A \"clash.meta\"` 定时拉取配置文件到指定临时目录，先运行内核自带的 `-t` 配置语法校验命令确认无误后再原子替换正式配置并调用 `systemctl reload/restart`；最后挂入 `crontab` 或 `systemd timer` 每周自动执行一次。切记先校验再替换，防止拉取到错误页面导致服务重启失败断网。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

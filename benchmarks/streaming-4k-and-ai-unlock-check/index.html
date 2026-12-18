@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="拆解出口 IP 地区限制、原生/广播属性及风控评分机制，示范如何在客户端内将 AI 工具与高清流媒体拆分到最优节点策略组。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/streaming-4k-and-ai-unlock-check/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/streaming-4k-and-ai-unlock-check/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"流媒体解锁与AI平台访问双兼顾指南：Netflix、YouTube、ChatGPT与Claude节点筛选法","description":"拆解出口 IP 地区限制、原生/广播属性及风控评分机制，示范如何在客户端内将 AI 工具与高清流媒体拆分到最优节点策略组。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/streaming-4k-and-ai-unlock-check/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-13","item":"https://jichangjingxuan.homes/benchmarks/streaming-4k-and-ai-unlock-check/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么香港专线节点看 YouTube 4K 秒开，却打不开 ChatGPT 或 Claude？","acceptedAnswer":{"@type":"Answer","text":"原因在于政策区域限制而非网速问题。OpenAI 与 Anthropic 等大模型厂商出于商业合规考虑，并未将香港与部分地区列入服务支持名单，一旦检测出出口 IP 归属香港，服务端就会直接返回地区不可用拦截页面。解决步骤非常清晰：不要放弃好用的香港专线，而是在客户端分流规则中把 OpenAI、Claude、Gemini 相关域名单独指定到支持规则组，并手动选定一条美国、日本或新加坡可用节点，同时清一下浏览器旧 Cookie 即可两不耽误。"}},{"@type":"Question","name":"为什么每次打开 ChatGPT 都要弹出复杂人机验证，甚至提示网络可疑？","acceptedAnswer":{"@type":"Answer","text":"这通常意味着你当前连接的出口 IP 被大量同机场用户共享高频访问大模型，导致 Cloudflare 或平台自身安全体系将该 IP 的风控评分拉低；也可能是你开启了客户端自动选优模式，导致短时间内在不同国家 IP 之间反复跳变。改善方法包括：切换至冷门一点的日本或美国特定节点并固定不动、关闭全局自动测速切换、清除浏览器旧站 Cookie，或者检查客户端是否泄漏了本地真实 DNS 或 IPv6 地址，必要时改用更低共享度的专线方案。"}},{"@type":"Question","name":"对于既要使用 Cursor/GitHub Copilot 编程又要看流媒体的开发者，推荐怎么买机场？","acceptedAnswer":{"@type":"Answer","text":"由于代码补全工具与 AI 聊天助手往往要求长期持续连接、低丢包并且需要固定洁净的非香港出口地区，建议在预算允许范围内优先考虑多地区覆盖均衡、标称具备 IEPL 或 IPLC 线路保障的中端或专线档位，并且在购前向支持渠道确认其是否提供独立的日本、新加坡或美国可用节点。至于 23 家名录中具体各家的 AI 解锁实测表现当前标为待核验，仍建议先月付验证再长期使用，并在本地电脑开启 TUN 模式全面接管编辑器与命令行终端进程。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

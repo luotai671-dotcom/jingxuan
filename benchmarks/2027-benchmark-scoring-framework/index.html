@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="详解机场精选评测网 2027 量化评分方法：涵盖单线程起播基准、晚高峰跨网丢包审计、倍率折算单价及售后透明披露标准。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/2027-benchmark-scoring-framework/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/2027-benchmark-scoring-framework/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"2027年机场精选评测怎么做？从实测吞吐、晚高峰稳态到售后透明度的量化评分体系","description":"详解机场精选评测网 2027 量化评分方法：涵盖单线程起播基准、晚高峰跨网丢包审计、倍率折算单价及售后透明披露标准。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/2027-benchmark-scoring-framework/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-01","item":"https://jichangjingxuan.homes/benchmarks/2027-benchmark-scoring-framework/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么单线程测速比多线程峰值更能反映真实使用体验？","acceptedAnswer":{"@type":"Answer","text":"日常网页加载、代码仓库拉取、远程 SSH 会话以及单路高清视频流，在底层均高度依赖单条 TCP 或 QUIC 连接的连续传输能力。多线程跑分通过同时建立大量并发连接抢占端口时间片，很容易把轻度丢包或单流限速掩盖在总带宽数字之下。验证时建议在晚间八点半以后执行单连接大文件下载或 4K 视频快速拖动起播，若起播超过三秒或速率骤降一半以上，说明实际体感会明显打折。该方法适用于所有价位机场，测前需确认本地关闭了后台同步与 BT 下载以免干扰。"}},{"@type":"Question","name":"机场评测分数会因为商业合作而人为置顶或篡改数据吗？","acceptedAnswer":{"@type":"Answer","text":"不会。机场精选评测网在架构层面将客观档案数据与商业合作披露完全隔离：所有 23 家建档品牌均采用一致规格卡片展示价格、线路定位与 VLESS 协议支持，未完成实测的速率、流量配额和退款条款一律公开标注为待核验。即便存在站内合作披露品牌，其按钮也仅使用自然表述并通过服务端 302 跳转，绝不允许用虚假实测数值或固定第一名话术误导读者判断；用户可随时点击对比全表核对各家公开参数并结合个人宽带环境自行评估再做决定。"}},{"@type":"Question","name":"普通用户在没有专业探针的情况下如何复核本站的评测维度？","acceptedAnswer":{"@type":"Answer","text":"个人用户完全可以用三步轻量方式完成本地复核：第一，先以月付周期下单并在连续三个晚高峰时段打开常看视频与 AI 对话页面，记录是否出现卡顿或频繁验证；第二，对照品牌套餐详情页核查主力节点倍率，用月费除以折算有效流量算出真实每 GB 单价；第三，发送一条常规工单测试客服响应时长。该流程特别适合初次更换机场的新手，执行前务必确保关闭后台大流量同步软件与跨区插件以免干扰测试结果，切忌未测先签年付造成不必要的预算沉没与退订纠葛。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

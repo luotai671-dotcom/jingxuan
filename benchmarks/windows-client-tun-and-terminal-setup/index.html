@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="面向 Windows 10/11 用户的代理软件深度指南：对比主流开源客户端、安全开启 TUN 虚拟网卡、排查 UWP 回环与打通 WSL2 终端代理。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/windows-client-tun-and-terminal-setup/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/windows-client-tun-and-terminal-setup/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"Windows端机场客户端精选与深度调优：系统代理、TUN全局接管与命令行工具协同","description":"面向 Windows 10/11 用户的代理软件深度指南：对比主流开源客户端、安全开启 TUN 虚拟网卡、排查 UWP 回环与打通 WSL2 终端代理。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/windows-client-tun-and-terminal-setup/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-16","item":"https://jichangjingxuan.homes/benchmarks/windows-client-tun-and-terminal-setup/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Windows 上开启 TUN 模式和只开“系统代理”究竟有什么区别，耗电或占网速吗？","acceptedAnswer":{"@type":"Answer","text":"区别在于流量接管层级。“系统代理”仅修改注册表告知浏览器将 HTTP/SOCKS 请求发给本地端口，大量命令行终端、开发工具、桌面游戏及后台组件会直接绕开它；而“TUN 模式”创建虚拟网卡在操作系统 IP 路由层拦截所有应用请求，无需为单个软件单独填代理参数。在现代 Windows 电脑上，使用 mihomo mixed 栈运行 TUN 模式的 CPU 与内存开销极微弱，也不会无端拉低网速，反而能避免漏接管造成的超时卡顿；遇内网 VPN 共存时临时关闭 TUN 即可。"}},{"@type":"Question","name":"为什么 Windows 安全中心（Defender）有时会对开源客户端内核发出误报？","acceptedAnswer":{"@type":"Answer","text":"由于部分开源代理核心需要创建虚拟网络适配器、修改系统代理注册表以及进行加密隧道转发，容易触发安全软件的启发式行为告警。面对这种情况，第一步必须严格核实你的安装包确实下载自 GitHub 官方仓库且 SHA256 校验完全一致（切勿放行来源不明的第三方破解站文件）；在确认原版安全的前提下，可在 Windows 安全中心将其安装目录添加至排除项并恢复核心进程即可，切记不要盲目关闭整台电脑的系统实时安全防护核心功能。"}},{"@type":"Question","name":"Windows 11 下的 WSL2 终端总是连不上 GitHub 或 pip 源超时怎么办？","acceptedAnswer":{"@type":"Answer","text":"早期 WSL2 采用 NAT 虚拟网桥模式，子系统内部访问 `127.0.0.1` 指向子系统本身而非宿主机，导致代理失效。推荐两种最干净的解法：若你的 Windows 11 已更新至 22H2 以上版本，在 Windows 用户目录创建或编辑 `.wslconfig` 写入 `networkingMode=mirrored` 与 `autoProxy=true` 并重启 WSL，子系统即可直接共享本地端口；或者在代理软件打开「允许局域网连接」与 TUN 模式，在 WSL 中直接走宿主机网关出口。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

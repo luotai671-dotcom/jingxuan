@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="面向机场精选评测网全库 23 家独立品牌档案，示范如何横向比对套餐价格、IEPL/IPLC 线路、VLESS 客户端兼容、使用场景与待核验优缺点。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/articles/brand-tier-comparison-23-profiles-guide/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/articles/brand-tier-comparison-23-profiles-guide/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"23家建档机场品牌怎么横向查验？线路类型、套餐价格、客户端适配与优缺点自查框架","description":"面向机场精选评测网全库 23 家独立品牌档案，示范如何横向比对套餐价格、IEPL/IPLC 线路、VLESS 客户端兼容、使用场景与待核验优缺点。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/articles/brand-tier-comparison-23-profiles-guide/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"文章目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"A-10","item":"https://jichangjingxuan.homes/articles/brand-tier-comparison-23-profiles-guide/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"23 家品牌详情页里都在介绍 VLESS 协议和客户端兼容，它们的推荐客户端都一样吗？","acceptedAnswer":{"@type":"Answer","text":"底层的核心开源客户端软件生态确实高度通用，因为这 23 家建档品牌都在统一数据层明确登记支持 VLESS 协议。无论你选择其中哪一家，只要在 Windows/macOS 上安装基于 mihomo 或 sing-box/Xray 的 Clash Verge Rev、v2rayN，在 iOS 安装最新版 Shadowrocket 或 Stash，在安卓安装 Clash Meta for Android 或 v2rayNG，都能顺畅导入订阅。唯一需要购前去官网单独确认的，是该品牌面板下发的订阅链接格式（Clash YAML、sing-box JSON 还是通用 Base64）以及允许同时在线的设备数量。"}},{"@type":"Question","name":"如果看到某家品牌卡片上写着“路线: 待核验”（比如边缘节点），是不是说明它不能用？","acceptedAnswer":{"@type":"Answer","text":"不是不能用，而是体现本站的信息严谨边界。在本次统一录入的 23 家原始资料中，边缘节点（bianyuanjiedian）登记了起步价 ¥22/月、公开优惠码 xk808 以及 VLESS 协议支持，但线路类型字段在原始数据中为空。机场精选评测网严禁在未经核实的情况下擅自给品牌编造 IEPL 或 IPLC 标签，因此如实显示为待核验。如果对该品牌感兴趣，建议通过直达入口前往官网查看实时节点线路说明并先买一个月付测试稳态后再做决定。"}},{"@type":"Question","name":"商业合作披露（如主推品牌闪电鼠）会影响本站对比其他 22 家品牌时的客观记录吗？","acceptedAnswer":{"@type":"Answer","text":"绝不干涉。虽然本站对闪电鼠保留了专题承接与商业合作披露，但从首页网格到 23 家独立详情页，所有品牌一律使用完全相同的卡片大小、字体层级与客观字段结构展示，禁止任何固定第一名或永久置顶宣传词；同时闪电鼠详情页同样如实标注了晚高峰实测、流量配额与退款细则为待核验，绝不将合作披露与客观实测结论混为一谈，真正把最终判断权完整交还给每位用户结合自身本地实际测试结果与官网账单条款仔细核对后客观独立决策，全程公开透明。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

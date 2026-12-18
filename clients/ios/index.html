@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="面向 iPhone 用户的 10 步实操指南：涵盖外区 App Store 安全下载流程、Shadowrocket/Stash/Loon 选型、VLESS 导入、50MB 内存红线规则精简与按需连接省电调优。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/clients/ios/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/clients/ios/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"iOS 配置实操","item":"https://jichangjingxuan.homes/clients/ios/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"在美区或港区 App Store 购买 Shadowrocket、Stash 和 Loon 三选一时，普通用户怎么选才不花冤枉钱？","acceptedAnswer":{"@type":"Answer","text":"这三款均为成熟且持续维护的苹果正版网络工具（均支持建档名录全员使用的 VLESS 协议），区别在于定位：Shadowrocket 售价最亲民、上手零门槛、各种奇特小众协议通吃，最适合绝大部分只想稳定导入机场订阅日常翻墙的用户；Stash 在界面逻辑和配置文件上直接无缝对接桌面 Clash/mihomo 生态，适合喜欢一套配置在 Mac 和 iPhone 间同步的程序员或进阶玩家；Loon 则具备丰富的插件生态与优雅的 UI 交互。记住只要买其中一款正版就足够长期用，千万别重复买三四个。"}},{"@type":"Question","name":"iOS 端在机场面板更新完订阅后，发现规则非常庞大经常导致后台闪退，怎么在不换软件下精简？","acceptedAnswer":{"@type":"Answer","text":"苹果限制 VPN 网络扩展约 50MB 内存红线，一旦某家机场下发的远程配置自带十万级冗余规则集，几乎任何客户端都容易触发后台回收。精简方法有两步：一、若使用 Shadowrocket，在「配置」页面中改用轻量化默认规则（如精简 GeoIP CN 直连搭配常规主流代理域名列表），不要去手动套用第三方数十兆的巨型合并配置；二、若使用 Stash 或支持远程配置的软件，关闭不需要的全网去广告超大规则订阅，并将连接日志记录等级调低，立即能把扩展内存压回到十几 MB 安全区。"}},{"@type":"Question","name":"平时出国旅游或国内日常使用 iPhone 挂着代理，怎么调才能尽可能省电不发热？","acceptedAnswer":{"@type":"Answer","text":"让 iPhone 代理后台保持低功耗省电有四个实操诀窍：第一，严格保持规则分流模式（Config/Rule），绝不长期挂全局转发，让微信、抖音和地图软件直接走本地蜂窝和 Wi-Fi；第二，合理配置「按需连接（On Demand）」规则，对于家里已经配置好了透明路由器的 Wi-Fi SSID 设为自动直连休眠，出门再自动唤醒接管；第三，优先选用协议轻量化的 VLESS 节点而非高开销老旧协议；第四，禁用后台每分钟高频自动测速 ping 探测脚本，减少无谓的蜂窝基带唤醒。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -377,7 +377,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -426,7 +426,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

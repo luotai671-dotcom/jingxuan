@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="全面拆解 ChatGPT、Claude、Gemini、Cursor、GitHub Copilot 与 Codex 等 AI 对话及编程工具的网络连接特征、HTTP/2 长连接痛点及终端代理协同实操。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/articles/ai-coding-tools-network-setup-guide/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/articles/ai-coding-tools-network-setup-guide/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"ChatGPT、Claude、Cursor与Codex网络连通实战：纯净IP分流、HTTP/2与终端代理排障","description":"全面拆解 ChatGPT、Claude、Gemini、Cursor、GitHub Copilot 与 Codex 等 AI 对话及编程工具的网络连接特征、HTTP/2 长连接痛点及终端代理协同实操。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/articles/ai-coding-tools-network-setup-guide/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"文章目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"A-11","item":"https://jichangjingxuan.homes/articles/ai-coding-tools-network-setup-guide/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么 Cursor 登录和普通网页聊天都能用，代码自动补全或 Agent 模式却经常卡死报错？","acceptedAnswer":{"@type":"Answer","text":"这是 Cursor 等 AI IDE 用户的经典高频故障。Cursor 面板登录主要走常规 HTTPS 短连接，而代码补全和 Agent 大上下文流式返回则广泛启用了 HTTP/2 多路复用以及独立高并发后端域名。当本地代理链路存在轻微抖动、或中间层与内置 HTTP/2 协议握手出现兼容性阻滞时，补全请求就会频繁中断。解决办法是先在 Cursor 设置（Settings）中搜索 `http2`，勾选禁用 HTTP/2（`cursor.general.disableHttp2`）强制回退到兼容性更高的 HTTP/1.1；同时确保开启代理软件的 TUN 模式并手动锁定一条稳定的美国或日本节点。"}},{"@type":"Question","name":"在命令行运行 Codex CLI 或 Claude Code 时，怎样确认终端请求真的走对了代理节点？","acceptedAnswer":{"@type":"Answer","text":"命令行终端默认不一定继承图形界面系统代理。在开启系统代理而未开启 TUN 模式的场景下，你需要先在终端手动导出 `export http_proxy=http://127.0.0.1:7897` 与 `export https_proxy=http://127.0.0.1:7897`（端口号请核对自己客户端实际监听端口）；随后运行 `curl -I https://api.openai.com` 或 `curl -s https://ipinfo.io` 观察返回是否快速响应且显示为选定的海外节点 IP。如果想省去每次敲命令行的麻烦，最彻底的做法是在 Clash Verge Rev 等桌面客户端中启用服务模式下的 TUN 虚拟网卡。"}},{"@type":"Question","name":"使用 ChatGPT、Claude 或 GitHub Copilot 的网络分流时，为什么千万不能开启“自动测速切换”？","acceptedAnswer":{"@type":"Answer","text":"自动测速策略组（url-test）会每隔数分钟探测节点延迟并自动把流量切往当前毫秒数最低的服务器。对于正在运行的 AI 账号而言，这会导致短短十几分钟内账号的请求 IP 在日本、新加坡和美国之间反复横跳，直接触发平台安全模型对异地异常登录与多人共享账号的告警机制，轻则不停弹出复杂图形人机验证，重则封禁付费账号。正确配置是将全部 AI 域名规则单独归入手动选择（select）策略组，并长期稳固绑定同一条纯净节点。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

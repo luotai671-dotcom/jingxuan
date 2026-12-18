@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="深度分析 IEPL 国际以太网专线的二层透传特性、国内入口接入品质的决定性作用以及香港、日本、新加坡落地节点的互联差异。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/iepl-layer2-sla-and-peering/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/iepl-layer2-sla-and-peering/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"IEPL专线在实际体验中强在哪？内网直连、端到端抖动抑制与主流落地区域分析","description":"深度分析 IEPL 国际以太网专线的二层透传特性、国内入口接入品质的决定性作用以及香港、日本、新加坡落地节点的互联差异。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/iepl-layer2-sla-and-peering/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-05","item":"https://jichangjingxuan.homes/benchmarks/iepl-layer2-sla-and-peering/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IEPL 专线机场为什么有时在特定区域宽带下依然会出现断流？","acceptedAnswer":{"@type":"Answer","text":"因为 IEPL 只解决了国内入口服务器到境外对端机房这一跨境中段的拥塞问题，用户本地家庭宽带到国内入口网关的第一段依然走国内城域网公网。如果服务商选用的国内入口机房对您所在的运营商缺乏 BGP 多线支持，或者遇到局部地方运营商对高频 UDP 流量 QoS 限流，就会出现本地到入口阶段丢包。解决方式是切换到与自家运营商一致的入口节点，并在客户端优先测试基于 TCP 的 VLESS 连接；必要时检查本地光猫与路由器负载是否正常。"}},{"@type":"Question","name":"同样是 8 元起步的 IEPL 机场，为什么建档后还要提醒核对流量配额与倍率？","acceptedAnswer":{"@type":"Answer","text":"真实跨境 IEPL 专线存在明确的带宽采购底价。部分定价 8 元起步的入门档套餐为了维持商业收支平衡，通常会在基础档位控制月度总流量（如较小配额）、限制同时在线设备数量，或者对热门港日专线节点设定 2x 甚至更高扣费倍率。如果不核对倍率直接拿来全天候看 4K 视频，折算后的实际每 GB 单价反而可能高于中端套餐。建议购前进入品牌官网确认具体套餐配额明细，同时按规则模式开启国内直连并主动绕过国内大流量下载防止无谓浪费。"}},{"@type":"Question","name":"日常使用 IEPL 机场，香港、日本和新加坡节点应该怎么分配？","acceptedAnswer":{"@type":"Answer","text":"推荐按任务类型分层使用：日常打开海外技术文档、检索资料、访问常规海外网站优先选物理距离最近的香港或台湾节点，获得最低点击响应延迟；使用 ChatGPT、Claude 或其他限制香港 IP 的 AI 服务时，优先固定绑定日本、新加坡或美国节点；若需要下载欧美源站的软件安装包或连接海外云主机，日本和美西落地通常在跨太平洋链路上更有吞吐优势。分配好策略组后请务必关闭 AI 组的自动测速切换，避免出口频繁跳变触发平台账号风控。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

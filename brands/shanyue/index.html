@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="闪跃（建档 #19）独立评测档案：起步价 ¥24/月、线路 IEPL、协议 VLESS、优惠码 shanyue，含兼容性、使用场景与待核验说明。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/brands/shanyue/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/brands/shanyue/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"23家品牌评测名录","item":"https://jichangjingxuan.homes/directory/"},{"@type":"ListItem","position":3,"name":"闪跃","item":"https://jichangjingxuan.homes/brands/shanyue/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"闪跃（shanyue）起步 ¥24/月 且优惠码同名 shanyue，适合用来做高频跨境远程办公吗？","acceptedAnswer":{"@type":"Answer","text":"从参数定位看，闪跃处于 ¥24/月 较高预算带并标称采用 IEPL 二层以太网专线及 VLESS 协议，理论上具备针对跨境抖动抑制和长连接保活进行投入的定价基础；不过鉴于其具体的晚高峰实测丢包方差、月流量限制以及工单响应速度在当前档案中尚属待核验，建议远程开发者先用优惠码 shanyue 在官网核实单月账单后开启七日实测。实测期间重点在晚八点半观察连续一小时以上的 SSH 会话保活和远程桌面卡顿率，达标后再纳入办公主力。"}},{"@type":"Question","name":"闪跃的订阅如果导入旧版客户端报错，应该更换为哪些当前安全维护中的客户端？","acceptedAnswer":{"@type":"Answer","text":"由于闪跃在数据层确认使用现代轻量化 VLESS 协议（并可能搭配新一代 TLS/Reality 传输特性），已经归档停止更新的老款 Clash for Windows、旧版 ClashX 或多年未升版的早期客户端会因内核缺乏解析字段而报错。请务必移步 GitHub 官方 Releases 卸载旧版并升级至基于最新 mihomo 或 sing-box/Xray 核心的开源软件（桌面选 Clash Verge Rev / Mihomo Party / v2rayN，手机选最新版 Shadowrocket / Stash / CMFA），更新后重新拉取订阅即可。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -416,7 +416,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -465,7 +465,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

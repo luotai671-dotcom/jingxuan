@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="系统拆解订阅链接超时或返回空白列表的五大常见根因，警示在线订阅转换平台的 Token 泄露风险，并提供节点精简维护实操。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/subscription-format-and-node-hygiene/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/subscription-format-and-node-hygiene/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"机场订阅链接无法更新怎么办？订阅转换风险、鉴权重置与客户端节点分组维护","description":"系统拆解订阅链接超时或返回空白列表的五大常见根因，警示在线订阅转换平台的 Token 泄露风险，并提供节点精简维护实操。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/subscription-format-and-node-hygiene/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-15","item":"https://jichangjingxuan.homes/benchmarks/subscription-format-and-node-hygiene/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么我明明连着代理能正常看视频，点更新订阅却一直提示连接超时？","acceptedAnswer":{"@type":"Answer","text":"这是典型的更新通道冲突。部分机场的订阅下发服务器出于安全防护考虑，屏蔽了来自常见境外数据中心 IP 的拉取请求，要求用户从国内直连更新；而另一部分机场则因为订阅域名在本地直连受阻，必须借由一条可用节点挂代理拉取。排查方法很简单：如果你的客户端支持在每条配置里勾选“通过代理更新（Proxy）”或“直连更新（Direct）”，尝试将当前选项反向切换一次，或者在关闭系统代理后重试拉取即可解决；若仍失败可登录面板复制最新备用订阅域名。"}},{"@type":"Question","name":"别人发给我的订阅转换网址能不能用来把节点转成 Clash 配置？","acceptedAnswer":{"@type":"Answer","text":"强烈不建议将包含个人鉴权 Token 的真实订阅地址直接粘贴进未知的第三方公共订阅转换站点。因为转换后端在拉取和解析你原始配置的过程中，完全能够明文读取并记录你的所有订阅节点地址和认证密钥，存在被动盗刷流量甚至信息泄露的隐患。正确替代方案是优先选用已兼容你所用客户端的机场原生态自适应订阅链接，若确实需要深度定制，建议在本地电脑搭建开源转换后端或使用客户端自带本地脚本覆写功能，绝不轻易外泄私有鉴权链接。"}},{"@type":"Question","name":"把电脑登录密码改了，之前不小心发给别人的订阅链接还会继续扣我流量吗？","acceptedAnswer":{"@type":"Answer","text":"会！这是绝大多数新手最容易忽略的安全漏洞。机场网站的后台登录密码仅用于登录网页端管理界面，而客户端连接节点与拉取更新依赖的是订阅 URL 中独立的鉴权 Token（一般是一串长字母数字哈希）。即使你修改了网站登录密码，只要没有重置订阅 Token，对方手里留存的旧订阅地址依然可以正常更新并不断消耗你套餐里的剩余流量。因此怀疑泄露后务必在面板点击「重置订阅链接」，并立刻用新生成的地址重新导入自己的安全设备。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="完整覆盖 ChatGPT、Claude、Gemini、Perplexity、Cursor、GitHub Copilot、Codex 及 AI 编程/图像/视频/语音工具的定位、流程、网络连接要求与排障解法。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/ai-directory/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/ai-directory/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"主流 AI 平台与工具导航","item":"https://jichangjingxuan.homes/ai-directory/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么同一条美国节点能顺畅打开 ChatGPT 网页对话，可到了 Claude 却秒封或者弹验证？","acceptedAnswer":{"@type":"Answer","text":"这是因为 Anthropic 对 Claude 平台实施了远比 OpenAI 更严格的风控评级机制。除了地区准入限制之外，Claude 还会深度核查出口 IP 的 ASN 归属、数据中心共享历史黑名单记录以及该 IP 在过去一段时间内发起高频注册或并发对话的密度。如果某条大众美国节点同时被几百名机场用户用来刷接口或登录大量共享号，它往往会在 OpenAI 还能勉强使用的时候就已经被 Claude 拉黑。此时应优先更换机场内较少人使用的冷门日本、新加坡或英国节点，或者搭配更高纯净度的固定出口方案。"}},{"@type":"Question","name":"Cursor、GitHub Copilot 和 Codex 等 AI 编程工具在开启代理后仍然报网络超时怎么定位？","acceptedAnswer":{"@type":"Answer","text":"编程工具的网络请求链路通常比网页端更复杂，因为它涉及编辑器主进程插件与内置终端两个独立上下文。排查建议遵循三步：第一，确认本地桌面代理软件已开启 TUN 虚拟网卡模式，或者已经明确把本地代理地址填入 IDE 的 `http.proxy` 设置中；第二，针对 Cursor 用户常见的补全转圈卡顿问题，在编辑器设置中搜索并禁用 HTTP/2 回退到 HTTP/1.1 往往能立刻解决；第三，检查本地终端环境是否真正导出了 `https_proxy`，并在 AI 分流规则中确保涵盖所有编辑器相关域名。"}},{"@type":"Question","name":"使用 Google Gemini 与 Perplexity 时，为什么有时账号所在地被判到了其他国家影响功能解锁？","acceptedAnswer":{"@type":"Answer","text":"Google Gemini 的网页版功能开放区域与高级订阅权益高度绑定当前出口 IP 所在国家以及用户 Google 账户自身的关联地区档案。如果你把代理规则配置在了会自动测速切换的节点组上，上午连美国节点打开、下午连新加坡节点，甚至不小心漏过了某条香港规则，就可能触发地区受限提示或模型版本降级。解决措施同样是把 `gemini.google.com`、`generativelanguage.googleapis.com` 与 Perplexity 域名放入手动锁定美/日/新固定节点的策略组，并清理一次浏览器 Cookie。"}},{"@type":"Question","name":"使用 AI 图像、AI 视频和 AI 语音工具时，怎么防止高清生成预览把机场流量很快刷爆？","acceptedAnswer":{"@type":"Answer","text":"多模态 AI 工具的流量开销主要集中在高分辨率结果图下载、参考视频上传与成片拉取以及连续实时音视频交互上。首先务必确认客户端已开启规则分流，确保非 AI 类的国内常规图床和视频完全走直连；其次如果账号里包含多种倍率节点，在集中进行大量生图预览或 AI 视频片段传输时，切忌挂在 3x 高倍率香港专线节点上（否则还要承受地区不可用和三倍扣流双重打击），而应手动选择 1x 倍率且单线程吞吐充沛的美国或新加坡固定节点，并留意月度账单消耗趋势防止提前耗尽配额。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -499,7 +499,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -548,7 +548,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../js/nav.js" defer></script>
   
 </body>
 </html>

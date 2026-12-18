@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="面向 Ubuntu/Debian/Arch 桌面和无头终端的 10 步实操指南：涵盖图形客户端与 CLI 核心选型、systemd 常驻守护、apt/docker 代理、TUN 权限、fwmark 防环回及 journalctl 排障。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/clients/linux/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/clients/linux/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"Linux 配置实操","item":"https://jichangjingxuan.homes/clients/linux/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"在无图形界面的 Ubuntu 或 Debian 服务器上，推荐直接部署 mihomo 还是 sing-box 核心？","acceptedAnswer":{"@type":"Answer","text":"这两大现代开源核心在 Linux CLI 下表现都极为出色，挑选主要看你的上游订阅来源。如果采购的机场面板本身主要输出标准 Clash Meta (YAML) 订阅链接，那么直接用 `mihomo` 二进制核心搭配 systemd 服务守护最为省事，几乎实现零成本格式复用；如果你打算自己维护高度定制的路由分流矩阵、追求更现代严谨的 JSON 结构化配置或打算长期扩展构建透明网关与多出站策略，架构极简且低内存占用的 `sing-box` 则是 Linux 运维社区的首选标准。"}},{"@type":"Question","name":"Linux 服务器部署 systemd 守护代理时，怎么确保配置文件出错不会把服务直接搞崩溃？","acceptedAnswer":{"@type":"Answer","text":"规范的运维实践必须在自动更新和手动改写配置流程中加入“先检验后生效”环节。无论使用 `sing-box` 还是 `mihomo`，官方文档均提供了离线配置测试参数（如 `sing-box check -c config.json` 或 `mihomo -t -f config.yaml`）。在更新机场订阅或修改分流规则后，务必先在终端执行校验指令看到返回零错误退出状态，然后再运行 `sudo systemctl reload` 或 `restart` 重载进程，同时搭配 `journalctl -u 服务名 -n 50` 立即验证无端口占用或权限告警。"}},{"@type":"Question","name":"给 Linux 局域网主机开启了透明转发网关，为什么有些内网其他手机连上来之后却全网断线？","acceptedAnswer":{"@type":"Answer","text":"透明转发（旁路由）导致全网断线最常见于三大疏漏：第一是网关主机忘记在 Linux 内核参数 `/etc/sysctl.conf` 中打开 `net.ipv4.ip_forward = 1` 转发开关；第二是防火墙规则漏掉了给代理进程自身出站流量贴 `fwmark` 防环回标记，引发代理数据包在网关内部陷入死循环直接卡死；第三是网关 DNS 端口监听与系统自带 `systemd-resolved` 的 53 端口冲突导致所有设备解析瘫痪。初次部署务必先在一台测试机上验证单步转发通断，确认环回与 DNS 无冲突后再接管其他终端。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -377,7 +377,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -426,7 +426,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

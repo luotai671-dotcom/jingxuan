@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="面向 Midjourney、Sora/Runway、ElevenLabs 等多模态 AI 工具的网络专题，讲解高并发图片预览、大体积视频上传下载及低延迟实时语音连接的优化技巧。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/articles/ai-multimodal-tools-proxy-optimization/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/articles/ai-multimodal-tools-proxy-optimization/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"AI图像、视频与语音工具稳定加速指南：大文件传输、WebSocket保活与区域风控应对","description":"面向 Midjourney、Sora/Runway、ElevenLabs 等多模态 AI 工具的网络专题，讲解高并发图片预览、大体积视频上传下载及低延迟实时语音连接的优化技巧。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/articles/ai-multimodal-tools-proxy-optimization/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"文章目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"A-12","item":"https://jichangjingxuan.homes/articles/ai-multimodal-tools-proxy-optimization/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么 AI 生图或视频平台主界面能顺畅打开，生成出来的图片或视频预览却始终黑屏加载不出？","acceptedAnswer":{"@type":"Answer","text":"这是典型的“主站走代理、媒体 CDN 走直连”分流规则缺漏现象。绝大多数多模态 AI 平台会把用户登录与前端网页界面托管在主域名下，而把体积庞大的生成图片和视频流分发到独立的第三方云存储或 CDN 子域名（如特定的 S3、Cloudflare R2 或专用媒体域）上。如果本地客户端使用的分流规则集过旧未收录这些媒体域名，或者相关域名被误判走了直连，预览就会彻底卡死。解决办法是点击更新客户端的最新规则集，或在连接日志中抓出超时媒体域名添加进 AI 代理策略组。"}},{"@type":"Question","name":"在电脑或手机上使用实时 AI 语音对话功能，为什么经常说完话好几秒没反应或者突然断掉？","acceptedAnswer":{"@type":"Answer","text":"实时 AI 语音互动往往通过 WebSocket 长连接或基于 UDP 的低延迟音视频流协议传输音频帧，对网络抖动方差和 UDP 转发支持极度敏感。常见排查三步走：第一，打开代理软件配置确认节点的 UDP 转发开关处于启用状态，并测试关闭冲突的本地安全防火墙拦截；第二，如果当前使用的是公网普通中转且处于晚高峰高丢包时段，建议切换到抖动更平顺的 IEPL/IPLC 专线节点；第三，锁定固定单一节点避免对话途中切换出口 IP 重置会话。"}},{"@type":"Question","name":"平时经常要跑 AI 视频生成和下载高清素材，挑选机场套餐时最该关注哪个参数？","acceptedAnswer":{"@type":"Answer","text":"除了常规的稳定与地区支持外，最该重点关注两个容易被忽视的账面参数：一是「基础月流量总额与主力地区节点倍率」，视频素材上传下载加上高清生成结果预览非常吃流量，如果 100GB 套餐主力节点还要算 2x 倍率，很可能半个月就耗尽额度；二是「实际单线程上传与下载稳态带宽」，部分低价套餐可能限死单连接速率或上行带宽较窄，导致上传参考视频素材极其缓慢。建议购前进入官网确认高流量档位配额并月付实测上行传速，同时将高清下载任务切至 1x 倍率节点。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

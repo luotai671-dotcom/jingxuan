@@ -53,7 +53,15 @@ function resolveNavActiveUrl(navigation, currentPath) {
   return '';
 }
 
-export function renderSidebar(navigation, currentPath, site) {
+export function getAssetPrefix(currentPath) {
+  if (currentPath === '/404.html') return '/';
+  const clean = String(currentPath || '/').replace(/^\/+|\/+$/g, '');
+  if (!clean) return './';
+  const depth = clean.split('/').filter(Boolean).length;
+  return '../'.repeat(depth);
+}
+
+export function renderSidebar(navigation, currentPath, site, assetPrefix = './') {
   const activeUrl = resolveNavActiveUrl(navigation, currentPath);
 
   const groupsHtml = navigation.groups
@@ -95,8 +103,8 @@ export function renderSidebar(navigation, currentPath, site) {
   return `<aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="${escapeHtml(site.brandName)}" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="${escapeHtml(site.brandName)}" width="32" height="32">
+        <img class="sidebar-logo-full" src="${escapeHtml(assetPrefix)}assets/logo-light.svg" alt="${escapeHtml(site.brandName)}" width="212" height="40">
+        <img class="sidebar-logo-mini" src="${escapeHtml(assetPrefix)}assets/favicon.svg" alt="${escapeHtml(site.brandName)}" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -119,7 +127,7 @@ export function renderSidebar(navigation, currentPath, site) {
   </aside>`;
 }
 
-export function renderFooter(navigation, site) {
+export function renderFooter(navigation, site, assetPrefix = './') {
   const colsHtml = navigation.footerGroups
     .map((group) => {
       const linksHtml = group.links
@@ -139,7 +147,7 @@ export function renderFooter(navigation, site) {
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="${escapeHtml(site.brandName)}" width="212" height="40">
+            <img src="${escapeHtml(assetPrefix)}assets/logo-light.svg" alt="${escapeHtml(site.brandName)}" width="212" height="40">
           </a>
           <h2>${escapeHtml(site.brandName)} · ${escapeHtml(site.englishBrand)}</h2>
           <p>${escapeHtml(site.description)}</p>
@@ -170,6 +178,7 @@ export function renderLayout({
   noindex = false,
   extraScripts = []
 }) {
+  const assetPrefix = getAssetPrefix(currentPath);
   const canonicalUrl = `${site.domain}${currentPath}`;
   const breadcrumbHtml =
     breadcrumbs.length > 0
@@ -199,8 +208,12 @@ export function renderLayout({
       </div>`
     : mainHtml;
 
+  const resolvedExtraScripts = extraScripts.map((src) =>
+    src.startsWith('/') ? `${assetPrefix}${src.slice(1)}` : src
+  );
+
   return `<!DOCTYPE html>
-<html lang="${escapeHtml(site.seo.lang)}">
+<html lang="${escapeHtml(site.seo.lang)}" data-root-prefix="${escapeHtml(assetPrefix)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -209,8 +222,8 @@ export function renderLayout({
   <meta name="description" content="${escapeHtml(description)}">
   ${robotsMeta}
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="${escapeHtml(assetPrefix)}assets/favicon.svg">
+  <link rel="apple-touch-icon" href="${escapeHtml(assetPrefix)}assets/favicon.svg">
   <meta property="og:site_name" content="${escapeHtml(site.brandName)}">
   <meta property="og:type" content="${escapeHtml(ogType)}">
   <meta property="og:locale" content="${escapeHtml(site.seo.ogLocale)}">
@@ -219,15 +232,15 @@ export function renderLayout({
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
   <meta property="og:image" content="${escapeHtml(site.domain)}/assets/logo.svg">
   <meta name="twitter:card" content="${escapeHtml(site.seo.twitterCard)}">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="${escapeHtml(assetPrefix)}styles/tokens.css">
+  <link rel="stylesheet" href="${escapeHtml(assetPrefix)}styles/main.css">
   ${ldScripts}
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="${escapeHtml(site.brandName)}">
+      <img src="${escapeHtml(assetPrefix)}assets/favicon.svg" width="28" height="28" alt="${escapeHtml(site.brandName)}">
       <span>${escapeHtml(site.brandName)}</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -239,18 +252,18 @@ export function renderLayout({
   </header>
 
   <div id="appShell" class="app-shell">
-    ${renderSidebar(navigation, currentPath, site)}
+    ${renderSidebar(navigation, currentPath, site, assetPrefix)}
     <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
     <div class="main-column">
       <main id="main-content" class="page-container">
         ${breadcrumbHtml}
         ${workspaceHtml}
       </main>
-      ${renderFooter(navigation, site)}
+      ${renderFooter(navigation, site, assetPrefix)}
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
-  ${extraScripts.map((src) => `<script src="${escapeHtml(src)}" defer></script>`).join('\n  ')}
+  <script src="${escapeHtml(assetPrefix)}js/nav.js" defer></script>
+  ${resolvedExtraScripts.map((src) => `<script src="${escapeHtml(src)}" defer></script>`).join('\n  ')}
 </body>
 </html>
 `;

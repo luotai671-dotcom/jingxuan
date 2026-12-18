@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="汇总 23 家名录中起步价位于 ¥8 至 ¥15 的低门槛品牌，结合 2 篇深度文章教用户精准核算折算倍率后的真实单价。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/budget-tiers/cheap/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/budget-tiers/cheap/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"便宜机场专题","item":"https://jichangjingxuan.homes/budget-tiers/cheap/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"在 8 元至 15 元的便宜机场阵营里，名录中的 9 家建档品牌该怎么横向筛选出合适自己的？","acceptedAnswer":{"@type":"Answer","text":"本站 23 家名录中有六家 ¥8 起步品牌（闪电鼠、大佬云、云界线、神行加速、榴莲云、环球梯）和三家 ¥15 起步品牌（光年梯、鲲鹏加速、速界）。由于这些品牌的实测晚高峰数据目前标为待核验，最科学的筛选步骤是：先用各自详情页提供的直达入口前往官网，核对同一价位下的月度真实有效流量（总流量除以常用节点倍率）和同时在线设备上限；再对比公开优惠码的适用周期（其中 8 元 6 家与速界均提供优惠码）；最后挑出条款最清晰、最符合你设备需求的那一家先购一个月付实测。"}},{"@type":"Question","name":"为什么明明买了每月 100GB 的便宜套餐，才用十天就收到流量用尽提示？","acceptedAnswer":{"@type":"Answer","text":"流量异常飞速见底通常源自两类疏忽：第一类是客户端未设为规则分流（Rule）模式而长期挂在全局（Global）模式上，或者电脑系统更新、国内高清视频应用、网盘后台备份全走了代理隧道；第二类则是忽略了主力香港或日本节点的倍率扣费标记，在标注着 2x 或 3x 的高倍率节点上狂看了几十小时高清视频，账面直接扣除两三倍额度。排查建议是先在客户端连接日志核对国内下载域名是否命中 DIRECT 直连，其次留意节点后缀倍率标签避免大流量下载走高倍率通道；若仍怀疑异常偷跑，请立即重置订阅链接使旧 Token 作废。"}},{"@type":"Question","name":"低价梯子的“同时在线设备数”限制具体是如何计算的，多台设备用会被封号吗？","acceptedAnswer":{"@type":"Answer","text":"市面上大多数机场并不是真的按硬件 MAC 地址识别“一台手机”，而是在服务端统计同时连接该订阅节点的不同公网出口 IP 数量（或者是按服务端并发连接特征估算活跃在线客户端数）。如果你在家用同一个家用 Wi-Fi 路由器，手机和电脑共用同一条家庭宽带公网出口 IP，有时甚至仅算作一个并发 IP；但如果你人在公司用办公网、家里台式机还挂着下载、同时手机走 4G 流量连接，这就变成了三个不同出口 IP 并发，一旦超过套餐允许的设备上限就可能触发临时断流或风控。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -451,7 +451,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -500,7 +500,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

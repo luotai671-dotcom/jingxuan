@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="讲解如何用一元级超低价订阅搭配主力机场组建双订阅容灾结构，并演示客户端内设置备用故障转移与防高倍率超扣规则。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/articles/one-yuan-airport-backup-configuration-guide/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/articles/one-yuan-airport-backup-configuration-guide/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"一元机场适合当备用梯子吗？双订阅容灾分流、防超扣流量与购前核验手册","description":"讲解如何用一元级超低价订阅搭配主力机场组建双订阅容灾结构，并演示客户端内设置备用故障转移与防高倍率超扣规则。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/articles/one-yuan-airport-backup-configuration-guide/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"文章目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"A-03","item":"https://jichangjingxuan.homes/articles/one-yuan-airport-backup-configuration-guide/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"可以把主力机场和一元备用机场用在线合并网站合成一条订阅使用吗？","acceptedAnswer":{"@type":"Answer","text":"非常不建议把两条独立订阅交给陌生第三方在线合并转换网页拼接。首先，第三方网站会拿到你主力高价机场的完整鉴权 Token，存在严重隐私与盗刷风险；其次，合并后如果客户端没有精准分离自动测速组，很容易把低速备用节点和高价值专线混在一起乱跳切换，反而破坏日常体验。最安全省事的做法是在 Clash Verge Rev 等客户端配置列表中分别保存两套配置文件，需要应急时直接一键点选切换，并在面板定期更新备用链接防止失效。"}},{"@type":"Question","name":"既然只做备用，为什么不直接找免费机场当备用而要花一元钱？","acceptedAnswer":{"@type":"Answer","text":"免费机场最大的问题正是“毫无可控性与极短存活期”。往往平常用主力时没去管它，等真遇到突发断网急需救火时才发现免费订阅早在一个月前就全部超时失效了，临时满世界现找免费节点反而浪费最宝贵的抢修时间。花一块钱买个自带鉴权的小流量备用套餐，或者买八元月付及不限时按量包，至少能保障在需要救急的那一刻大概率处于可连接状态；配合每月一号顺手更新演练十秒，整体容灾效率与隐私安全边界都会立刻显著提升，避免关键时刻彻底断联影响工作进度。"}},{"@type":"Question","name":"开启备用订阅期间不小心用它登录了 ChatGPT 会有问题吗？","acceptedAnswer":{"@type":"Answer","text":"存在明显触发风控的概率。超低价一元节点的出口 IP 往往高度共用且频繁在公共环境中变更，其风控信誉评分通常远低于专线主力节点。如果在主力意外断线时切到了廉价备用线路，建议优先处理文字邮件、文档检索与代码提交等低 IP 敏感任务，尽量避免在这类高度共享的低价 IP 上反复登录或高频刷新 ChatGPT、Claude 付费账号以及海外支付后台，等主力稳态节点恢复后再继续操作，切莫因小失大导致核心重要高价值账户被永久锁定。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

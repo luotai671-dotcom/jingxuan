@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="从底层服务器供给、公共订阅带宽争抢模型、客户端隐私边界及合规替代路径四个角度深析免费机场真实生态。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/articles/free-airport-node-sources-and-privacy-audit/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/articles/free-airport-node-sources-and-privacy-audit/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"免费机场节点都从哪来？公共订阅的带宽争抢、流量审计与隐私风险深析","description":"从底层服务器供给、公共订阅带宽争抢模型、客户端隐私边界及合规替代路径四个角度深析免费机场真实生态。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/articles/free-airport-node-sources-and-privacy-audit/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"文章目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"A-01","item":"https://jichangjingxuan.homes/articles/free-airport-node-sources-and-privacy-audit/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"网上流传的公益免费节点分享站，连上去会泄露电脑本地硬盘里的文件吗？","acceptedAnswer":{"@type":"Answer","text":"单纯通过标准开源客户端（如 Clash Verge Rev、v2rayN）导入一条网络代理节点，服务端只能收到你经过代理转发的网络请求数据包，并不能直接远程读取你电脑硬盘里的本地文档。真正的本地文件与账户接管风险，发生在你因为轻信免费站宣传而下载安装了来源不明的定制破解版软件、或者按照提示安装了不明根证书的时候。因此只要软件本身出自官方开源仓库且配置经过核对，本地文件系统依然是隔离安全的，但网络传输层面仍须防备出口审计。"}},{"@type":"Question","name":"为什么很多免费节点一连上就能看到满屏幕谷歌人机验证码，甚至打不开常用网站？","acceptedAnswer":{"@type":"Answer","text":"这是因为公开免费节点的出口 IP 被成千上万名未知用户以及自动化扫描脚本共用，短时间内向 Google、Cloudflare 和各类大型网站发送了海量高并发异常请求，导致该 IP 的全网风控信誉分跌至谷底。目标网站的安全网关会自动对该出口地址施加最严格的图形校验或直接拦截拒绝服务。这种公共 IP 污染靠用户自己换客户端设置无法解决，只有改用受付费门槛保护的独立付费机场节点才能避开，尤其是 AI 工具用户更应坚决远离免费共享池。"}},{"@type":"Question","name":"如果我一个月只需要用一两次外网查资料，除了免费机场还有没有不浪费钱的选择？","acceptedAnswer":{"@type":"Answer","text":"最适合这种极低频需求的方案是关注正规机场提供的「不限时按量流量包」或者先试用名录中的 8 元低起步月付档位。按量流量包因为不设月底自动清零过期限制，哪怕花二十元买一小份流量放着，一年下来用完即止也不会像包月那样白白作废；而若临时应急想先试测，也可先通过月付验证一家口碑稳定的入门品牌作为长期备用入口，同时坚持独立邮箱注册、开源客户端导入并定期更新直连分流规则防止误耗宝贵付费流量及额度，既省心省钱又规避安全隐患。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

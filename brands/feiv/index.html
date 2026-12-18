@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="飞V（建档 #15）独立评测档案：起步价 ¥25/月、线路 IEPL、协议 VLESS、优惠码 fly1111，含兼容性、使用场景与待核验说明。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/brands/feiv/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/brands/feiv/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"23家品牌评测名录","item":"https://jichangjingxuan.homes/directory/"},{"@type":"ListItem","position":3,"name":"飞V","item":"https://jichangjingxuan.homes/brands/feiv/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"飞V（feiv）¥25/月 标称 IEPL 线路并带优惠码 fly1111，与同价位 IPLC 品牌相比怎么挑选？","acceptedAnswer":{"@type":"Answer","text":"名录中 ¥24–¥25 区间既汇集了飞V、二猫云、闪跃这类标称 IEPL 的品牌，也有隐形人、光速云、梯子云这类标称 IPLC 专线的品牌。站在个人终端实际使用角度，IEPL 与 IPLC 在跨境中段的目标都是隔离公网拥塞，单凭电路简称不足以断定谁一定更快，真正拉开体感差距的是服务商实际预留的带宽余量、国内三线接入优化质量以及基础套餐的流量总额。建议对照官网各自面板的节点地域、可用流量及使用 fly1111 优惠码后的净月费后再择一试测。"}},{"@type":"Question","name":"使用优惠码 fly1111 购入飞V 后，在 Linux 服务器与 Docker 上能否稳定配合使用？","acceptedAnswer":{"@type":"Answer","text":"数据层确认飞V 采用标准 VLESS 协议，在技术协议层面与 Linux 下的 `sing-box` 和 `mihomo` 二进制核心完全原生兼容。若计划用于服务器编译环境或 Docker 镜像拉取，请留意两点实操：首先在官网核清该套餐同时在线 IP 数量限制，避免桌面手机加服务器同时挂机超限；其次 Linux 下务必通过 systemd 服务管理代理核心，并单独在 `docker.service.d/http-proxy.conf` 中为 `dockerd` 守护进程写入本地代理端口，否则终端代理设置无法作用于镜像拉取。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -416,7 +416,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -465,7 +465,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

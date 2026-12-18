@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="破解“标称月费÷标称流量”的常见算账误区，建立包含倍率扣费、重置周期与设备并发约束在内的真实每 GB 成本核算模型。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/budget-airport-price-per-gb-model/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/budget-airport-price-per-gb-model/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"便宜机场和便宜梯子怎么算真实单价？折算流量倍率、重置日与并发上限后的账单真相","description":"破解“标称月费÷标称流量”的常见算账误区，建立包含倍率扣费、重置周期与设备并发约束在内的真实每 GB 成本核算模型。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/budget-airport-price-per-gb-model/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-08","item":"https://jichangjingxuan.homes/benchmarks/budget-airport-price-per-gb-model/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"什么是机场的节点倍率，它如何大幅改变便宜套餐的真实单价？","acceptedAnswer":{"@type":"Answer","text":"节点倍率是机场后台用来平衡高成本节点带宽消耗的计费乘数。当你在标注为 2x 或 3x 倍率的节点上实际传输 1GB 数据时，系统会从你的月度总配额中扣除 2GB 或 3GB 额度。许多看起来十分便宜的套餐表面标称 200GB，但如果日常流畅可用的香港、日本主力专线节点全部设为 2.5x 倍率，你的实际可用流量瞬间就缩水到 80GB，每 GB 的真实单价也就随之翻倍以上。因此算账前必须进入面板核实各地区节点倍率，下载大文件时主动避开高倍率节点。"}},{"@type":"Question","name":"如果每个月真实只消耗 15GB 左右流量，选 8 元包月还是不限时按量包更好？","acceptedAnswer":{"@type":"Answer","text":"这取决于你的使用频次稳定性。如果每月稳定使用 15GB 且习惯每天连接查阅资料或与 AI 对话，选择一款 8 元左右月付入门套餐（假设折算有效额度覆盖 15GB 以上）单月固定成本清晰可控，还可享受每月重置的安全感；但如果你经常出差或一两个月才偶尔连接一次、单月仅用几 GB，那么一份永不清零的不限时流量包虽然单 GB 定价略高，一年下来反而比空交十二个月包月费省钱得多。无论选哪类都要开启客户端规则分流防止国内流量误扣。"}},{"@type":"Question","name":"便宜机场在 8 至 15 元价位通常会有哪些合理妥协，买前要核实什么？","acceptedAnswer":{"@type":"Answer","text":"受限于真实的跨境电路和国内多线机房成本，低价套餐通常会通过限制同时在线设备数（如仅限两台设备）、对主力低延迟节点设定较高倍率、限制单端口峰值带宽或减少冷门小众国家节点来控制成本。购买前应重点前往目标官网确认四件事：月度总流量与主力倍率、设备并发限制是否够用、是否支持月付、以及是否直接兼容 Clash Verge Rev 或 Shadowrocket 等主流开源客户端。实测晚高峰稳定达标前切勿一次性长周期充值。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

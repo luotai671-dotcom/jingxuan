@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="完整收录 23 家建档品牌独立机场评测档案（按锁定展示顺序 #01–#23 排列），支持按价位档、IEPL/IPLC 线路与优惠码实时筛选。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/directory/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/directory/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"23家机场评测名录","item":"https://jichangjingxuan.homes/directory/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"在品牌名录页筛选出的几家品牌起步价格相同、线路标签也相同，该怎么继续区分挑选？","acceptedAnswer":{"@type":"Answer","text":"当名录页按预算或线路过滤后剩下几家参数相近的候选项时（例如八元起步的多家 IEPL 品牌），不应仅凭名字好听随意下单，而应依次完成三项核验：第一步点开各自独立详情页对比是否有公开优惠码、查看购前注意事项及已核实优缺点边界；第二步点击自然直达按钮进入各家官网套餐界面，记录同起步价下实际包含的月度流量总额、主力地区节点流量倍率以及允许同时在线的设备数量；第三步选出官网条款最透明清晰的一家，先买一个月付周期测试自己所在城市宽带的晚高峰真实表现。"}},{"@type":"Question","name":"名录里的边缘节点为什么线路标签显示为“待核验”，而其他 22 家都写了 IEPL 或 IPLC？","acceptedAnswer":{"@type":"Answer","text":"这体现了机场精选评测网的数据客观留白原则。在导入 23 家统一数据层时，其余二十二家品牌均在原始建档字段中明确登记了 IEPL、IEPL+内网专线、内网专线+IEPL 或 IPLC专线，唯独边缘节点（bianyuanjiedian）的原始线路字段为空白。为了严守不虚构未经核实技术标签的准则，本站既没有删除该品牌，也没有擅自为其补填专线名称，而是如实标注为线路待核验，并在其详情页提示用户在前往官网后优先查明其真实接入与中转架构后再行评估。"}},{"@type":"Question","name":"名录页面上展示的“优惠码”是否保证全部都能直接折抵最低起步价套餐？","acceptedAnswer":{"@type":"Answer","text":"不一定。名录页展示的十六个公开优惠码均原样保留自统一建档数据层（如闪电鼠 sd88、大佬云 dly88、极连云 jly888、速界 sujie80 等），但品牌运营方会根据促销节点动态调整优惠码的适用范围、折让百分比、最低消费门槛以及是否为首单一次性折扣。部分优惠码可能仅适用于季付、半年付或标准版以上档位，对最便宜的入门月付并不触发减免。最可靠的操作是在点击前往品牌官网选定具体套餐后，在结账确认页实地填入对应代码核对实时减免金额再付款。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -702,7 +702,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -751,7 +751,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
-  <script src="/js/filter.js" defer></script>
+  <script src="../js/nav.js" defer></script>
+  <script src="../js/filter.js" defer></script>
 </body>
 </html>

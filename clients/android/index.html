@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="面向安卓及国产定制系统用户的 10 步实操指南：涵盖 CMFA 与 v2rayNG 选型、APK 安全校验、分应用绕过配置、关闭冲突私人 DNS 及锁屏防杀后台全套操作。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/clients/android/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/clients/android/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"Android 配置实操","item":"https://jichangjingxuan.homes/clients/android/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Clash Meta for Android 和 v2rayNG 在安卓手机上各有什么核心优缺点，我该下哪个？","acceptedAnswer":{"@type":"Answer","text":"两款都是 GitHub 开源界久经考验的高质量安卓客户端，对 VLESS 协议全部原生支持。Clash Meta for Android（CMFA）核心优势在于完整支持桌面 Clash 规则配置文件（YAML）、丰富的策略组自动分流、Fake-IP 抗污染和清晰的实时流量统计视图，非常适合订阅链接自带完整分流规则的用户；而 v2rayNG 则以结构极致简洁、安装体积轻巧、内存占用极低著称，支持 Base64 节点列表逐个点击直连与分应用代理，在老旧千元安卓机上待机极为稳定省电。根据机场面板提供的订阅格式任选一款正版下载即可。"}},{"@type":"Question","name":"开启了分应用代理绕过微信和淘宝后，为什么偶尔打开某个海外小众 App 还是打不开？","acceptedAnswer":{"@type":"Answer","text":"当你设置分应用绕过时，请先确认自己选的是“黑名单绕过模式”（即仅绕过勾选的国内 App，其余全部交由代理规则接管），而不是不小心选成了“白名单模式”（即仅允许勾选的 App 走代理，其余全直连）。如果确认选对了黑名单模式，那个小众海外 App 却依旧打不开，则通常说明该 App 没被列在绕过名单里，流量已经进入客户端，只是它的域名在默认规则集里未命中代理规则而走了直连。此时打开客户端「连接日志」查看该 App 正在请求的域名，手动将其加进代理规则即可。"}},{"@type":"Question","name":"鸿蒙系统或小米澎湃 OS 每次开启代理都会提示高耗电风险弹窗，怎么长期稳固后台保活？","acceptedAnswer":{"@type":"Answer","text":"国产深度定制系统在息屏清理后台方面非常严格，遇到高耗电提示无需惊慌——这主要是因为手机上其他 App 的全部海外网络数据流量都会由 VPN 进程代为中转，因此系统电量统计会把那些 App 消耗的基带电量全部记在代理软件名下。彻底保活只需同步执行三步：在应用详情电池选项设为“无限制/手动管理允许后台活动”、打开自启动权限、以及在最近多任务卡片界面点击锁定该应用；同时尽量不要开启系统自带的夜间极致省电模式，并确保系统“私人 DNS”处于关闭状态以免冲突。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -377,7 +377,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -426,7 +426,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

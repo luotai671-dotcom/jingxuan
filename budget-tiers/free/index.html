@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="客观解析免费机场及公益节点的真实稳定性、带宽争抢现象以及切勿登录敏感账号的安全原则。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/budget-tiers/free/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/budget-tiers/free/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"免费机场专题","item":"https://jichangjingxuan.homes/budget-tiers/free/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"公开免费机场订阅连上去之后，日常到底哪些事情能做、哪些操作绝对不能碰？","acceptedAnswer":{"@type":"Answer","text":"公共免费节点的传输通道和出口服务器完全暴露在开放共享环境中，运维主体不明且随时可能记录出站域名元数据。因此其合规使用边界必须死守两条：首先，绝对不要在连接免费节点时登录网银系统、支付宝/微信敏感接口、工作内网后台、主邮箱、Git 私有凭据仓库以及任何绑定了重要资产的支付或社交账号；其次，仅可在紧急情况下配合开源可信客户端、在浏览器无痕模式下查阅公开无登录态技术文档或下载带官方哈希校验的安装包。一旦涉及账户状态或长期稳定性需求，请立刻切换为正价付费订阅。"}},{"@type":"Question","name":"为什么一些免费机场官网要求下载它的专用客户端才给连，这有什么隐藏风险？","acceptedAnswer":{"@type":"Answer","text":"强制要求安装非开源专用客户端，是免费梯子生态中风险最高的诱导环节之一。未经 GitHub 开源审计且缺乏正规数字签名的闭源安装程序，在运行过程中可能拥有修改本地操作系统代理注册表、静默安装恶意根证书实施 HTTPS 中间人劫持、甚至在后台偷偷夹带广告弹窗或充当他人分布式出口节点的权限。安全底线非常明确：客户端软件必须由用户自己从 GitHub 官方 Releases 或海外正规应用商店下载安装，订阅导入只允许使用标准文本节点或配置文件。"}},{"@type":"Question","name":"免费机场节点明明早上测试还能打开网页，为什么一到晚上就全部显示超时？","acceptedAnswer":{"@type":"Answer","text":"公开免费订阅在社交平台和各类聚合爬虫站传播极快，一份链接放出几小时内就会吸引上千名用户并发连接。由于免费提供方既没有预算去采购昂贵的国内 BGP 多线中转，也没有动机替免费节点扩容跨境专线，一旦夜间家庭上网高峰来临，这批共享服务器微薄的公网带宽瞬间就被抢占殆尽，TCP 握手大量丢包并伴随目标网站风控拦截。因此把免费池当长期主力只会天天陷入无尽换节点的低效死循环；如果您只是临时查外文资料，应严格遵守不登录关键账号的隔离底线，需要日常稳定访问时尽早换成八元起正规月付方案。"}}]}</script>
 </head>
@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -42,8 +42,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -299,7 +299,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -348,7 +348,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-root-prefix="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="description" content="针对安卓与国产定制系统痛点，详解 Clash Meta for Android 与 v2rayNG 分应用绕过设置、系统私人 DNS 冲突解除及全面后台保活清单。">
   
   <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/android-per-app-routing-and-keepalive/">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/favicon.svg">
   <meta property="og:site_name" content="机场精选评测网">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/android-per-app-routing-and-keepalive/">
   <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/main.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"Android手机代理深度配置攻略：分应用代理、电池白名单与鸿蒙/国产ROM防杀后台指南","description":"针对安卓与国产定制系统痛点，详解 Clash Meta for Android 与 v2rayNG 分应用绕过设置、系统私人 DNS 冲突解除及全面后台保活清单。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/android-per-app-routing-and-keepalive/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-20","item":"https://jichangjingxuan.homes/benchmarks/android-per-app-routing-and-keepalive/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"安卓手机每次锁屏过一会儿代理就自动断开，后台保活到底要调哪些设置？","acceptedAnswer":{"@type":"Answer","text":"国产安卓定制系统（小米、华为/荣耀、OPPO、vivo）的后台内存回收非常激进，单纯靠代理软件自己发一个常驻通知往往不够，必须同步完成四步系统授权：一、进入系统「应用详情 -> 省电策略/电池管理」，将其改为「无限制」或手动管理允许后台活动/高耗电；二、开启「允许自启动」；三、在最近使用的多任务后台界面把该代理软件卡片下拉加锁；四、尽量避开系统睡眠极致省电模式或关闭夜间自动清理网络后台开关。全部勾选后常驻率可大幅提高。"}},{"@type":"Question","name":"把国内微信、淘宝和手机银行加入“分应用绕过名单”后，这些 App 还会走机场或扣套餐流量吗？","acceptedAnswer":{"@type":"Answer","text":"完全不会。Android 系统提供的分应用代理属于操作系统网络栈底层机制，一旦某个 App 被列入绕过（黑名单）列表，系统在建立该应用套接字时就会直接将其导向手机本身的 Wi-Fi 或 4G/5G 物理网卡，数据流全程不经过代理客户端的虚拟 VPN 接口。这样既能让国内视频、扫码支付和网银 App 保持百分百原速不弹风控，也能省下大量无谓的套餐月流量，一举两得；配置时注意别误选成白名单模式或勾选阻断未走代理的常规连接。"}},{"@type":"Question","name":"手机系统自带的“私人 DNS”填了公共 DoT 地址后，挂梯子反而打不开网页怎么回事？","acceptedAnswer":{"@type":"Answer","text":"这是因为系统级私人 DNS（Private DNS）接管了全部非绕过应用的域名查询请求，并将 DNS 报文直接绕开客户端内部 Fake-IP 机制发往预设公共地址，很容易造成代理客户端看不见真实域名而无法命中分流规则，或者部分境外节点与第三方 DoT 产生路由冲突。使用 Clash Meta 或 v2rayNG 期间，最稳妥的做法是进入安卓「设置 -> 更多连接设置 -> 私人 DNS」，将其切换为「关闭」或「自动」，全部交由代理软件内置 DNS 模块统一管理。"}}]}</script>
@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <img src="../../assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
       <span>机场精选评测网</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
@@ -43,8 +43,8 @@
     <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+        <img class="sidebar-logo-full" src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="../../assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -415,7 +415,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo-link" href="/">
-            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+            <img src="../../assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
           </a>
           <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
           <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
@@ -464,7 +464,7 @@
   </footer>
     </div>
   </div>
-  <script src="/js/nav.js" defer></script>
+  <script src="../../js/nav.js" defer></script>
   
 </body>
 </html>
