@@ -108,6 +108,20 @@
     });
   });
 
+  // Homepage right rail mobile accordion toggle
+  const homeRightRail = document.getElementById('homeRightRail');
+  const homeRightRailToggle = document.getElementById('homeRightRailToggle');
+  if (homeRightRail && homeRightRailToggle) {
+    homeRightRailToggle.addEventListener('click', () => {
+      const expanded = homeRightRail.classList.toggle('is-expanded');
+      homeRightRailToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      const labelEl = homeRightRailToggle.querySelector('span');
+      if (labelEl) {
+        labelEl.textContent = expanded ? '收起首页目录与快捷导览' : '展开首页目录与快捷导览';
+      }
+    });
+  }
+
   // Progressive fallback when viewing HTML directly via local file protocol
   if (window.location.protocol === 'file:') {
     let noticeTimer = null;

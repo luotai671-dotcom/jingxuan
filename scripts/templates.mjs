@@ -175,6 +175,8 @@ export function renderLayout({
   breadcrumbs = [],
   mainHtml,
   rightRailHtml = '',
+  isHomeLayout = false,
+  homeRightRailHtml = '',
   noindex = false,
   extraScripts = []
 }) {
@@ -212,6 +214,40 @@ export function renderLayout({
     src.startsWith('/') ? `${assetPrefix}${src.slice(1)}` : src
   );
 
+  const shellContentHtml = isHomeLayout
+    ? `<div class="home-layout-wrap">
+    <div id="appShell" class="app-shell is-home-shell">
+      ${renderSidebar(navigation, currentPath, site, assetPrefix)}
+      <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+      <main id="main-content" class="home-main-column">
+        ${mainHtml}
+      </main>
+      <aside id="homeRightRail" class="home-right-rail" aria-label="首页快捷导览与精选入口">
+        <button id="homeRightRailToggle" class="home-rail-mobile-toggle" type="button" aria-expanded="false" aria-controls="homeRightRailBody">
+          <span>展开首页目录与快捷导览</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <div id="homeRightRailBody" class="home-right-rail-body">
+          ${homeRightRailHtml}
+        </div>
+      </aside>
+    </div>
+  </div>
+  ${renderFooter(navigation, site, assetPrefix)}`
+    : `<div id="appShell" class="app-shell">
+    ${renderSidebar(navigation, currentPath, site, assetPrefix)}
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <div class="main-column">
+      <main id="main-content" class="page-container">
+        ${breadcrumbHtml}
+        ${workspaceHtml}
+      </main>
+      ${renderFooter(navigation, site, assetPrefix)}
+    </div>
+  </div>`;
+
   return `<!DOCTYPE html>
 <html lang="${escapeHtml(site.seo.lang)}" data-root-prefix="${escapeHtml(assetPrefix)}">
 <head>
@@ -236,7 +272,7 @@ export function renderLayout({
   <link rel="stylesheet" href="${escapeHtml(assetPrefix)}styles/main.css">
   ${ldScripts}
 </head>
-<body>
+<body${isHomeLayout ? ' class="page-home"' : ''}>
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
@@ -251,17 +287,7 @@ export function renderLayout({
     </button>
   </header>
 
-  <div id="appShell" class="app-shell">
-    ${renderSidebar(navigation, currentPath, site, assetPrefix)}
-    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
-    <div class="main-column">
-      <main id="main-content" class="page-container">
-        ${breadcrumbHtml}
-        ${workspaceHtml}
-      </main>
-      ${renderFooter(navigation, site, assetPrefix)}
-    </div>
-  </div>
+  ${shellContentHtml}
   <script src="${escapeHtml(assetPrefix)}js/nav.js" defer></script>
   ${resolvedExtraScripts.map((src) => `<script src="${escapeHtml(src)}" defer></script>`).join('\n  ')}
 </body>

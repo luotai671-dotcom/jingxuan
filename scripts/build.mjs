@@ -1939,6 +1939,76 @@ async function build() {
       contactType: 'editorial'
     }
   };
+function renderHomepageRightRail(site, brands) {
+  const entry8Count = brands.filter((b) => b.price <= 10).length;
+  const ieplCount = brands.filter((b) => b.routeType === 'iepl').length;
+  const iplcCount = brands.filter((b) => b.routeType === 'iplc').length;
+  const couponCount = brands.filter((b) => b.hasCoupon).length;
+
+  return `
+    <section class="rail-card">
+      <h3>本页直达目录</h3>
+      <ul class="rail-list">
+        <li><a href="#recommendations">2027 推荐与客观选型</a></li>
+        <li><a href="#brand-directory">23 家建档品牌名录</a></li>
+        <li><a href="#price-comparison">套餐价格带对比标尺</a></li>
+        <li><a href="#core-questions">20 个核心研究问题</a></li>
+        <li><a href="#budget-tiers">免费 / 一元 / 便宜专题</a></li>
+        <li><a href="#ai-tools">AI 平台与专线协议</a></li>
+        <li><a href="#client-guides">六大系统客户端实操</a></li>
+        <li><a href="#latest-articles">最新深度长文精选</a></li>
+        <li><a href="#home-faq">首页常见问题 FAQ</a></li>
+      </ul>
+    </section>
+
+    <section class="rail-card rail-card-jade">
+      <h3>按预算与特性筛选</h3>
+      <ul class="rail-list">
+        <li><a href="/directory/">打开可筛选名录（${brands.length}家）</a></li>
+        <li><a href="/budget-tiers/cheap/">便宜机场专题（¥8 起 ${entry8Count}家）</a></li>
+        <li><a href="/pricing-guide/">价格对比标尺（${couponCount}家优惠码）</a></li>
+        <li><a href="/budget-tiers/free/">免费机场风险边界（2篇）</a></li>
+        <li><a href="/budget-tiers/one-yuan/">一元机场备用攻略（2篇）</a></li>
+        <li><a href="/budget-tiers/one-cent/">一分机场活动核验（2篇）</a></li>
+      </ul>
+    </section>
+
+    <section class="rail-card rail-card-ochre">
+      <h3>专线与协议速查</h3>
+      <ul class="rail-list">
+        <li><a href="/tech-lab/iepl/">IEPL 专线解析（${ieplCount}家）</a></li>
+        <li><a href="/tech-lab/iplc/">IPLC 独享电路（${iplcCount}家）</a></li>
+        <li><a href="/tech-lab/vless-reality/">VLESS + Reality（全库23家）</a></li>
+        <li><a href="/tech-lab/speed-stability/">晚高峰单流测速基准</a></li>
+        <li><a href="/tools/diagnostics/">网络故障五步诊断箱</a></li>
+      </ul>
+    </section>
+
+    <section class="rail-card">
+      <h3>AI 与六端教程直达</h3>
+      <ul class="rail-list">
+        <li><a href="/ai-directory/">AI 平台导航（11项工具）</a></li>
+        <li><a href="/clients/windows/">Windows（TUN / WSL2）</a></li>
+        <li><a href="/clients/macos/">macOS（Apple Silicon）</a></li>
+        <li><a href="/clients/linux/">Linux（sing-box / 透明代理）</a></li>
+        <li><a href="/clients/ios/">iOS（Shadowrocket / Stash）</a></li>
+        <li><a href="/clients/android/">Android（分应用与保活）</a></li>
+        <li><a href="/clients/ipados/">iPadOS（分屏与规则同步）</a></li>
+      </ul>
+    </section>
+
+    <section class="rail-card rail-card-terracotta">
+      <h3>客观核验与透明披露</h3>
+      <p style="margin:0 0 8px;font-size:12.8px;color:var(--text-secondary);">全库保持统一展示规格，未采集实测的流量配额、倍率与吞吐统一标示<strong>待核验</strong>。</p>
+      <ul class="rail-list">
+        <li><a href="/rankings/">独立排行与多维对比表</a></li>
+        <li><a href="/about/#standards">阅读独立评测三原则</a></li>
+        <li><a href="/about/#contact">勘误反馈（${escapeHtml(site.updatedAt)}）</a></li>
+      </ul>
+    </section>
+  `;
+}
+
   const homeHtml = renderLayout({
     site,
     navigation,
@@ -1946,6 +2016,8 @@ async function build() {
     title: homeTitle,
     description: site.description,
     jsonLd: [homeSchema, orgSchema, buildFaqSchema(homeFaqs)],
+    isHomeLayout: true,
+    homeRightRailHtml: renderHomepageRightRail(site, publicBrands),
     mainHtml: renderHomepageMain(site, questions, publicBrands, specialArticles, homeFaqs)
   });
   await writeRouteHtml('/', homeHtml);

@@ -1467,3 +1467,203 @@ tr:last-child td {
     padding: 28px 18px 22px;
   }
 }
+
+/* ============================================================
+   Homepage Centered Three-Column Layout (.page-home only)
+   ============================================================ */
+.page-home .home-layout-wrap {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.page-home .is-home-shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 240px;
+  gap: 20px;
+  align-items: start;
+  min-height: 0;
+}
+
+.page-home .is-home-shell.sidebar-collapsed {
+  grid-template-columns: 68px minmax(0, 1fr) 240px;
+}
+
+.page-home .sidebar {
+  width: 100%;
+  position: sticky;
+  top: 20px;
+  height: auto;
+  max-height: calc(100vh - 40px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--bg-sidebar-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.page-home .sidebar-logo img {
+  height: 28px;
+  width: auto;
+  max-width: 100%;
+}
+
+.page-home .sidebar-logo-mini {
+  width: 32px;
+  height: 32px;
+}
+
+.page-home .home-main-column {
+  min-width: 0;
+  width: 100%;
+}
+
+.page-home .home-right-rail {
+  min-width: 0;
+  width: 100%;
+  position: sticky;
+  top: 20px;
+  align-self: start;
+}
+
+.page-home .home-right-rail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-home .home-rail-mobile-toggle {
+  display: none;
+}
+
+.page-home .footer-inner {
+  max-width: 1480px;
+  padding: 0 16px;
+}
+
+/* Standard Laptop (1180px - 1359px): narrower sidebars, spacious 2-col grids */
+@media (max-width: 1359px) {
+  .page-home .is-home-shell {
+    grid-template-columns: 196px minmax(0, 1fr) 210px;
+    gap: 18px;
+  }
+
+  .page-home .is-home-shell.sidebar-collapsed {
+    grid-template-columns: 68px minmax(0, 1fr) 210px;
+  }
+
+  .page-home .brand-grid,
+  .page-home .grid-3,
+  .page-home .grid-4,
+  .page-home .entity-brief-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet (961px - 1179px): move right rail below main column in 2-col grid */
+@media (max-width: 1179px) {
+  .page-home .is-home-shell {
+    grid-template-columns: 204px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .page-home .is-home-shell.sidebar-collapsed {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+
+  .page-home .home-right-rail {
+    position: static;
+    grid-column: 1 / -1;
+  }
+
+  .page-home .home-right-rail-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* Portrait Tablet & Mobile Header Breakpoint (<= 960px) */
+@media (max-width: 960px) {
+  .page-home .home-layout-wrap {
+    padding: 18px 16px 36px;
+  }
+
+  .page-home .is-home-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .page-home .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 280px !important;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    border: 0;
+    border-right: 1px solid var(--bg-sidebar-border);
+    z-index: 100;
+  }
+
+  .page-home .sidebar-logo img {
+    height: 34px;
+  }
+
+  .page-home .questions-grid,
+  .page-home .brand-grid,
+  .page-home .grid-2,
+  .page-home .grid-3,
+  .page-home .grid-4,
+  .page-home .entity-brief-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile (<= 768px): collapsible right rail & full-width main column */
+@media (max-width: 768px) {
+  .page-home .home-layout-wrap {
+    padding: 14px 14px 28px;
+  }
+
+  .page-home .is-home-shell {
+    gap: 16px;
+  }
+
+  .page-home .home-rail-mobile-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--ink-deep);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .page-home .home-rail-mobile-toggle svg {
+    transition: transform 0.18s ease;
+  }
+
+  .page-home .home-right-rail.is-expanded .home-rail-mobile-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .page-home .home-right-rail:not(.is-expanded) .home-right-rail-body {
+    display: none;
+  }
+
+  .page-home .home-right-rail.is-expanded .home-right-rail-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 10px;
+  }
+}

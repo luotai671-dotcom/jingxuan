@@ -463,6 +463,116 @@ async function run() {
       errors.push(`Local file mode directory navigation/filter failed: ${JSON.stringify(fileModeDir)}`);
     }
 
+    // Homepage 5-width 3-column responsive layout & geometry checks
+    const homeBreakpoints = [
+      { label: 'WideDesktop-1600', width: 1600, height: 900, mobile: false },
+      { label: 'Laptop-1280', width: 1280, height: 800, mobile: false },
+      { label: 'TabletLandscape-1024', width: 1024, height: 768, mobile: false },
+      { label: 'TabletPortrait-834', width: 834, height: 1194, mobile: false },
+      { label: 'Mobile-390', width: 390, height: 844, mobile: true }
+    ];
+    const homeMeasurements = [];
+
+    for (const bp of homeBreakpoints) {
+      await cdp.send(
+        'Emulation.setDeviceMetricsOverride',
+        { width: bp.width, height: bp.height, deviceScaleFactor: bp.mobile ? 2 : 1, mobile: bp.mobile },
+        sessionId
+      );
+      await navigateAndSettle(cdp, sessionId, `${baseUrl}/`);
+      const geo = await evalJs(
+        cdp,
+        sessionId,
+        `(() => {
+          const wrap = document.querySelector('.home-layout-wrap');
+          const shell = document.querySelector('.is-home-shell');
+          const left = document.querySelector('.page-home .sidebar');
+          const main = document.querySelector('.home-main-column');
+          const right = document.querySelector('.home-right-rail');
+          const rightBody = document.getElementById('homeRightRailBody');
+          const toggle = document.getElementById('homeRightRailToggle');
+          const wr = wrap.getBoundingClientRect();
+          const sr = shell.getBoundingClientRect();
+          const lr = left.getBoundingClientRect();
+          const mr = main.getBoundingClientRect();
+          const rr = right.getBoundingClientRect();
+          return {
+            scrollWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth,
+            overflow: document.documentElement.scrollWidth > window.innerWidth,
+            wrapWidth: Math.round(wr.width),
+            shellLeft: Math.round(sr.left),
+            shellWidth: Math.round(sr.width),
+            leftWidth: Math.round(lr.width),
+            leftTop: Math.round(lr.top),
+            leftRight: Math.round(lr.right),
+            mainWidth: Math.round(mr.width),
+            mainTop: Math.round(mr.top),
+            mainLeft: Math.round(mr.left),
+            mainRight: Math.round(mr.right),
+            mainBottom: Math.round(mr.bottom),
+            rightWidth: Math.round(rr.width),
+            rightTop: Math.round(rr.top),
+            rightLeft: Math.round(rr.left),
+            rightBodyDisplay: getComputedStyle(rightBody).display,
+            toggleDisplay: getComputedStyle(toggle).display
+          };
+        })()`
+      );
+      homeMeasurements.push({ label: bp.label, ...geo });
+      if (geo.overflow) {
+        errors.push(`[Home ${bp.label}] Horizontal overflow: scrollWidth=${geo.scrollWidth} > innerWidth=${geo.innerWidth}`);
+      }
+
+      if (bp.width === 1600) {
+        const gap1 = geo.mainLeft - geo.leftRight;
+        const gap2 = geo.rightLeft - geo.mainRight;
+        if (geo.shellLeft <= 0 || geo.wrapWidth > 1480) {
+          errors.push(`[Home 1600] Container not centered within 1480px: wrapWidth=${geo.wrapWidth}, shellLeft=${geo.shellLeft}`);
+        }
+        if (Math.abs(geo.leftTop - geo.mainTop) > 2 || Math.abs(geo.rightTop - geo.mainTop) > 2) {
+          errors.push(`[Home 1600] Columns not top-aligned: leftTop=${geo.leftTop}, mainTop=${geo.mainTop}, rightTop=${geo.rightTop}`);
+        }
+        if (geo.leftWidth < 215 || geo.leftWidth > 225 || geo.mainWidth < 900 || geo.mainWidth > 1000 || geo.rightWidth < 235 || geo.rightWidth > 245) {
+          errors.push(`[Home 1600] Column widths outside target (220/900-1000/240): left=${geo.leftWidth}, main=${geo.mainWidth}, right=${geo.rightWidth}`);
+        }
+        if (gap1 < 18 || gap1 > 24 || gap2 < 18 || gap2 > 24) {
+          errors.push(`[Home 1600] Column gaps outside 18-24px: gap1=${gap1}, gap2=${gap2}`);
+        }
+      } else if (bp.width === 1280) {
+        const gap1 = geo.mainLeft - geo.leftRight;
+        const gap2 = geo.rightLeft - geo.mainRight;
+        if (geo.mainWidth < 760 || gap1 < 16 || gap2 < 16 || geo.rightLeft < geo.mainRight - 2) {
+          errors.push(`[Home 1280] Laptop 3-column squeeze or overlap: ${JSON.stringify(geo)}`);
+        }
+      } else if (bp.width === 1024 || bp.width === 834) {
+        if (geo.rightTop < geo.mainBottom - 2) {
+          errors.push(`[Home ${bp.width}] Tablet right rail should sit below main column: rightTop=${geo.rightTop}, mainBottom=${geo.mainBottom}`);
+        }
+      } else if (bp.width === 390) {
+        if (geo.mainWidth < 350 || geo.toggleDisplay === 'none' || geo.rightBodyDisplay !== 'none') {
+          errors.push(`[Home 390] Mobile layout or collapsed right rail assertion failed: ${JSON.stringify(geo)}`);
+        }
+        const mobileRightToggle = await evalJs(
+          cdp,
+          sessionId,
+          `(() => {
+            const btn = document.getElementById('homeRightRailToggle');
+            const body = document.getElementById('homeRightRailBody');
+            btn.click();
+            const expandedDisplay = getComputedStyle(body).display;
+            const expandedOverflow = document.documentElement.scrollWidth > window.innerWidth;
+            btn.click();
+            const collapsedDisplay = getComputedStyle(body).display;
+            return { expandedDisplay, expandedOverflow, collapsedDisplay };
+          })()`
+        );
+        if (mobileRightToggle.expandedDisplay !== 'grid' || mobileRightToggle.expandedOverflow || mobileRightToggle.collapsedDisplay !== 'none') {
+          errors.push(`[Home 390] Mobile right rail accordion failed: ${JSON.stringify(mobileRightToggle)}`);
+        }
+      }
+    }
+
     if (runtimeErrors.length > 0) {
       errors.push(`Browser console/runtime errors detected: ${runtimeErrors.join(' | ')}`);
     }
@@ -475,7 +585,7 @@ async function run() {
       const checkedCount = layoutMatrix.length;
       const desktopSample = layoutMatrix.find((m) => m.viewport === 'Desktop' && m.route === '/clients/windows/');
       console.log(
-        `[verify:browser] 无头 Chromium 多端实测全部通过！已实测 ${viewports.length} 档视口 × ${keyRoutes.length} 个核心页面 = ${checkedCount} 次页面渲染（0 横向滚动条、0 图片破损、0 JS 运行错误）；桌面端侧栏主题=${layoutMatrix[0].sidebarBg}、背景=${layoutMatrix[0].bodyBg}、正文区宽=${desktopSample.primaryWidth}px（右侧栏起始 x=${desktopSample.railLeft}px）；桌面折叠/展开、目录筛选(6/23)、历史前进后退、文章直刷与手机抽屉开关全部通过。`
+        `[verify:browser] 无头 Chromium 多端实测全部通过！已实测 ${viewports.length} 档视口 × ${keyRoutes.length} 个核心页面 = ${checkedCount} 次页面渲染 + 首页 5 档宽度实测（0 横向滚动条、0 图片破损、0 JS 运行错误）；桌面端内页侧栏=${layoutMatrix[0].sidebarBg}、背景=${layoutMatrix[0].bodyBg}、正文区宽=${desktopSample.primaryWidth}px（右侧栏起始 x=${desktopSample.railLeft}px）；首页实测尺寸=${JSON.stringify(homeMeasurements.map((h) => ({ bp: h.label, left: h.leftWidth, main: h.mainWidth, right: h.rightWidth, wrap: h.wrapWidth, scrollW: h.scrollWidth })))}; 桌面折叠/展开、手机左右抽屉开关、目录筛选(6/23)、历史前进后退与文章直刷全部通过。`
       );
     }
   } finally {
