@@ -915,16 +915,111 @@ function renderBrandDetailPage(site, brand, allBrands, allQuestions) {
   `;
 }
 
-function renderAiDirectoryBody(aiTools) {
-  const tocPills = aiTools
-    .map((t) => `<a class="toc-pill" href="#tool-${escapeHtml(t.id)}">${escapeHtml(t.name)}</a>`)
+function renderAiSpotlightHtml(tool) {
+  const paragraphsHtml = (tool.summaryParagraphs || [])
+    .map((p) => `<p class="ai-spotlight-summary">${escapeHtml(p)}</p>`)
     .join('\n');
 
-  const cardsHtml = aiTools
+  const articlesHtml = (tool.featuredArticles || [])
     .map(
-      (t) => `<article class="ai-tool-card" id="tool-${escapeHtml(t.id)}">
-        <span class="badge badge-claret">${escapeHtml(t.category)}</span>
-        <h3>${escapeHtml(t.name)}</h3>
+      (art) => `<article class="ai-spotlight-article-item">
+        <span class="badge badge-neutral">${escapeHtml(art.id)}</span>
+        <h5><a href="${escapeHtml(art.url)}">${escapeHtml(art.title)}</a></h5>
+        <p>${escapeHtml(art.angle)}</p>
+        <a class="ai-inline-link" href="${escapeHtml(art.url)}">阅读完整文章 &rarr;</a>
+      </article>`
+    )
+    .join('\n');
+
+  const faqsHtml = (tool.faqs || [])
+    .map(
+      (faq, idx) => `<details class="faq-item"${idx === 0 ? ' open' : ''}>
+        <summary>${escapeHtml(faq.q)}</summary>
+        <p>${escapeHtml(faq.a)}</p>
+      </details>`
+    )
+    .join('\n');
+
+  const relatedHtml = (tool.relatedLinks || [])
+    .map(
+      (item) => `<li>
+        <a href="${escapeHtml(item.url)}">${escapeHtml(item.label)}</a>
+        <span> — ${escapeHtml(item.note)}</span>
+      </li>`
+    )
+    .join('\n');
+
+  return `
+    <div class="ai-spotlight-head">
+      <div>
+        <span class="badge badge-claret">${escapeHtml(tool.category)}</span>
+        <h3 id="aiSpotlightTitle">${escapeHtml(tool.name)} · 工具详解与专题文章目录</h3>
+        <p class="ai-spotlight-tagline">${escapeHtml(tool.tagline)}</p>
+      </div>
+      <div class="ai-spotlight-actions">
+        <button type="button" id="aiResetToHubBtn" class="btn btn-outline">&larr; 返回 AI 工具导航中心</button>
+        <a class="btn btn-primary" href="${escapeHtml(tool.route)}">打开 ${escapeHtml(tool.name)} 独立专题页 &rarr;</a>
+      </div>
+    </div>
+
+    <div class="ai-spotlight-section">
+      <h4>一、工具详细介绍与网络架构要求</h4>
+      ${paragraphsHtml}
+      <div class="ai-tool-fields">
+        <div class="ai-field"><strong>工具定位</strong><p>${escapeHtml(tool.positioning)}</p></div>
+        <div class="ai-field"><strong>适用人群</strong><p>${escapeHtml(tool.audience)}</p></div>
+        <div class="ai-field"><strong>功能说明</strong><p>${escapeHtml(tool.features)}</p></div>
+        <div class="ai-field"><strong>使用流程</strong><p>${escapeHtml(tool.workflow)}</p></div>
+        <div class="ai-field"><strong>网络连接要求</strong><p>${escapeHtml(tool.networkRequirements)}</p></div>
+        <div class="ai-field"><strong>常见故障及解决方法</strong><p>${escapeHtml(tool.troubleshooting)}</p></div>
+      </div>
+    </div>
+
+    <div class="ai-spotlight-section">
+      <h4>二、${escapeHtml(tool.name)} 独立深度文章目录（${(tool.featuredArticles || []).length} 篇实战指南）</h4>
+      <div class="ai-spotlight-articles">${articlesHtml}</div>
+    </div>
+
+    <div class="ai-spotlight-section">
+      <h4>三、${escapeHtml(tool.name)} 专属常见问题 FAQ</h4>
+      <div class="ai-spotlight-faqs">${faqsHtml}</div>
+    </div>
+
+    <div class="ai-spotlight-section">
+      <h4>四、相关文章与客户端配置延伸</h4>
+      <ul class="ai-related-list">${relatedHtml}</ul>
+      <div class="ai-spotlight-foot">
+        <a class="btn btn-outline" href="#tool-${escapeHtml(tool.id)}">定位至下方对比卡片</a>
+        <a class="btn btn-outline" href="${escapeHtml(tool.route)}">进入独立完整专题页（${escapeHtml(tool.route)}）</a>
+      </div>
+    </div>
+  `;
+}
+
+function renderAiDirectoryBody(aiTools) {
+  const defaultTool = aiTools[0];
+  const tocPills = [
+    `<button type="button" class="toc-pill ai-cat-tab" data-tool-id="all" aria-pressed="false">全部 11 类总览</button>`,
+    ...aiTools.map(
+      (t, idx) =>
+        `<a class="toc-pill ai-cat-tab${idx === 0 ? ' is-active' : ''}" href="#tool-${escapeHtml(t.id)}" data-tool-id="${escapeHtml(t.id)}" data-tool-route="${escapeHtml(t.route)}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" aria-controls="aiSpotlightPanel">${escapeHtml(t.name)}</a>`
+    )
+  ].join('\n');
+
+  const cardsHtml = aiTools
+    .map((t, idx) => {
+      const articlesMini = (t.featuredArticles || [])
+        .map(
+          (art) => `<li><a href="${escapeHtml(art.url)}">${escapeHtml(art.id)} · ${escapeHtml(art.title)}</a></li>`
+        )
+        .join('\n');
+      return `<article class="ai-tool-card${idx === 0 ? ' is-highlighted' : ''}" id="tool-${escapeHtml(t.id)}">
+        <div class="ai-tool-card-top">
+          <span class="badge badge-claret">${escapeHtml(t.category)}</span>
+          <a class="ai-inline-link" href="${escapeHtml(t.route)}">独立专题页 &rarr;</a>
+        </div>
+        <h3><a href="${escapeHtml(t.route)}">${escapeHtml(t.name)}</a></h3>
+        <p class="ai-card-tagline">${escapeHtml(t.tagline)}</p>
         <div class="ai-tool-fields">
           <div class="ai-field"><strong>工具定位</strong><p>${escapeHtml(t.positioning)}</p></div>
           <div class="ai-field"><strong>适用人群</strong><p>${escapeHtml(t.audience)}</p></div>
@@ -933,21 +1028,111 @@ function renderAiDirectoryBody(aiTools) {
           <div class="ai-field"><strong>网络连接要求</strong><p>${escapeHtml(t.networkRequirements)}</p></div>
           <div class="ai-field"><strong>常见故障及解决方法</strong><p>${escapeHtml(t.troubleshooting)}</p></div>
         </div>
-      </article>`
-    )
+        <div class="ai-card-articles">
+          <strong>推荐深度文章目录（${(t.featuredArticles || []).length} 篇）：</strong>
+          <ul>${articlesMini}</ul>
+        </div>
+        <div class="ai-card-actions">
+          <button type="button" class="btn btn-outline ai-card-inspect-btn" data-tool-id="${escapeHtml(t.id)}">在上方详解面板聚焦查看</button>
+          <a class="btn btn-primary" href="${escapeHtml(t.route)}">进入 ${escapeHtml(t.name)} 专题页 &rarr;</a>
+        </div>
+      </article>`;
+    })
     .join('\n');
 
+  const safeJson = JSON.stringify(aiTools).replace(/<\//g, '<\\/');
+
   return `
-    <h2 id="sec-1">一、11 类主流 AI 平台与开发工具快速定位导航</h2>
-    <p>覆盖通用对话、AI 编程 IDE/CLI、实时学术检索及多模态图像视频语音工具。点击下方标签直达对应工具的完整网络配置与排障卡片：</p>
-    <div class="toc-pills">${tocPills}</div>
+    <h2 id="sec-1">一、11 类主流 AI 平台与开发工具分类交互导航</h2>
+    <p>覆盖通用对话、AI 编程 IDE/CLI、实时学术检索及多模态图像视频语音工具。点击任意分类标签，可直接在下方详情面板定位展开该工具的<strong>详细介绍、独立深度文章目录、常见故障 FAQ 与专题页入口</strong>（支持刷新保留当前分类及浏览器前进/后退历史切换）：</p>
+    <div id="aiCategoryBar" class="toc-pills ai-category-bar" role="tablist" aria-label="11类AI平台分类导航">${tocPills}</div>
+    <section id="aiSpotlightPanel" class="ai-spotlight-panel" aria-live="polite" data-active-tool="${escapeHtml(defaultTool.id)}">
+      ${renderAiSpotlightHtml(defaultTool)}
+    </section>
+    <h2 id="sec-all-cards" style="margin-top:26px;">二、11 类 AI 平台完整参数对比与直达卡片</h2>
+    <p>下方同步保留全部 11 个分类的完整检索卡片，每个分类均配有独立文章目录与专属专题页（<code>/ai-directory/&lt;分类&gt;/</code>）：</p>
     <div class="ai-tool-grid">${cardsHtml}</div>
-    <h2 id="sec-2" style="margin-top:26px;">二、AI 专题深度实战长文</h2>
+    <h2 id="sec-2" style="margin-top:26px;">三、AI 专题深度实战长文总库</h2>
     <ul>
       <li><a href="/articles/ai-coding-tools-network-setup-guide/">ChatGPT、Claude、Cursor与Codex网络连通实战：纯净IP分流、HTTP/2与终端代理排障</a></li>
       <li><a href="/articles/ai-multimodal-tools-proxy-optimization/">AI图像、视频与语音工具稳定加速指南：大文件传输、WebSocket保活与区域风控应对</a></li>
       <li><a href="/benchmarks/streaming-4k-and-ai-unlock-check/">流媒体解锁与AI平台访问双兼顾指南（JX-13）</a></li>
+      <li><a href="/benchmarks/split-routing-and-dns-leak-defense/">分流规则配置与DNS防泄漏实战（JX-14）</a></li>
     </ul>
+    <script id="aiToolsData" type="application/json">${safeJson}</script>
+  `;
+}
+
+function renderAiCategoryMain(tool, allTools) {
+  const switcherLinks = allTools
+    .map(
+      (t) =>
+        `<a class="toc-pill ai-cat-tab${t.id === tool.id ? ' is-active' : ''}" href="${escapeHtml(t.route)}"${t.id === tool.id ? ' aria-current="page"' : ''}>${escapeHtml(t.name)}</a>`
+    )
+    .join('\n');
+
+  const paragraphsHtml = (tool.summaryParagraphs || [])
+    .map((p) => `<p>${escapeHtml(p)}</p>`)
+    .join('\n');
+
+  const articlesHtml = (tool.featuredArticles || [])
+    .map(
+      (art) => `<article class="card">
+        <span class="badge badge-neutral">${escapeHtml(art.id)} · 深度文章</span>
+        <h3><a href="${escapeHtml(art.url)}">${escapeHtml(art.title)}</a></h3>
+        <p>${escapeHtml(art.angle)}</p>
+        <div class="card-footer-actions">
+          <a class="btn btn-outline" href="${escapeHtml(art.url)}">阅读完整深度正文 &rarr;</a>
+        </div>
+      </article>`
+    )
+    .join('\n');
+
+  const relatedHtml = (tool.relatedLinks || [])
+    .map(
+      (item) => `<li>
+        <a href="${escapeHtml(item.url)}">${escapeHtml(item.label)}</a> — ${escapeHtml(item.note)}
+      </li>`
+    )
+    .join('\n');
+
+  return `
+    <section class="page-header-card">
+      <div class="ai-cat-header-top">
+        <span class="badge badge-claret">${escapeHtml(tool.category)}</span>
+        <a class="btn btn-outline" href="/ai-directory/">&larr; 返回 AI 工具导航中心</a>
+      </div>
+      <h1>${escapeHtml(tool.name)} 网络连通策略、独立文章目录与故障排查专题</h1>
+      <p>${escapeHtml(tool.tagline)}</p>
+    </section>
+
+    <div class="ai-cat-switcher" aria-label="切换其他 AI 工具专题">${switcherLinks}</div>
+
+    <article class="content-article">
+      <h2 id="tool-overview">一、${escapeHtml(tool.name)} 工具详细介绍与网络基线</h2>
+      ${paragraphsHtml}
+      <div class="ai-tool-fields">
+        <div class="ai-field"><strong>工具定位</strong><p>${escapeHtml(tool.positioning)}</p></div>
+        <div class="ai-field"><strong>适用人群</strong><p>${escapeHtml(tool.audience)}</p></div>
+        <div class="ai-field"><strong>功能说明</strong><p>${escapeHtml(tool.features)}</p></div>
+        <div class="ai-field"><strong>使用流程</strong><p>${escapeHtml(tool.workflow)}</p></div>
+        <div class="ai-field"><strong>网络连接要求</strong><p>${escapeHtml(tool.networkRequirements)}</p></div>
+        <div class="ai-field"><strong>常见故障及解决方法</strong><p>${escapeHtml(tool.troubleshooting)}</p></div>
+      </div>
+
+      <h2 id="tool-articles" style="margin-top:26px;">二、${escapeHtml(tool.name)} 独立深度文章目录（${(tool.featuredArticles || []).length} 篇）</h2>
+      <p>以下文章均为机场精选评测网原创独立长文，涵盖实战分流、DNS 治理与链路选型细节：</p>
+      <div class="grid-3">${articlesHtml}</div>
+
+      <h2 id="tool-related" style="margin-top:26px;">三、相关教程与诊断工具入口</h2>
+      <ul>${relatedHtml}</ul>
+      <div class="hero-actions" style="margin-top:18px;margin-bottom:0;">
+        <a class="btn btn-primary" href="/ai-directory/">&larr; 返回 AI 工具导航中心</a>
+        <a class="btn btn-outline" href="/ai-directory/#tool-${escapeHtml(tool.id)}">在导航中心打开 ${escapeHtml(tool.name)} 锚点视图</a>
+      </div>
+    </article>
+
+    ${renderFaqSection(`${tool.name} 专属常见问题 FAQ`, `针对「${tool.name}」使用场景的真实故障排除与选线依据。`, tool.faqs || [])}
   `;
 }
 
@@ -1586,15 +1771,17 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
     {
       path: '/ai-directory/',
       breadcrumb: '主流 AI 平台与工具导航',
-      badge: 'AI 连通导航 · 11项完整指南',
+      badge: 'AI 连通导航 · 11类交互专题中心',
       title: '主流 AI 平台与生产力工具导航中心',
-      description: '完整覆盖 ChatGPT、Claude、Gemini、Perplexity、Cursor、GitHub Copilot、Codex 及 AI 编程/图像/视频/语音工具的定位、流程、网络连接要求与排障解法。',
+      description: '完整覆盖 ChatGPT、Claude、Gemini、Perplexity、Cursor、GitHub Copilot、Codex 及 AI 编程/图像/视频/语音工具的分类交互导航、独立文章目录、网络配置要求与排障 FAQ。',
+      extraScripts: ['/js/ai-directory.js'],
       faqs: faqsByPath['/ai-directory/'] || [],
       faqTitle: 'AI 平台网络连通与防风控 FAQ',
       rightRailHtml: buildRightRailHtml({
         toc: [
-          { label: '一、11 类主流 AI 平台快速导航', href: '#sec-1' },
-          { label: '二、AI 专题深度实战长文', href: '#sec-2' },
+          { label: '一、11 类主流 AI 分类交互导航', href: '#sec-1' },
+          { label: '二、11 类完整参数对比卡片', href: '#sec-all-cards' },
+          { label: '三、AI 专题深度实战长文总库', href: '#sec-2' },
           { label: 'AI 平台网络连通与防风控 FAQ', href: '#page-faq' }
         ],
         clients: [
@@ -2158,6 +2345,48 @@ function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
     publicUrls.push(page.path);
   }
 
+  // 2.5 All 11 standalone AI tool category pages (/ai-directory/<id>/)
+  for (const tool of aiTools) {
+    const crumbs = [
+      { label: '首页', url: '/' },
+      { label: '主流 AI 平台与工具导航', url: '/ai-directory/' },
+      { label: tool.name, url: tool.route }
+    ];
+    const jsonLd = [buildBreadcrumbSchema(site, crumbs), buildFaqSchema(tool.faqs || [])];
+    const toolRightRail = buildRightRailHtml({
+      toc: [
+        { label: `一、${tool.name} 工具详细介绍`, href: '#tool-overview' },
+        { label: `二、${tool.name} 深度文章目录`, href: '#tool-articles' },
+        { label: '三、相关教程与诊断入口', href: '#tool-related' },
+        { label: `${tool.name} 专属 FAQ`, href: '#page-faq' }
+      ],
+      clients: [
+        { label: 'Windows（TUN 全局接管工具）', url: '/clients/windows/' },
+        { label: 'macOS（Shell 与开发终端协同）', url: '/clients/macos/' },
+        { label: 'Linux（CLI 与服务环境变量）', url: '/clients/linux/' }
+      ],
+      faults: [
+        { symptom: `${tool.name} 所在地区或风控提示受限`, fix: tool.networkRequirements },
+        { symptom: `${tool.name} 常见连接超时或流中断`, fix: tool.troubleshooting }
+      ],
+      tutorials: (tool.relatedLinks || []).map((l) => ({ label: l.label, url: l.url })),
+      techArticles: (tool.featuredArticles || []).map((a) => ({ label: `${a.id} · ${a.title}`, url: a.url }))
+    });
+    const html = renderLayout({
+      site,
+      navigation,
+      currentPath: tool.route,
+      title: `${tool.name} 专题指南：网络连通要求、文章目录与 FAQ - ${site.brandName}`,
+      description: `${tool.name}（${tool.category}）独立专题页：${tool.tagline}`,
+      breadcrumbs: crumbs,
+      jsonLd,
+      rightRailHtml: toolRightRail,
+      mainHtml: renderAiCategoryMain(tool, aiTools)
+    });
+    await writeRouteHtml(tool.route, html);
+    publicUrls.push(tool.route);
+  }
+
   // 3. All 23 brand detail pages (/brands/<id>/)
   for (const brand of publicBrands) {
     const crumbs = [
@@ -2439,7 +2668,7 @@ ${publicUrls
     await fs.copyFile(path.join(DIST_DIR, fileName), path.join(ROOT_DIR, fileName));
   }
 
-  console.log(`[build] 构建完成并已同步至项目根目录及 dist/: ${publicUrls.length} 个公开路由（含 ${allArticles.length} 篇完整长文、23 家品牌详情页与 79 页上下文右侧栏） + 404.html + robots.txt + sitemap.xml + _redirects`);
+  console.log(`[build] 构建完成并已同步至项目根目录及 dist/: ${publicUrls.length} 个公开路由（含 ${allArticles.length} 篇完整长文、${publicBrands.length} 家品牌详情页、${aiTools.length} 个 AI 独立分类专题与 90 页上下文右侧栏） + 404.html + robots.txt + sitemap.xml + _redirects`);
 }
 
 build().catch((err) => {

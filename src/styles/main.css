@@ -1330,19 +1330,180 @@ tr:last-child td {
 .toc-pill {
   display: inline-flex;
   align-items: center;
-  padding: 5px 11px;
+  min-height: 36px;
+  padding: 6px 13px;
   border-radius: 999px;
   background: var(--bg-table-head);
   border: 1px solid var(--border-hairline);
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .toc-pill:hover {
   border-color: var(--brand-primary);
   color: var(--brand-primary);
   text-decoration: none;
+}
+
+.ai-cat-tab.is-active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.ai-cat-tab.is-active:hover {
+  color: #ffffff;
+}
+
+.ai-spotlight-panel {
+  background: var(--bg-card);
+  border: 1.5px solid var(--brand-primary);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-xs);
+  margin: 14px 0 22px;
+  scroll-margin-top: 84px;
+}
+
+.ai-spotlight-head,
+.ai-cat-header-top,
+.ai-tool-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ai-spotlight-head h3 {
+  margin: 8px 0 6px;
+  font-size: 20px;
+  color: var(--ink-deep);
+}
+
+.ai-spotlight-tagline,
+.ai-card-tagline {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.ai-spotlight-actions,
+.ai-card-actions,
+.ai-spotlight-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.ai-card-actions {
+  margin-top: 14px;
+}
+
+.ai-spotlight-foot {
+  margin-top: 14px;
+}
+
+.ai-spotlight-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.ai-spotlight-section h4 {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  color: var(--ink-deep);
+}
+
+.ai-spotlight-summary {
+  margin: 0 0 10px;
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+.ai-spotlight-articles,
+.ai-hub-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.ai-spotlight-article-item,
+.ai-hub-index-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.ai-spotlight-article-item h5 {
+  margin: 2px 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.ai-spotlight-article-item p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.ai-hub-index-card {
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.ai-hub-index-card:hover {
+  border-color: var(--brand-primary);
+  text-decoration: none;
+}
+
+.ai-hub-index-card strong {
+  font-size: 15px;
+  color: var(--ink-deep);
+}
+
+.ai-hub-index-card span:last-child {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.ai-spotlight-faqs {
+  display: grid;
+  gap: 10px;
+}
+
+.ai-related-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.ai-inline-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.ai-cat-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
 }
 
 .ai-tool-grid {
@@ -1358,6 +1519,26 @@ tr:last-child td {
   padding: 20px 22px;
   box-shadow: var(--shadow-xs);
   min-width: 0;
+  scroll-margin-top: 84px;
+}
+
+.ai-tool-card.is-highlighted {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 2px rgba(29, 66, 58, 0.14);
+}
+
+.ai-card-articles {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--bg-card-subtle);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  font-size: 13.5px;
+}
+
+.ai-card-articles ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
 }
 
 .ai-tool-card h3 {
@@ -1478,6 +1659,8 @@ tr:last-child td {
   .spec-grid,
   .pros-cons-grid,
   .ai-tool-fields,
+  .ai-spotlight-articles,
+  .ai-hub-overview-grid,
   .entity-brief-grid,
   .context-rail,
   .grid-2,

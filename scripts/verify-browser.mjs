@@ -216,6 +216,7 @@ async function run() {
       '/tech-lab/iepl/',
       '/tools/diagnostics/',
       '/ai-directory/',
+      '/ai-directory/chatgpt/',
       '/clients/',
       '/clients/windows/',
       '/clients/macos/',
@@ -870,6 +871,180 @@ async function run() {
         errors.push(`Live click-through failed [${chk.label}]: ${JSON.stringify(res)}`);
       }
     }
+
+    // AI Directory interactive 11-category navigation, history, reload & standalone route tests
+    await navigateAndSettle(cdp, sessionId, `${baseUrl}/ai-directory/`);
+    const aiTabIds = [
+      'chatgpt',
+      'claude',
+      'gemini',
+      'perplexity',
+      'cursor',
+      'github-copilot',
+      'codex',
+      'ai-coding-tools',
+      'ai-image-tools',
+      'ai-video-tools',
+      'ai-voice-tools'
+    ];
+    for (const toolId of aiTabIds) {
+      const clicked = await evalJs(
+        cdp,
+        sessionId,
+        `(() => {
+          const btn = document.querySelector('#aiCategoryBar .ai-cat-tab[data-tool-id="${toolId}"]');
+          if (!btn) return { ok: false, reason: 'missing tab' };
+          btn.click();
+          const panel = document.getElementById('aiSpotlightPanel');
+          return {
+            ok: true,
+            activeAttr: panel?.getAttribute('data-active-tool') || '',
+            title: document.getElementById('aiSpotlightTitle')?.textContent?.trim() || '',
+            selected: btn.getAttribute('aria-selected'),
+            hash: location.hash,
+            articleLinks: panel?.querySelectorAll('.ai-spotlight-article-item a').length || 0,
+            faqCount: panel?.querySelectorAll('.ai-spotlight-faqs details.faq-item').length || 0,
+            hasResetBtn: Boolean(document.getElementById('aiResetToHubBtn'))
+          };
+        })()`
+      );
+      if (
+        !clicked.ok ||
+        clicked.activeAttr !== toolId ||
+        clicked.selected !== 'true' ||
+        clicked.hash !== `#tool-${toolId}` ||
+        clicked.articleLinks < 2 ||
+        clicked.faqCount < 2 ||
+        !clicked.hasResetBtn
+      ) {
+        errors.push(`AI tab interaction failed for ${toolId}: ${JSON.stringify(clicked)}`);
+      }
+    }
+
+    // Back / Forward across AI tabs
+    await evalJs(cdp, sessionId, 'history.back()');
+    await new Promise((r) => setTimeout(r, 150));
+    const afterBack = await evalJs(
+      cdp,
+      sessionId,
+      `({ active: document.getElementById('aiSpotlightPanel')?.getAttribute('data-active-tool'), hash: location.hash })`
+    );
+    if (afterBack.active !== 'ai-video-tools' || afterBack.hash !== '#tool-ai-video-tools') {
+      errors.push(`AI history.back() failed: ${JSON.stringify(afterBack)}`);
+    }
+    await evalJs(cdp, sessionId, 'history.forward()');
+    await new Promise((r) => setTimeout(r, 150));
+    const afterForward = await evalJs(
+      cdp,
+      sessionId,
+      `({ active: document.getElementById('aiSpotlightPanel')?.getAttribute('data-active-tool'), hash: location.hash })`
+    );
+    if (afterForward.active !== 'ai-voice-tools' || afterForward.hash !== '#tool-ai-voice-tools') {
+      errors.push(`AI history.forward() failed: ${JSON.stringify(afterForward)}`);
+    }
+
+    // Reload directly on #tool-cursor (leave page first so Page.loadEventFired triggers cleanly, then reload) -> non-blank & Cursor restored
+    await navigateAndSettle(cdp, sessionId, `${baseUrl}/`);
+    await navigateAndSettle(cdp, sessionId, `${baseUrl}/ai-directory/#tool-cursor`);
+    const reloadCursorDone = cdp.waitForEvent('Page.loadEventFired', sessionId, 15000);
+    await cdp.send('Page.reload', {}, sessionId);
+    await reloadCursorDone;
+    await new Promise((r) => setTimeout(r, 150));
+    const cursorReload = await evalJs(
+      cdp,
+      sessionId,
+      `({
+        active: document.getElementById('aiSpotlightPanel')?.getAttribute('data-active-tool'),
+        title: document.getElementById('aiSpotlightTitle')?.textContent?.trim() || '',
+        selected: document.querySelector('#aiCategoryBar .ai-cat-tab[data-tool-id="cursor"]')?.getAttribute('aria-selected')
+      })`
+    );
+    if (cursorReload.active !== 'cursor' || !cursorReload.title.includes('Cursor') || cursorReload.selected !== 'true') {
+      errors.push(`AI hash reload failed on #tool-cursor: ${JSON.stringify(cursorReload)}`);
+    }
+
+    // Clicking "返回 AI 工具导航中心" resets spotlight cleanly to all-category hub overview
+    const hubReset = await evalJs(
+      cdp,
+      sessionId,
+      `(() => {
+        document.getElementById('aiResetToHubBtn')?.click();
+        return {
+          active: document.getElementById('aiSpotlightPanel')?.getAttribute('data-active-tool'),
+          hubCards: document.querySelectorAll('.ai-hub-index-card').length,
+          hash: location.hash
+        };
+      })()`
+    );
+    if (hubReset.active !== 'all' || hubReset.hubCards !== 11 || hubReset.hash !== '#aiCategoryBar') {
+      errors.push(`AI reset-to-hub button failed: ${JSON.stringify(hubReset)}`);
+    }
+
+    // Standalone category page -> reload -> return-to-hub -> reload -> deep-dive article
+    await navigateAndSettle(cdp, sessionId, `${baseUrl}/ai-directory/claude/`);
+    const reloadClaudeDone = cdp.waitForEvent('Page.loadEventFired', sessionId, 15000);
+    await cdp.send('Page.reload', {}, sessionId);
+    await reloadClaudeDone;
+    await new Promise((r) => setTimeout(r, 150));
+    const claudePageCheck = await evalJs(
+      cdp,
+      sessionId,
+      `(() => {
+        const firstArt = document.querySelector('#tool-articles + p + .grid-3 article a, .content-article .grid-3 article a');
+        return {
+          h1: document.querySelector('h1')?.textContent?.trim() || '',
+          hasHubLink: Boolean(document.querySelector('a[href="/ai-directory/"]')),
+          firstArticleHref: firstArt?.getAttribute('href') || '',
+          faqs: document.querySelectorAll('#page-faq .faq-item').length
+        };
+      })()`
+    );
+    if (!claudePageCheck.h1.includes('Claude') || !claudePageCheck.hasHubLink || !claudePageCheck.firstArticleHref || claudePageCheck.faqs < 2) {
+      errors.push(`Standalone AI category check failed on /ai-directory/claude/: ${JSON.stringify(claudePageCheck)}`);
+    } else {
+      const artNav = cdp.waitForEvent('Page.loadEventFired', sessionId, 15000);
+      await evalJs(cdp, sessionId, `document.querySelector('.content-article .grid-3 article h3 a').click()`);
+      await artNav;
+      await new Promise((r) => setTimeout(r, 120));
+      const artRes = await evalJs(
+        cdp,
+        sessionId,
+        `({ path: location.pathname, h1: document.querySelector('h1')?.textContent?.trim() || '', len: (document.querySelector('main')?.textContent || '').replace(/\\s+/g, '').length })`
+      );
+      if (!artRes.h1 || artRes.len < 1400) {
+        errors.push(`AI standalone -> article navigation failed: ${JSON.stringify(artRes)}`);
+      }
+      // Return via browser Back to /ai-directory/claude/ then click "返回 AI 工具导航中心"
+      await navigateAndSettle(cdp, sessionId, `${baseUrl}/ai-directory/claude/`);
+      const hubNav = cdp.waitForEvent('Page.loadEventFired', sessionId, 15000);
+      await evalJs(cdp, sessionId, `document.querySelector('a[href="/ai-directory/"]').click()`);
+      await hubNav;
+      await new Promise((r) => setTimeout(r, 120));
+      const backHubPath = await evalJs(cdp, sessionId, 'location.pathname');
+      if (backHubPath !== '/ai-directory/') {
+        errors.push(`Standalone return-to-hub link failed, landed on ${backHubPath}`);
+      }
+    }
+
+    // Mobile 390px touch-viewport check on interactive tabs
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true }, sessionId);
+    await navigateAndSettle(cdp, sessionId, `${baseUrl}/ai-directory/`);
+    const mobileAiCheck = await evalJs(
+      cdp,
+      sessionId,
+      `(() => {
+        const tab = document.querySelector('#aiCategoryBar .ai-cat-tab[data-tool-id="gemini"]');
+        tab?.click();
+        return {
+          overflow: document.documentElement.scrollWidth > window.innerWidth,
+          active: document.getElementById('aiSpotlightPanel')?.getAttribute('data-active-tool')
+        };
+      })()`
+    );
+    if (mobileAiCheck.overflow || mobileAiCheck.active !== 'gemini') {
+      errors.push(`Mobile 390px AI interaction check failed: ${JSON.stringify(mobileAiCheck)}`);
+    }
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
 
     if (runtimeErrors.length > 0) {
       errors.push(`Browser console/runtime errors detected: ${runtimeErrors.join(' | ')}`);

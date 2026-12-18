@@ -107,6 +107,19 @@
     { "id": "SPEED-07", "channel": "speed-stability", "path": "/tech-lab/speed-stability/detecting-cross-border-routing-anomalies/", "title": "如何判断跨境线路是否存在路由异常？绕路、回程劣化与漂移识别" },
     { "id": "SPEED-08", "channel": "speed-stability", "path": "/tech-lab/speed-stability/long-term-airport-stability-benchmark-standard/", "title": "如何建立机场线路长期稳定性评测标准？可复核指标与周期权重" }
   ],
+  "aiCategoryRoutes": [
+    { "id": "chatgpt", "name": "ChatGPT", "path": "/ai-directory/chatgpt/" },
+    { "id": "claude", "name": "Claude", "path": "/ai-directory/claude/" },
+    { "id": "gemini", "name": "Gemini", "path": "/ai-directory/gemini/" },
+    { "id": "perplexity", "name": "Perplexity", "path": "/ai-directory/perplexity/" },
+    { "id": "cursor", "name": "Cursor", "path": "/ai-directory/cursor/" },
+    { "id": "github-copilot", "name": "GitHub Copilot", "path": "/ai-directory/github-copilot/" },
+    { "id": "codex", "name": "Codex", "path": "/ai-directory/codex/" },
+    { "id": "ai-coding-tools", "name": "AI编程工具", "path": "/ai-directory/ai-coding-tools/" },
+    { "id": "ai-image-tools", "name": "AI图像工具", "path": "/ai-directory/ai-image-tools/" },
+    { "id": "ai-video-tools", "name": "AI视频工具", "path": "/ai-directory/ai-video-tools/" },
+    { "id": "ai-voice-tools", "name": "AI语音工具", "path": "/ai-directory/ai-voice-tools/" }
+  ],
   "benchmarkPattern": "/benchmarks/<slug>/",
   "server302Pattern": "/go/<id> (服务端 HTTP 302 无感直达路由，不生成静态 HTML)"
 }

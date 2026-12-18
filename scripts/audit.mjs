@@ -127,6 +127,7 @@ async function runAudit() {
   const expectedRoutes = [
     ...routesData.navRoutes.map((r) => r.path),
     ...routesData.topicAndLegalRoutes.map((r) => r.path),
+    ...(routesData.aiCategoryRoutes || []).map((r) => r.path),
     ...orderedIds.map((id) => `/brands/${id}/`),
     ...questions.map((q) => q.url),
     ...(routesData.specialArticleRoutes || []).map((r) => r.path),
@@ -362,6 +363,7 @@ async function runAudit() {
       '/tech-lab/speed-stability/',
       '/tools/diagnostics/',
       '/ai-directory/',
+      ...(routesData.aiCategoryRoutes || []).map((r) => r.path),
       ...questions.map((q) => q.url),
       ...(routesData.specialArticleRoutes || []).map((r) => r.path),
       ...(routesData.techArticleRoutes || []).map((r) => r.path)
@@ -414,6 +416,21 @@ async function runAudit() {
     const rankOrder = extractRankingRowOrder(pageHtmlCache.get('/rankings/') || '');
     if (JSON.stringify(rankOrder) !== JSON.stringify(orderedIds)) {
       errors.push(`/rankings/ table order mismatch against display-order.json`);
+    }
+
+    // 3.8 Verify AI Directory & 11 standalone AI category pages
+    const aiHubHtml = pageHtmlCache.get('/ai-directory/') || '';
+    if (!aiHubHtml.includes('id="aiCategoryBar"') || !aiHubHtml.includes('id="aiSpotlightPanel"') || !aiHubHtml.includes('js/ai-directory.js')) {
+      errors.push('/ai-directory/ missing interactive category bar, spotlight panel, or ai-directory.js');
+    }
+    for (const aiCat of routesData.aiCategoryRoutes || []) {
+      const catHtml = pageHtmlCache.get(aiCat.path) || '';
+      if (!catHtml.includes('href="/ai-directory/"')) {
+        errors.push(`AI category page ${aiCat.path} missing return-to-hub link /ai-directory/`);
+      }
+      if (!catHtml.includes('id="tool-articles"') || !catHtml.includes('id="page-faq"')) {
+        errors.push(`AI category page ${aiCat.path} missing article directory or FAQ section`);
+      }
     }
 
     // 4. Verify homepage 20 questions x 3 subsections = 60 subsections

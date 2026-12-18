@@ -277,7 +277,10 @@ export async function runContentAudit() {
   }
 
   const articleFaqs = articles.flatMap((a) => (a.faqs || []).map((f) => ({ source: a.url, ...f })));
-  const allFaqs = [...channelFaqs, ...brandFaqList, ...articleFaqs];
+  const aiToolFaqs = aiTools.flatMap((t) =>
+    (t.faqs || []).map((f) => ({ source: t.route || `/ai-directory/${t.id}/`, ...f }))
+  );
+  const allFaqs = [...channelFaqs, ...brandFaqList, ...articleFaqs, ...aiToolFaqs];
 
   if (channelFaqs.length < 50) {
     errors.push(`Channel FAQs count ${channelFaqs.length} < 50`);
@@ -346,15 +349,34 @@ export async function runContentAudit() {
     'AI视频工具',
     'AI语音工具'
   ];
+  const articleUrlSet = new Set(articles.map((a) => a.url));
   const aiNamesSet = new Set(aiTools.map((t) => t.name));
   for (const name of requiredAiNames) {
     if (!aiNamesSet.has(name)) errors.push(`AI Directory missing required tool/category: ${name}`);
   }
   for (const t of aiTools) {
-    for (const field of ['positioning', 'audience', 'features', 'workflow', 'networkRequirements', 'troubleshooting']) {
+    for (const field of ['positioning', 'audience', 'features', 'workflow', 'networkRequirements', 'troubleshooting', 'route', 'tagline']) {
       if (!t[field] || charLen(t[field]) < 15) {
         errors.push(`AI tool ${t.name} missing or short field: ${field}`);
       }
+    }
+    if (!Array.isArray(t.summaryParagraphs) || t.summaryParagraphs.length < 2) {
+      errors.push(`AI tool ${t.name} missing summaryParagraphs (>= 2)`);
+    }
+    if (!Array.isArray(t.featuredArticles) || t.featuredArticles.length < 2) {
+      errors.push(`AI tool ${t.name} expected >= 2 featuredArticles`);
+    } else {
+      for (const art of t.featuredArticles) {
+        if (!articleUrlSet.has(art.url)) {
+          errors.push(`AI tool ${t.name} references non-existent article URL: ${art.url}`);
+        }
+      }
+    }
+    if (!Array.isArray(t.relatedLinks) || t.relatedLinks.length < 2) {
+      errors.push(`AI tool ${t.name} expected >= 2 relatedLinks`);
+    }
+    if (!Array.isArray(t.faqs) || t.faqs.length < 2) {
+      errors.push(`AI tool ${t.name} expected >= 2 FAQs`);
     }
   }
 
