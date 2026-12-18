@@ -124,8 +124,8 @@ export function createPreviewServer({
       const pathname = decodeURIComponent(reqUrl.pathname);
 
       // 1. Server-side 302 redirect endpoint (/go/<slug>)
-      if (pathname.startsWith('/go/')) {
-        const slug = pathname.slice('/go/'.length).replace(/\/+$/, '');
+      if (pathname.toLowerCase().startsWith('/go/')) {
+        const slug = pathname.slice('/go/'.length).replace(/\/+$/, '').toLowerCase();
         const entry = slug ? redirectsMap[slug] : null;
         if (!entry) {
           res.writeHead(404, {

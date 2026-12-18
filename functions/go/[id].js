@@ -6,7 +6,7 @@ import { REDIRECT_MAP } from './_redirects-map.js';
  */
 export async function onRequestGet(context) {
   const { params, request, env } = context;
-  const slug = String(params.id || '').trim().toLowerCase();
+  const slug = String(params.id || '').trim().replace(/\/+$/, '').toLowerCase();
 
   const headers = new Headers({
     'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
@@ -54,3 +54,5 @@ export async function onRequestGet(context) {
   headers.set('Location', location);
   return new Response(null, { status: 302, headers });
 }
+
+export const onRequestHead = onRequestGet;

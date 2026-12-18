@@ -9,6 +9,7 @@
     "lint": "node scripts/lint.mjs",
     "preview": "node server/preview-server.mjs",
     "audit": "node scripts/audit.mjs",
+    "audit:redirects": "node scripts/audit-redirects.mjs",
     "verify:browser": "node scripts/verify-browser.mjs"
   }
 }
