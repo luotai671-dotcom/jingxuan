@@ -1,0 +1,335 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(ROOT_DIR, 'data');
+const CONTENT_DIR = path.join(ROOT_DIR, 'src', 'content');
+const ARTICLES_DIR = path.join(CONTENT_DIR, 'articles');
+const SRC_DATA_DIR = path.join(ROOT_DIR, 'src', 'data');
+
+async function readJson(filePath) {
+  return JSON.parse(await fs.readFile(filePath, 'utf8'));
+}
+
+function charLen(text = '') {
+  return String(text).replace(/\s+/g, '').length;
+}
+
+function getTrigrams(text = '') {
+  const clean = String(text).replace(/[\s\p{P}]/gu, '');
+  const set = new Set();
+  for (let i = 0; i <= clean.length - 3; i++) {
+    set.add(clean.slice(i, i + 3));
+  }
+  return set;
+}
+
+function jaccard(setA, setB) {
+  if (!setA.size || !setB.size) return 0;
+  let inter = 0;
+  for (const x of setA) {
+    if (setB.has(x)) inter += 1;
+  }
+  return inter / (setA.size + setB.size - inter);
+}
+
+function computeArticleText(article) {
+  const parts = [article.opening];
+  for (const sec of article.sections || []) {
+    parts.push(sec.h2);
+    for (const p of sec.paragraphs || []) parts.push(p);
+    for (const sub of sec.h3s || []) {
+      parts.push(sub.heading);
+      for (const p of sub.paragraphs || []) parts.push(p);
+    }
+  }
+  parts.push(article.closing);
+  return parts.join('\n');
+}
+
+export async function runContentAudit() {
+  const errors = [];
+  const articleFiles = [
+    'benchmarks-01-05.json',
+    'benchmarks-06-10.json',
+    'benchmarks-11-15.json',
+    'benchmarks-16-20.json',
+    'special-budget-01-06.json',
+    'special-topics-07-12.json'
+  ];
+
+  const articles = (
+    await Promise.all(articleFiles.map((f) => readJson(path.join(ARTICLES_DIR, f))))
+  ).flat();
+
+  const faqsByPath = await readJson(path.join(CONTENT_DIR, 'faqs.json'));
+  const aiTools = await readJson(path.join(CONTENT_DIR, 'ai-tools.json'));
+  const clients = await readJson(path.join(CONTENT_DIR, 'clients.json'));
+  const questions = await readJson(path.join(DATA_DIR, 'questions.json'));
+  const profiles = await readJson(path.join(SRC_DATA_DIR, 'brand-profiles.json'));
+  const brandFaqs = await readJson(path.join(SRC_DATA_DIR, 'brand-faqs.json'));
+
+  // 1. Article count & word count check
+  if (articles.length < 30) {
+    errors.push(`Expected >= 30 standalone articles, got ${articles.length}`);
+  }
+
+  const titleSet = new Set();
+  const h2Owner = new Map();
+  const paraOwner = new Map();
+  const openingGrams = [];
+  const closingGrams = [];
+  const articleStats = [];
+
+  for (const a of articles) {
+    const bodyText = computeArticleText(a);
+    const count = charLen(bodyText);
+    articleStats.push({ id: a.id, url: a.url, title: a.title, chars: count });
+
+    if (count < 1450) {
+      errors.push(`Article ${a.id} (${a.url}) body too short: ${count} chars (expected >= 1450)`);
+    }
+
+    if (titleSet.has(a.title)) {
+      errors.push(`Duplicate article title: "${a.title}"`);
+    }
+    titleSet.add(a.title);
+
+    openingGrams.push({ id: a.id, grams: getTrigrams(a.opening) });
+    closingGrams.push({ id: a.id, grams: getTrigrams(a.closing) });
+
+    for (const sec of a.sections || []) {
+      if (h2Owner.has(sec.h2)) {
+        errors.push(`Duplicate H2 "${sec.h2}" in ${a.id} and ${h2Owner.get(sec.h2)}`);
+      }
+      h2Owner.set(sec.h2, a.id);
+
+      const allParas = [
+        ...(sec.paragraphs || []),
+        ...((sec.h3s || []).flatMap((h) => h.paragraphs || []))
+      ];
+      for (const p of allParas) {
+        const key = p.replace(/\s+/g, '');
+        if (paraOwner.has(key)) {
+          errors.push(`Duplicate body paragraph in ${a.id} and ${paraOwner.get(key)}`);
+        }
+        paraOwner.set(key, a.id);
+      }
+    }
+  }
+
+  // Opening & closing similarity checks
+  let maxOpeningSim = 0;
+  let maxClosingSim = 0;
+  for (let i = 0; i < articles.length; i++) {
+    for (let j = i + 1; j < articles.length; j++) {
+      const simOpen = jaccard(openingGrams[i].grams, openingGrams[j].grams);
+      const simClose = jaccard(closingGrams[i].grams, closingGrams[j].grams);
+      if (simOpen > maxOpeningSim) maxOpeningSim = simOpen;
+      if (simClose > maxClosingSim) maxClosingSim = simClose;
+      if (simOpen >= 0.4) {
+        errors.push(`High opening similarity (${simOpen.toFixed(2)}) between ${openingGrams[i].id} and ${openingGrams[j].id}`);
+      }
+      if (simClose >= 0.4) {
+        errors.push(`High closing similarity (${simClose.toFixed(2)}) between ${closingGrams[i].id} and ${closingGrams[j].id}`);
+      }
+    }
+  }
+
+  // 2. Four budget topics >= 2 articles each
+  const freeCount = articles.filter((a) => (a.topicTags || []).includes('免费机场')).length;
+  const oneYuanCount = articles.filter((a) => (a.topicTags || []).includes('一元机场')).length;
+  const oneCentCount = articles.filter((a) => (a.topicTags || []).includes('一分机场')).length;
+  const cheapCount = articles.filter((a) => (a.topicTags || []).includes('便宜机场')).length;
+  if (freeCount < 2) errors.push(`免费机场 articles < 2 (got ${freeCount})`);
+  if (oneYuanCount < 2) errors.push(`一元机场 articles < 2 (got ${oneYuanCount})`);
+  if (oneCentCount < 2) errors.push(`一分机场 articles < 2 (got ${oneCentCount})`);
+  if (cheapCount < 2) errors.push(`便宜机场 articles < 2 (got ${cheapCount})`);
+
+  // 3. Homepage 20 core questions x 3 subsections check
+  if (questions.length !== 20) errors.push(`Expected 20 homepage questions, got ${questions.length}`);
+  let subCount = 0;
+  for (const q of questions) {
+    subCount += (q.subsections || []).length;
+  }
+  if (subCount !== 60) errors.push(`Expected 60 subsections across 20 questions, got ${subCount}`);
+
+  // 4. Independent FAQ checks (>= 50 channel FAQs + all 23 brand FAQs + article FAQs, all >= 200 chars)
+  const requiredFaqPages = [
+    '/',
+    '/directory/',
+    '/pricing-guide/',
+    '/budget-tiers/free/',
+    '/budget-tiers/one-yuan/',
+    '/budget-tiers/one-cent/',
+    '/budget-tiers/cheap/',
+    '/tech-lab/iepl/',
+    '/tech-lab/iplc/',
+    '/tech-lab/vless-reality/',
+    '/ai-directory/',
+    '/clients/windows/',
+    '/clients/macos/',
+    '/clients/linux/',
+    '/clients/ios/',
+    '/clients/android/',
+    '/clients/ipados/'
+  ];
+
+  const channelFaqs = [];
+  for (const p of requiredFaqPages) {
+    const list = faqsByPath[p];
+    if (!Array.isArray(list) || list.length === 0) {
+      errors.push(`Missing FAQs for required page ${p}`);
+    } else {
+      for (const f of list) channelFaqs.push({ source: p, ...f });
+    }
+  }
+
+  const brandFaqList = [];
+  const brandIds = Object.keys(profiles);
+  if (brandIds.length !== 23) errors.push(`Expected 23 brands in brand-profiles.json, got ${brandIds.length}`);
+  for (const id of brandIds) {
+    const list = brandFaqs[id];
+    if (!Array.isArray(list) || list.length < 2) {
+      errors.push(`Missing deep FAQs in brand-faqs.json for brand ${id}`);
+    } else {
+      for (const f of list) brandFaqList.push({ source: `/brands/${id}/`, ...f });
+    }
+  }
+
+  const articleFaqs = articles.flatMap((a) => (a.faqs || []).map((f) => ({ source: a.url, ...f })));
+  const allFaqs = [...channelFaqs, ...brandFaqList, ...articleFaqs];
+
+  if (channelFaqs.length < 50) {
+    errors.push(`Channel FAQs count ${channelFaqs.length} < 50`);
+  }
+
+  let minFaqChars = Infinity;
+  let totalFaqChars = 0;
+  const faqQuestionsSeen = new Set();
+  const faqAnswerGrams = [];
+
+  for (const f of allFaqs) {
+    const len = charLen(f.a);
+    totalFaqChars += len;
+    if (len < minFaqChars) minFaqChars = len;
+    if (len < 200) {
+      errors.push(`FAQ answer < 200 chars (${len}) on ${f.source}: "${f.q}"`);
+    }
+    const qKey = f.q.trim();
+    if (faqQuestionsSeen.has(qKey)) {
+      errors.push(`Duplicate FAQ question on ${f.source}: "${f.q}"`);
+    }
+    faqQuestionsSeen.add(qKey);
+    faqAnswerGrams.push({ source: f.source, q: f.q, grams: getTrigrams(f.a) });
+  }
+
+  let maxFaqSim = 0;
+  for (let i = 0; i < faqAnswerGrams.length; i++) {
+    for (let j = i + 1; j < faqAnswerGrams.length; j++) {
+      const sim = jaccard(faqAnswerGrams[i].grams, faqAnswerGrams[j].grams);
+      if (sim > maxFaqSim) maxFaqSim = sim;
+      if (sim >= 0.45) {
+        errors.push(
+          `High FAQ answer similarity (${sim.toFixed(2)}) between ${faqAnswerGrams[i].source} and ${faqAnswerGrams[j].source}`
+        );
+      }
+    }
+  }
+
+  // 5. Brand intro/route differentiation check
+  let maxBrandSim = 0;
+  const brandGrams = brandIds.map((id) => ({
+    id,
+    grams: getTrigrams(`${profiles[id].intro} ${profiles[id].routeSummary}`)
+  }));
+  for (let i = 0; i < brandGrams.length; i++) {
+    for (let j = i + 1; j < brandGrams.length; j++) {
+      const sim = jaccard(brandGrams[i].grams, brandGrams[j].grams);
+      if (sim > maxBrandSim) maxBrandSim = sim;
+      if (sim >= 0.55) {
+        errors.push(`High brand profile similarity (${sim.toFixed(2)}) between ${brandGrams[i].id} and ${brandGrams[j].id}`);
+      }
+    }
+  }
+
+  // 6. AI Directory 11 tools check
+  const requiredAiNames = [
+    'ChatGPT',
+    'Claude',
+    'Gemini',
+    'Perplexity',
+    'Cursor',
+    'GitHub Copilot',
+    'Codex',
+    'AI编程工具',
+    'AI图像工具',
+    'AI视频工具',
+    'AI语音工具'
+  ];
+  const aiNamesSet = new Set(aiTools.map((t) => t.name));
+  for (const name of requiredAiNames) {
+    if (!aiNamesSet.has(name)) errors.push(`AI Directory missing required tool/category: ${name}`);
+  }
+  for (const t of aiTools) {
+    for (const field of ['positioning', 'audience', 'features', 'workflow', 'networkRequirements', 'troubleshooting']) {
+      if (!t[field] || charLen(t[field]) < 15) {
+        errors.push(`AI tool ${t.name} missing or short field: ${field}`);
+      }
+    }
+  }
+
+  // 7. 6 OS client tutorials check (each 9 prose sections + FAQ = 10 sections)
+  const requiredOs = ['windows', 'macos', 'linux', 'ios', 'android', 'ipados'];
+  for (const os of requiredOs) {
+    const c = clients.find((item) => item.os === os);
+    if (!c) {
+      errors.push(`Missing client tutorial for OS: ${os}`);
+      continue;
+    }
+    if (!c.sections || c.sections.length !== 9) {
+      errors.push(`Client tutorial ${os} expected 9 prose sections (+FAQ=10), got ${c.sections?.length}`);
+    }
+  }
+
+  return {
+    errors,
+    summary: {
+      articleCount: articles.length,
+      articleStats,
+      minArticleChars: Math.min(...articleStats.map((s) => s.chars)),
+      maxArticleChars: Math.max(...articleStats.map((s) => s.chars)),
+      channelFaqCount: channelFaqs.length,
+      brandFaqCount: brandFaqList.length,
+      articleFaqCount: articleFaqs.length,
+      totalFaqCount: allFaqs.length,
+      minFaqChars,
+      avgFaqChars: Math.round(totalFaqChars / allFaqs.length),
+      maxOpeningSim: Number(maxOpeningSim.toFixed(3)),
+      maxClosingSim: Number(maxClosingSim.toFixed(3)),
+      maxFaqSim: Number(maxFaqSim.toFixed(3)),
+      maxBrandSim: Number(maxBrandSim.toFixed(3)),
+      budgetTopicCounts: { freeCount, oneYuanCount, oneCentCount, cheapCount }
+    }
+  };
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  runContentAudit()
+    .then(({ errors, summary }) => {
+      console.log(JSON.stringify(summary, null, 2));
+      if (errors.length > 0) {
+        console.error(`[audit-content] 发现 ${errors.length} 项内容/去重问题:`);
+        for (const e of errors) console.error('  - ' + e);
+        process.exit(1);
+      }
+      console.log('[audit-content] Stage 3 内容质量与去重检查全部通过！');
+    })
+    .catch((err) => {
+      console.error('[audit-content] 异常:', err);
+      process.exit(1);
+    });
+}

@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createPreviewServer, loadDefaultRedirects } from '../server/preview-server.mjs';
+import { runContentAudit } from './audit-content.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -108,7 +109,8 @@ async function runAudit() {
     ...routesData.navRoutes.map((r) => r.path),
     ...routesData.topicAndLegalRoutes.map((r) => r.path),
     ...orderedIds.map((id) => `/brands/${id}/`),
-    ...questions.map((q) => q.url)
+    ...questions.map((q) => q.url),
+    ...(routesData.specialArticleRoutes || []).map((r) => r.path)
   ];
 
   // Start preview server using real default redirects from src/data/services.json
@@ -369,13 +371,16 @@ async function runAudit() {
       }
     }
 
+    const contentAudit = await runContentAudit();
+    errors.push(...contentAudit.errors);
+
     if (errors.length > 0) {
       console.error(`[audit] 发现 ${errors.length} 项问题:`);
       for (const e of errors) console.error('  - ' + e);
       process.exitCode = 1;
     } else {
       console.log(
-        `[audit] Stage 2 全部验收通过！已校验 23 家品牌唯一 ID 与展示顺序一致性、${expectedRoutes.length} 个公开路由（含 23 个品牌详情页）、${allAssetRefs.size} 个静态资源、23 路 /go/<id> 真实 HTTP 302、零 AFF 泄露与全站 SEO/合规检查。`
+        `[audit] Stage 3 全站技术与内容验收通过！已校验 ${expectedRoutes.length} 个公开路由、${contentAudit.summary.articleCount} 篇独立长文（字数 ${contentAudit.summary.minArticleChars}–${contentAudit.summary.maxArticleChars}）、${contentAudit.summary.channelFaqCount} 条栏目FAQ + ${contentAudit.summary.brandFaqCount} 条品牌FAQ + ${contentAudit.summary.articleFaqCount} 条文章FAQ（全部 >= ${contentAudit.summary.minFaqChars} 字）、23 路 /go/<id> 真实 HTTP 302、零 AFF 泄露与全站去重检查。`
       );
     }
   } finally {

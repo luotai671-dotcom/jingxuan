@@ -1,0 +1,446 @@
+[
+  {
+    "os": "windows",
+    "path": "/clients/windows/",
+    "name": "Windows",
+    "badge": "Windows 10 / 11 全功能实操",
+    "title": "Windows 代理客户端下载、TUN 服务模式与 WSL2/终端配置实操指南",
+    "description": "面向 Windows 10/11 用户的 10 步实操教程：涵盖 Clash Verge Rev 与 v2rayN 选型、SHA256 安装验证、VLESS 订阅导入、Fake-IP DNS 设置、服务模式 TUN 启用及 WSL2 代理协同。",
+    "relatedBenchmarkUrl": "/benchmarks/windows-client-tun-and-terminal-setup/",
+    "sections": [
+      {
+        "num": 1,
+        "heading": "1. 客户端选型",
+        "paragraphs": [
+          "针对目前主流协议生态与 Windows 10/11 系统特性，请彻底告别早已停止维护的原版 Clash for Windows，优先在三款活跃开源客户端中选择：Clash Verge Rev 基于 Rust 与 Tauri 打造，界面清爽、内存占用低，内置最新 mihomo 核心，完整兼容 23 家名录全员采用的 VLESS 协议与规则分流；FlClash 以极佳的多端一致性和轻量交互见长；v2rayN 则是老牌资深用户的常备利器，支持灵活切换 Xray 与 sing-box 双核心。"
+        ]
+      },
+      {
+        "num": 2,
+        "heading": "2. 安装方法",
+        "paragraphs": [
+          "安全下载是 Windows 端最重要防线：务必直接访问开发者官方 GitHub Releases 页面，依据自己电脑处理器下载对应的 `x64`（主流 Intel/AMD 桌面与笔记本）或 `arm64` 安装包（优先选用便携解压版或官方 `.exe` 安装器）。下载完成后在 PowerShell 运行 `Get-FileHash 文件名 -Algorithm SHA256` 对照发布页校验值，严禁从搜索引擎广告位、陌生网盘或非开源修改版站点安装软件。如遇微软 Defender 误报启发式告警，在严格确认校验和无误后按需添加安装目录信任。"
+        ]
+      },
+      {
+        "num": 3,
+        "heading": "3. 配置步骤",
+        "paragraphs": [
+          "首次启动软件建议先进入「设置（Settings）」面板完成三项基础初始化：一、核对混合监听端口（Mixed Port，常见为 `7897` 或 `7890`）未被其他本地程序占用；二、开启「开机自启」与「静默启动」，确保日常使用无感；三、如果电脑需要给同局域网内的平板或主机共享代理，按需打开「允许局域网连接（Allow LAN）」，但平时仅本机使用建议保持关闭。"
+        ]
+      },
+      {
+        "num": 4,
+        "heading": "4. 订阅导入",
+        "paragraphs": [
+          "登录你选定的机场官网面板，复制对应格式的订阅链接（使用 Clash Verge Rev 或 FlClash 时优先复制 Clash / Mihomo 自适应配置链接；使用 v2rayN 可复制通用或支持 VLESS 的订阅地址）。回到客户端左侧「订阅（Profiles）」栏，粘贴 URL 并点击导入。导入成功后立即确认「自动更新间隔」（建议设为 24 至 72 小时）并将出站模式切换到「规则（Rule）」模式，切勿停留在全局（Global）模式下消耗国内流量。"
+        ]
+      },
+      {
+        "num": 5,
+        "heading": "5. 协议兼容性",
+        "paragraphs": [
+          "本站建档的 23 家机场品牌均已统一支持轻量化 VLESS 协议。只要使用的是当前保持更新的 Clash Verge Rev（mihomo 核心）、FlClash 或新版 v2rayN，就能直接原生解析 VLESS、Vision 流控及 Reality 指纹伪装参数，无需额外安装插件。若发现导入后部分节点丢失，第一时间检查客户端核心版本是否过旧，并在设置内点击检查更新内核。"
+        ]
+      },
+      {
+        "num": 6,
+        "heading": "6. DNS 设置",
+        "paragraphs": [
+          "如果机场自带的 YAML 订阅配置已经包含严谨的国内外 DNS 分流段，保持默认即可；若怀疑存在污染或本地解析抢答，可在客户端 DNS 设置中启用 `Fake-IP` 模式并勾选「DNS 劫持」，国内直连上游指向阿里或腾讯 DoH（如 `223.5.5.5`），境外解析经代理发往 Cloudflare/Google DoH。完成后打开浏览器关闭 Chrome/Edge 设置里可能冲突的自带“安全 DNS”，再通过在线检测验证无本地运营商 IP 泄漏。"
+        ]
+      },
+      {
+        "num": 7,
+        "heading": "7. TUN 模式",
+        "paragraphs": [
+          "Windows 的「系统代理（System Proxy）」只管浏览器和遵循 WinINET 接口的软件，像 PowerShell、Git、Docker、Cursor 后台插件或桌面客户端往往直接绕过系统代理。要做到全系统接管，先在 Clash Verge Rev 设置里点击「服务模式（Service Mode）」右侧安装并启用系统服务（只需一次管理员授权），随后开启「TUN 模式」开关并将网络堆栈设为 `mixed` 或 `system`。对于 Windows 11 的 WSL2 用户，还可在用户目录 `.wslconfig` 写入 `networkingMode=mirrored` 实现子系统零折腾互通。"
+        ]
+      },
+      {
+        "num": 8,
+        "heading": "8. 常见连接问题",
+        "paragraphs": [
+          "日常使用最常撞见三类症状：一是节点全部超时但网页面板能打开，通常是 Windows 系统时间与标准时间误差超过一分钟导致 VLESS/TLS 鉴权失败；二是开启后所有国内网页反而打不开，往往是之前强制关机导致系统代理未恢复或配置错选全局模式；三是浏览器能用但终端命令行超时，则是忘记开 TUN 模式且未在 PowerShell 导出 `http_proxy` 变量。"
+        ]
+      },
+      {
+        "num": 9,
+        "heading": "9. 故障排查",
+        "paragraphs": [
+          "按四步自检定位问题：第一步，打开 Windows「设置 -> 时间和语言 -> 立即同步」校准时钟；第二步，右键代理软件打开「连接日志（Connections / Logs）」查看目标域名究竟命中了直连（DIRECT）、代理节点还是被异常拦截；第三步，若电脑同时装有医院/学校/公司专用 SSL VPN 或网游加速器，先临时关闭冲突虚拟网卡再开启 TUN；第四步，如果异常退出后导致断网，打开「设置 -> 网络和 Internet -> 代理」手动关闭残余手动代理开关即可秒速恢复。"
+        ]
+      }
+    ]
+  },
+  {
+    "os": "macos",
+    "path": "/clients/macos/",
+    "name": "macOS",
+    "badge": "Apple Silicon / Intel 实操",
+    "title": "macOS 代理客户端选型、门禁放行、休眠自愈与终端联动配置实操指南",
+    "description": "面向 Mac 用户的 10 步实操教程：涵盖 M 系列芯片原生软件选型、Gatekeeper 安装放行、Network Extension 授权、休眠唤醒断流修复与 zsh 终端快捷代理。",
+    "relatedBenchmarkUrl": "/benchmarks/macos-apple-silicon-client-tuning/",
+    "sections": [
+      {
+        "num": 1,
+        "heading": "1. 客户端选型",
+        "paragraphs": [
+          "针对 Apple Silicon（M1 至 M4 系列）及 Intel Mac 用户，首要原则是优先选用原生 `arm64` 或 Universal 构建版本以减少 Rosetta 2 转译耗电。开源免费阵营中，Clash Verge Rev 与 Mihomo Party 兼顾了极佳的界面响应与最新 mihomo 内核支持，完全通吃 23 家名录的 VLESS 协议；若预算充足且同时使用 iPhone/iPad，付费原生软件 Stash 与 Surge 在苹果生态规则同步与系统扩展唤醒稳定性上体验尤为细腻。"
+        ]
+      },
+      {
+        "num": 2,
+        "heading": "2. 安装方法",
+        "paragraphs": [
+          "从 GitHub 官方 Releases 下载对应的 `.dmg` 安装包（M 系列芯片认准 `aarch64` / `arm64`，旧款 Intel 芯片选 `x64`），打开镜像将图标拖入 Applications 文件夹。首次双击打开开源桌面软件时，macOS Gatekeeper 常提示“无法验证开发者或已损坏”。请勿慌张，先关闭弹窗打开「系统设置 -> 隐私与安全性」滑到底部点击「仍要打开」；若最新版系统仍严格拦截，在核实下载源绝对正规与校验值一致后，于终端运行 `xattr -cr /Applications/对应软件.app` 移除隔离标记即可启动。"
+        ]
+      },
+      {
+        "num": 3,
+        "heading": "3. 配置步骤",
+        "paragraphs": [
+          "进入客户端基础设置，建议勾选「登录时自动启动」以及允许状态栏图标驻留方便随时查看当前节点。确认本地监听混合端口（例如 `7897`）无冲突，如配合 macOS 自带 Safari 与系统软件使用，先开启顶部的「系统代理（System Proxy）」开关，在第一次修改网络代理时会弹出指纹或管理员密码确认，授权允许后菜单栏图标即会点亮运行。"
+        ]
+      },
+      {
+        "num": 4,
+        "heading": "4. 订阅导入",
+        "paragraphs": [
+          "复制机场面板提供的 Clash / Mihomo 专用订阅地址（若使用 Stash 同样直接兼容 Clash YAML 格式）。在软件「配置（Profiles）」栏粘贴导入并开启定期自动刷新。如果面板下发配置节点过多包含无效提醒行，可使用客户端自带订阅名称过滤功能仅保留港、日、新、台、美等核心高速地区，并确保顶部或主界面模式处于「Rule（规则分流）」而非「Global」。"
+        ]
+      },
+      {
+        "num": 5,
+        "heading": "5. 协议兼容性",
+        "paragraphs": [
+          "23 家建档名录全员使用的 VLESS 协议在 macOS 现代内核（mihomo / sing-box）下具备极高能效，相比早期旧协议能显著减少 MacBook 外出不插电使用时的发热与电池消耗。只要保持 Clash Verge Rev、Mihomo Party 或 Stash 在持续更新序列，即支持全部 VLESS、Vision 与 Reality 握手特性，无需另装命令行底层。"
+        ]
+      },
+      {
+        "num": 6,
+        "heading": "6. DNS 设置",
+        "paragraphs": [
+          "macOS 系统具备独立的 `mDNSResponder` 缓存机制。在代理软件内默认使用 `Fake-IP` 模式能最大限度降低 Safari 首开延迟并防堵本地宽带 DNS 污染；但如果需要在 Mac 上同时使用公司企业内网 VPN 或开发 Docker 容器，请改用 `Redir-Host` 模式并将公司内部私有后缀域名（如 `*.internal`）写入代理 DNS 绕过清单，避免内网域名无法解析。"
+        ]
+      },
+      {
+        "num": 7,
+        "heading": "7. TUN 模式",
+        "paragraphs": [
+          "在 macOS 客户端上通常被称为「增强模式」或「TUN 模式」。开启时需要经过一次「系统设置 -> 隐私与安全性」的系统网络扩展（Network Extension）加载授权。开启后包括命令行 `curl`、Homebrew、`git` 及后台桌面客户端都能全量走规则分流。如果不希望全天挂着虚拟网卡，也可关闭 TUN 而在 `~/.zshrc` 里定义 `proxyon` / `proxyoff` 别名，按需导出 `http_proxy` 与 `https_proxy` 给终端使用。"
+        ]
+      },
+      {
+        "num": 8,
+        "heading": "8. 常见连接问题",
+        "paragraphs": [
+          "MacBook 高频遇到的两大难题分别是「合盖休眠唤醒后卡顿无网」以及「退出软件后系统网页依然打不开」。前者多因唤醒时旧 Wi-Fi 套接字过期未清理、后者则是软件异常结束未能还原网络配置；此外若同时订阅并开启了苹果自带的 iCloud+ 专用代理（Private Relay），在部分第三方分流场景下也可能与本地代理引发域名解析打架。"
+        ]
+      },
+      {
+        "num": 9,
+        "heading": "9. 故障排查",
+        "paragraphs": [
+          "排查顺序十分清晰：遇到合盖唤醒无网时，在客户端内启用「网络变更自动重载」或手动点一次「关闭全部现有连接」并执行 `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` 刷新缓存；遇到退出软件后 Safari 断网时，打开「系统设置 -> 网络 -> 正在使用的 Wi-Fi 详细信息 -> 代理」，将「网页代理 / 安全网页代理 / SOCKS 代理」全部手动拨回关闭即可立刻恢复；终端不通则用 `env | grep -i proxy` 检查环境变量或开启增强模式。"
+        ]
+      }
+    ]
+  },
+  {
+    "os": "linux",
+    "path": "/clients/linux/",
+    "name": "Linux",
+    "badge": "Desktop & CLI 服务器实操",
+    "title": "Linux 桌面 GUI 与命令行 sing-box / systemd / Docker 代理配置实操指南",
+    "description": "面向 Ubuntu/Debian/Arch 桌面和无头终端的 10 步实操指南：涵盖图形客户端与 CLI 核心选型、systemd 常驻守护、apt/docker 代理、TUN 权限、fwmark 防环回及 journalctl 排障。",
+    "relatedBenchmarkUrl": "/benchmarks/linux-cli-and-transparent-proxy/",
+    "sections": [
+      {
+        "num": 1,
+        "heading": "1. 客户端选型",
+        "paragraphs": [
+          "Linux 环境按有没有图形桌面分为两条清晰路线：运行 GNOME、KDE 或 XFCE 的日常开发桌面机，可直接选用提供 `.deb`、`.rpm` 与 AppImage 打包的 Clash Verge Rev 或 FlClash，享受直观界面与规则切换；而对于纯 SSH 管理的无头主机、编译工作站及旁路网关，强烈推荐直接部署原生 `sing-box` 或 `mihomo` 单文件二进制核心，内存极省且能够长期稳定驻留运行。"
+        ]
+      },
+      {
+        "num": 2,
+        "heading": "2. 安装方法",
+        "paragraphs": [
+          "桌面端同样前往 GitHub Releases 下载对应架构包（常见 `amd64` 或 `arm64`）并执行包管理器安装。命令行部署二进制核心时，从对应官方 Releases 下载预编译包解压至 `/usr/local/bin/` 并赋予可执行权限（`chmod +x`），配置目录规范放在 `/etc/sing-box/` 或 `/etc/mihomo/`。如果后续需要启动 TUN 模式接管全局，记得运行 `sudo setcap cap_net_admin,cap_net_bind_service=+ep /usr/local/bin/对应二进制` 精确赋予网络管理权限，避免盲目全程用 root 启动进程。"
+        ]
+      },
+      {
+        "num": 3,
+        "heading": "3. 配置步骤",
+        "paragraphs": [
+          "在无头服务器上务必通过标准 `systemd` 托管核心生命周期。创建 `/etc/systemd/system/proxy-core.service`，在 `[Service]` 段落写入精确的启动命令、`Restart=on-failure`、`RestartSec=5s` 以及 `AmbientCapabilities=CAP_NET_ADMIN` 能力声明。执行 `sudo systemctl daemon-reload` 并运行 `sudo systemctl enable --now proxy-core` 后，代理服务即可开机自动拉起并受系统日志统一监管。"
+        ]
+      },
+      {
+        "num": 4,
+        "heading": "4. 订阅导入",
+        "paragraphs": [
+          "命令行环境没有一键导入按钮，需要定期同步机场配置时可编写简短拉取脚本：通过 `curl -fsSL -A \"clash.meta\" \"订阅地址\" -o /tmp/proxy.new` 下载到临时路径，随后**务必先运行核心自带校验命令**（例如 `mihomo -t -f /tmp/proxy.new` 或 `sing-box check -c /tmp/proxy.new`）确认语法完全零错误，再覆盖正式配置路径并执行 `systemctl restart` 重载，最后挂入 `crontab` 每周定期刷新，防止拉取失败导致配置损坏断网。"
+        ]
+      },
+      {
+        "num": 5,
+        "heading": "5. 协议兼容性",
+        "paragraphs": [
+          "全部 23 家名录支持的 VLESS 协议及相关现代 TLS/Reality 指纹扩展，在最新版 `sing-box` 与 `mihomo` 二进制核心下均获得原生一线支持。如果发现部分节点在配置语法检查时提示不认识 `flow` 或 `reality-opts` 字段，说明发行版自带源里安装的是过于古老的内核包，直接去 GitHub 官方仓库替换最新版二进制核心即可解决。"
+        ]
+      },
+      {
+        "num": 6,
+        "heading": "6. DNS 设置",
+        "paragraphs": [
+          "Linux 发行版通常自带 `systemd-resolved` 占用本地 `127.0.0.53:53`。如果核心配置中开启了本地 DNS 监听准备做分流防泄漏或透明网关，切勿直接冲突抢占宿主机的 53 端口，而是将代理核心的 DNS 监听放到 `127.0.0.1:5353` 或配合 Fake-IP 网段仅由核心的 TUN 接口内部劫持处理；对于纯 CLI 本地代理端口模式，代理内核内的境外解析全部配置走远端代理解析即可防止本地污染。"
+        ]
+      },
+      {
+        "num": 7,
+        "heading": "7. TUN 模式",
+        "paragraphs": [
+          "在 Linux 启用 TUN 虚拟网卡，首先执行 `ls -l /dev/net/tun` 核查内核模块可用性。确认 `auto_route` 或 `auto-detect-interface` 正常启用后，特别注意两件事：第一，如果是做局域网透明网关转发，必须在 `/etc/sysctl.conf` 开启 `net.ipv4.ip_forward=1`；第二，务必设置正确的路由出站绑定或防火墙 `fwmark` 标记，防止代理程序自己发往海外服务器的加密数据包又被 TUN 抓回去陷入死循环。"
+        ]
+      },
+      {
+        "num": 8,
+        "heading": "8. 常见连接问题",
+        "paragraphs": [
+          "Linux 开发者最常遇到的困惑是“明明在终端 export 了 `http_proxy`，可一跑 `sudo apt update` 或 `docker pull` 还是死活超时”。这源于权限隔离机制：`sudo` 默认剥离用户环境变量，而 `dockerd` 守护进程完全独立于当前交互式终端运行，根本不读 shell 变量；另有一种常见问题是局域网监听开启后忘记设防火墙，导致端口暴露风险。"
+        ]
+      },
+      {
+        "num": 9,
+        "heading": "9. 故障排查",
+        "paragraphs": [
+          "排查 Linux 代理故障遵循自顶向下验证法：首先在终端运行 `curl -x http://127.0.0.1:7890 -I https://www.google.com` 验证代理核心监听本身通不通；其次运行 `journalctl -u proxy-core -n 50 --no-pager` 读取核心实时日志确认有无证书或时间漂移报错；针对 apt 在 `/etc/apt/apt.conf.d/90proxy` 写入代理，针对 Docker 在 `/etc/systemd/system/docker.service.d/http-proxy.conf` 写入 `HTTPS_PROXY` 环境变量并重载 docker 服务，即可彻底解决拉取超时。"
+        ]
+      }
+    ]
+  },
+  {
+    "os": "ios",
+    "path": "/clients/ios/",
+    "name": "iOS",
+    "badge": "iPhone / iPad 通用生态",
+    "title": "iOS 代理客户端正版获取、50MB 规则瘦身与省电稳态配置实操指南",
+    "description": "面向 iPhone 用户的 10 步实操指南：涵盖外区 App Store 安全下载流程、Shadowrocket/Stash/Loon 选型、VLESS 导入、50MB 内存红线规则精简与按需连接省电调优。",
+    "relatedBenchmarkUrl": "/benchmarks/ios-ipados-client-and-rule-optimization/",
+    "sections": [
+      {
+        "num": 1,
+        "heading": "1. 客户端选型",
+        "paragraphs": [
+          "iPhone 端所有主流工具均需在海外地区 App Store 付费获取且均已完整适配 23 家名录的 VLESS 协议。Shadowrocket（小火箭）价格最亲民、上手简单、协议全面，是绝大多数日常用户的首选；Stash 完整沿用桌面 Clash/mihomo 配置规范，适合想与 Mac/Windows 共用同一套分流策略的进阶用户；Loon 与 Quantumult X 则凭借精细化插件拓展能力受到脚本玩家喜爱。选定一款正版即可长期受用，不必重复购买多款。"
+        ]
+      },
+      {
+        "num": 2,
+        "heading": "2. 安装方法",
+        "paragraphs": [
+          "安全获取软件有一条不可动摇的原则：**绝对不要在手机「系统设置」顶栏退出你的个人主 iCloud（Apple ID）去登录网上租来的共享账号**，以免遭遇远程锁机。正确操作是只打开蓝色图标的「App Store」应用本身，点击右上角头像滑到底部退出商店登录，随后登录你自己独立注册并充值好礼品卡的美区/港区 Apple ID 搜索正版软件购买下载；装完后立刻在 App Store 切回常用国内账号，以后有大版本更新再临时切回商店更新即可。"
+        ]
+      },
+      {
+        "num": 3,
+        "heading": "3. 配置步骤",
+        "paragraphs": [
+          "首次打开已下载好的客户端并开启开关时，iOS 系统会弹出「“XX”想要添加 VPN 配置」的权限提示框，点击允许并输入锁屏密码或通过面容 ID 确认。进入设置页面后建议打开「按需连接（On Demand）」让切网时自动恢复连接，同时在常规运行模式下勾选「配置（Config / Rule）」分流路由模式，确保微信、支付宝和国内视频全速直连不绕远。"
+        ]
+      },
+      {
+        "num": 4,
+        "heading": "4. 订阅导入",
+        "paragraphs": [
+          "用 Safari 登录机场后台面板，多数机场面板提供了一键导入 Shadowrocket 或 Stash 的快捷跳转链接；若手动复制订阅 URL，在 Shadowrocket 首页点击右上角加号 -> 类型选择 `Subscribe`，粘贴网址并启用「打开时自动更新」或按需定期手动下拉列表刷新。如果用的是 Stash，则需从机场面板复制 Clash YAML 专有订阅导入配置库中激活。"
+        ]
+      },
+      {
+        "num": 5,
+        "heading": "5. 协议兼容性",
+        "paragraphs": [
+          "基于 23 家名录全线采用的 VLESS 协议，当前最新版 Shadowrocket、Stash 与 Loon 已全面原生支持 VLESS、Vision 流控及 Reality TLS 指纹伪装特性。如果你手中用的是两年前下载后一直未在 App Store 更新的陈旧版本，可能会出现导入订阅后节点报错或连接无反应，切回购买用的外区商店更新至最新版本即可彻底兼容。"
+        ]
+      },
+      {
+        "num": 6,
+        "heading": "6. DNS 设置",
+        "paragraphs": [
+          "在移动蜂窝网络与各类公共 Wi-Fi 之间频繁穿梭时，运营商本地 DNS 极易抢答污染海外域名。在客户端内置 DNS 选项中（如 Stash 默认提供的 Fake-IP 模式，或 Shadowrocket 中的国内直连 DNS + 境外经代理查询模式），务必保持系统代理 DNS 接管开启。切忌自己随便填入国外冷门无响应 DNS 地址直接直连查询，否则会导致连国内软件打开都拖慢半拍。"
+        ]
+      },
+      {
+        "num": 7,
+        "heading": "7. TUN 模式",
+        "paragraphs": [
+          "与桌面端需要管理员单独额外安装虚拟网卡服务不同，iOS 出于系统沙盒架构，所有合法代理客户端在点击开启的瞬间，系统底层就已经是通过 Apple 官方 `NEPacketTunnelProvider`（Network Extension 虚拟隧道扩展）实现全机流量接管——也就是说 iOS 天生工作在类似 TUN 隧道模式之下，无需额外找 TUN 开关，且由内部规则决定哪些数据包直接绕过或进入代理出口。"
+        ]
+      },
+      {
+        "num": 8,
+        "heading": "8. 常见连接问题",
+        "paragraphs": [
+          "iOS 用户最高频抱怨的两件事，一是锁屏看几分钟文章后顶部状态栏 VPN 图标神秘消失断网，二是打开手机个人热点给旁边的笔记本上网时发现电脑完全不翻墙。前者源自苹果对第三方 VPN 后台扩展设定的严格 **50MB 内存上限红线**（规则过重内存爆炸直接被杀后台）；后者则因为 iOS 蜂窝个人热点在网络栈上默认隔离本机 VPN 扩展，下游热点的电脑必须独立运行本地客户端。"
+        ]
+      },
+      {
+        "num": 9,
+        "heading": "9. 故障排查",
+        "paragraphs": [
+          "针对后台闪退与发热耗电，第一时间做“规则瘦身”：删除远程配置里动辄十几万条的全网去广告与冗余杂项规则集，回归精简的核心中国大陆直连加海外代理模板，同时关闭不需要的 HTTPS 解密抓包（MitM）与高频自动测速脚本，内存占用立刻回落到十几 MB 稳定区间；如果家里路由器本身已配置好透明网关，可在客户端「按需连接」中设置连接家中 Wi-Fi SSID 时自动断开休眠，省电又无感。"
+        ]
+      }
+    ]
+  },
+  {
+    "os": "android",
+    "path": "/clients/android/",
+    "name": "Android",
+    "badge": "Android / 鸿蒙 / 国产 ROM",
+    "title": "Android 分应用代理、私人 DNS 协调与国产 ROM 后台保活实操指南",
+    "description": "面向安卓及国产定制系统用户的 10 步实操指南：涵盖 CMFA 与 v2rayNG 选型、APK 安全校验、分应用绕过配置、关闭冲突私人 DNS 及锁屏防杀后台全套操作。",
+    "relatedBenchmarkUrl": "/benchmarks/android-per-app-routing-and-keepalive/",
+    "sections": [
+      {
+        "num": 1,
+        "heading": "1. 客户端选型",
+        "paragraphs": [
+          "安卓平台开放自由且免去了商店跨区烦恼，重点在于挑选活跃维护且代码透明的开源工具。Clash Meta for Android（CMFA）全面兼容 Clash/mihomo YAML 规则、Fake-IP 分流及多策略组，完美支持 23 家名录的 VLESS 协议，适合需要精密分流的用户；v2rayNG（新版集成 Xray 核心）界面极致清爽、包体轻小且后台功耗极低，适合偏好简单列表选节点的用户；FlClash 则提供了与电脑端统一的交互体验。"
+        ]
+      },
+      {
+        "num": 2,
+        "heading": "2. 安装方法",
+        "paragraphs": [
+          "安卓第三方下载站最容易混入夹带广告和木马的二次打包 `.apk` 安装包！安装 CMFA、v2rayNG 或 FlClash 时，务必访问其 GitHub 官方 Releases 页面下载。现代主流安卓手机（高通骁龙、天玑、麒麟近五年机型）几乎全部选择后缀为 `arm64-v8a` 的安装包（若实在不确定也可下通用包 `universal`）。安装时系统提示未知来源风险属于正常安卓安全提醒，核对官方下载路径后按提示授权安装即可。"
+        ]
+      },
+      {
+        "num": 3,
+        "heading": "3. 配置步骤",
+        "paragraphs": [
+          "打开软件前，建议立刻利用安卓端最强大的特性——「分应用代理（Access Control / Per-App Proxy）」。在 CMFA 进入「设置 -> 网络 -> 访问控制模式」，选择「仅允许不在列表中的已选择应用（绕过/黑名单模式）」，随后在应用清单勾选微信、支付宝、手机银行、美团、淘宝及国内长短影音 App。这样国内生态软件流量直接走原生网卡，不仅满速零延迟，还彻底杜绝银行 App 检测到代理状态弹安全风控告警。"
+        ]
+      },
+      {
+        "num": 4,
+        "heading": "4. 订阅导入",
+        "paragraphs": [
+          "在机场官网面板复制对应的 Clash Meta 自适应订阅（导入 CMFA）或 VLESS 通用/Base64 订阅（导入 v2rayNG）。回到软件「配置」页粘贴订阅链接并设置合理的更新周期。开启代理开关时安卓系统会弹出创建 VPN 连接确认，勾选确定即可点亮状态栏钥匙图标。记得确认主界面出站模式位于「规则（Rule）」而非全局模式。"
+        ]
+      },
+      {
+        "num": 5,
+        "heading": "5. 协议兼容性",
+        "paragraphs": [
+          "23 家建档品牌统一的 VLESS 协议在移动处理器上优势尽显：由于去掉了不必要的重复加密计算，搭载 VLESS 的节点在高码率视频或日常高速下载时，手机发热量明显低于老式复杂协议。无论你用的是最新版 CMFA、FlClash 还是新版 v2rayNG，均已原生完整覆盖 VLESS 与 Reality 传输规格。"
+        ]
+      },
+      {
+        "num": 6,
+        "heading": "6. DNS 设置",
+        "paragraphs": [
+          "安卓用户在配置代理时最容易踩进「系统私人 DNS（Private DNS）」冲突坑！Android 9 及以上系统的「设置 -> 更多连接设置 -> 私人 DNS」如果被用户手动指定成了某串第三方加密 DNS，往往会抢走代理软件的域名解析权导致海外分流失效或页面打不开。正常挂代理期间请务必把手机系统里的私人 DNS 切换为「关闭」或「自动」，域名分流全权交给客户端内置 DNS 模块管理。"
+        ]
+      },
+      {
+        "num": 7,
+        "heading": "7. TUN 模式",
+        "paragraphs": [
+          "与 iOS 类似，安卓系统的第三方代理客户端同样基于操作系统原生的 `VpnService` 虚拟隧道接口接管整机流量（相当于移动端的全局 TUN 虚拟网卡，CMFA 设置里也可选择 `system` 或 `gvisor` 网络栈）。开启后只要不被列入前面提到的「分应用绕过黑名单」，手机里其他全部海外应用和游戏流量均会安全流经代理客户端核心按规则分流。"
+        ]
+      },
+      {
+        "num": 8,
+        "heading": "8. 常见连接问题",
+        "paragraphs": [
+          "在小米澎湃 OS、华为鸿蒙、OPPO ColorOS 与 vivo OriginOS 等国产定制 ROM 上，最高发的痛点就是“亮屏时好好的，息屏锁屏五分钟再打开钥匙图标没了，需要重进 App 才通网”。另外一部分用户可能在系统 VPN 设置里误勾了「阻断未使用 VPN 的连接」，结果导致前面配置了绕过代理的国内微信和支付宝全部断网。"
+        ]
+      },
+      {
+        "num": 9,
+        "heading": "9. 故障排查",
+        "paragraphs": [
+          "根治国产安卓系统杀后台必须“三管齐下”：第一，长按客户端桌面图标 -> 应用详情 -> 省电策略/耗电管理，改成「无限制 / 允许后台高耗电」；第二，在系统权限管理中打开「允许自启动」；第三，打开多任务最近任务列表，将该代理 App 卡片下拉加锁锁定，避免一键清理内存误杀。最后进入手机「系统设置 -> VPN」确认关闭了“阻断未使用 VPN 的连接”，全部设置完毕即可实现全天锁屏稳态不断连。"
+        ]
+      }
+    ]
+  },
+  {
+    "os": "ipados",
+    "path": "/clients/ipados/",
+    "name": "iPadOS",
+    "badge": "iPad 平板多任务实操",
+    "title": "iPadOS 平板端代理软件选型、分屏规则精简与热点边界配置实操指南",
+    "description": "面向 iPad 用户的 10 步实操指南：涵盖 iPad 横屏多任务 客户端适配、通用购买免费共享、VLESS 导入、台前调度 50MB 内存控制以及蜂窝个人热点边界说明。",
+    "relatedBenchmarkUrl": "/benchmarks/ios-ipados-client-and-rule-optimization/",
+    "sections": [
+      {
+        "num": 1,
+        "heading": "1. 客户端选型",
+        "paragraphs": [
+          "iPadOS 与 iOS 共享底层应用生态，且针对大屏横屏界面与分屏工作流优化良好。在兼容 23 家名录 VLESS 协议的正版工具里，Shadowrocket 在 iPad 上支持完美横屏布局且一次性购入即可与 iPhone 共享；Stash 不仅同样适配平板大屏分栏界面，还能借助 iCloud 在 Mac、iPhone 与 iPad 之间全自动同步配置文件与节点排序；Loon 则具备清爽直观的仪表盘与丰富的脚本模块化扩展能力。"
+        ]
+      },
+      {
+        "num": 2,
+        "heading": "2. 安装方法",
+        "paragraphs": [
+          "若此前已经在自己的外区 Apple ID 上给 iPhone 购买过 Shadowrocket、Stash 等支持通用购买（Universal Purchase）的正版软件，在 iPad 上完全不需要再次花钱购买！只需打开 iPad 上的蓝色「App Store」应用（**注意不要退出平板系统设置的个人主 iCloud 账户**），在商店右上角切换登录同一外区购买 ID，进入已购项目即可点击云朵图标直接安装，装好后随时把商店切回国内日常账号。"
+        ]
+      },
+      {
+        "num": 3,
+        "heading": "3. 配置步骤",
+        "paragraphs": [
+          "首次打开开关后按 iPadOS 系统提示授权添加 VPN 配置并验证面容或触控 ID。因为平板常用于长时间卧床追剧或配合妙控键盘移动办公，推荐在设置内启用「按需连接（On Demand）」，同时把默认出站策略选为「规则（Rule）」分流模式，确保 B 站、爱奇艺等国内长视频直接走家里高速 Wi-Fi 而不消耗机场流量配额。"
+        ]
+      },
+      {
+        "num": 4,
+        "heading": "4. 订阅导入",
+        "paragraphs": [
+          "通过 iPad 自带 Safari 登录机场后台面板复制适应格式订阅（Shadowrocket 通用或 Clash YAML 格式给 Stash），粘贴入配置管理栏更新即可。如果同时在使用 Stash 与桌面端软件，开启 iCloud 同步后甚至连复制网址都省了，在电脑端配置好规则集，打开 iPad 版软件即可自动拉取同步。"
+        ]
+      },
+      {
+        "num": 5,
+        "heading": "5. 协议兼容性",
+        "paragraphs": [
+          "iPad 搭载的 A 系列与 M 系列芯片算力极其充沛，但在面对 23 家名录普遍采用的轻量化 VLESS 协议时依然能收获极佳的续航红利——在连续两小时观看海外 4K 纪录片或配合多任务分屏查找学术 PDF 文献期间，平板机身温度与电池续航显著好于早期高加密开销旧协议。只要从外区 App Store 维持版本在最新维护版，VLESS 与 Reality 参数即全量支持。"
+        ]
+      },
+      {
+        "num": 6,
+        "heading": "6. DNS 设置",
+        "paragraphs": [
+          "平板使用环境往往固定在家庭 Wi-Fi 或办公室无线网络中。为防止本地路由默认 DNS 干扰 YouTube、Netflix 流媒体 CDN 就近调度或导致 AI 工具加载报错，保持客户端自带的 Fake-IP 或加密远程 DNS 解析开启至关重要。此外若家里的苹果设备开启了 iCloud 专用代理且遇到少数分流冲突，在使用第三方机场代理期间可考虑在对应 Wi-Fi 详情中保持清晰单一解析策略。"
+        ]
+      },
+      {
+        "num": 7,
+        "heading": "7. TUN 模式",
+        "paragraphs": [
+          "和 iPhone 相同，iPadOS 上的第三方网络工具在系统底层全部依托苹果官方 `NEPacketTunnelProvider` 网络扩展构建虚拟隧道，启动瞬间即相当于全设备系统级 TUN 接管，无论 Safari、YouTube 客户端还是支持联网的笔记与绘画应用，全部经过同一张虚拟网卡由配置文件分流处理，无需手工寻找额外系统服务开关。"
+        ]
+      },
+      {
+        "num": 8,
+        "heading": "8. 常见连接问题",
+        "paragraphs": [
+          "iPadOS 用户最容易在两个地方踩坑：第一，开启台前调度或左右分屏一边看 4K 视频一边跑多标签页加载时，突然发现右上角 VPN 标志闪退掉线；第二，外出用蜂窝插卡版 iPad 打开个人热点共享给身边的 Windows/Mac 笔记本时，疑惑为什么平板能上外网，电脑连上热点却依旧进不去谷歌。"
+        ]
+      },
+      {
+        "num": 9,
+        "heading": "9. 故障排查",
+        "paragraphs": [
+          "针对分屏高并发闪退问题，记住苹果移动与平板端同样受限于大约 **50MB 的 Network Extension 后台扩展内存铁律**：立刻进入软件清理掉包含数十万条域名的巨型第三方去广告规则集，改用精简核心直连分流模板，并关闭不必要的 HTTPS 解密抓包脚本，即可确保分屏多任务整晚不掉线。针对蜂窝个人热点无法共享翻墙的问题，这属于苹果系统网络栈安全隔离特性，解决方案是在下游笔记本电脑本地自行开启对应的桌面代理客户端即可（同时留意套餐并发设备限制）。"
+        ]
+      }
+    ]
+  }
+]

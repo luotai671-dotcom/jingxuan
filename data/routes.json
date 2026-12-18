@@ -59,6 +59,20 @@
     { "displayOrder": 22, "id": "ermaoyun", "name": "二猫云", "path": "/brands/ermaoyun/" },
     { "displayOrder": 23, "id": "sujie", "name": "速界", "path": "/brands/sujie/" }
   ],
+  "specialArticleRoutes": [
+    { "id": "A-01", "path": "/articles/free-airport-node-sources-and-privacy-audit/", "title": "免费机场节点都从哪来？公共订阅的带宽争抢、流量审计与隐私风险深析" },
+    { "id": "A-02", "path": "/articles/one-yuan-airport-bandwidth-and-quota-reality/", "title": "一元机场真实成本与限速边界拆解：低价月付的流量额度、设备数与续费落差" },
+    { "id": "A-03", "path": "/articles/one-yuan-airport-backup-configuration-guide/", "title": "一元机场适合当备用梯子吗？双订阅容灾分流、防超扣流量与购前核验手册" },
+    { "id": "A-04", "path": "/articles/one-cent-airport-trial-verification-rules/", "title": "一分机场体验活动深度核验：新号风控、自动续费陷阱与限时流量的真实条件" },
+    { "id": "A-05", "path": "/articles/one-cent-airport-vs-monthly-paid-plans/", "title": "一分机场试用与常规月付机场差在哪？从短期测速到正式选型的过渡策略" },
+    { "id": "A-06", "path": "/articles/cheap-airport-8-to-15-yuan-tier-audit/", "title": "便宜机场与便宜梯子选购实录：8元至15元档位9家建档样本的参数对照与核验法" },
+    { "id": "A-07", "path": "/articles/fast-and-stable-proxy-2027-selection/", "title": "2027高速梯子与稳定梯子推荐准则：剔除峰值噱头后的晚高峰带宽筛查法" },
+    { "id": "A-08", "path": "/articles/which-proxy-is-better-decision-matrix/", "title": "梯子哪个好？按远程开发、AI办公、4K流媒体与多设备家庭拆解选型答案" },
+    { "id": "A-09", "path": "/articles/airport-coupon-codes-and-billing-audit/", "title": "机场优惠码与月付/年付核验实务：16家公开优惠码使用边界与首单循环折扣辨析" },
+    { "id": "A-10", "path": "/articles/brand-tier-comparison-23-profiles-guide/", "title": "23家建档机场品牌怎么横向查验？线路类型、套餐价格、客户端适配与优缺点自查框架" },
+    { "id": "A-11", "path": "/articles/ai-coding-tools-network-setup-guide/", "title": "ChatGPT、Claude、Cursor与Codex网络连通实战：纯净IP分流、HTTP/2与终端代理排障" },
+    { "id": "A-12", "path": "/articles/ai-multimodal-tools-proxy-optimization/", "title": "AI图像、视频与语音工具稳定加速指南：大文件传输、WebSocket保活与区域风控应对" }
+  ],
   "benchmarkPattern": "/benchmarks/<slug>/",
   "server302Pattern": "/go/<id> (服务端 HTTP 302 无感直达路由，不生成静态 HTML)"
 }

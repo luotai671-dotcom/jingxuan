@@ -1,0 +1,123 @@
+[
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "category": "通用大模型对话",
+    "positioning": "OpenAI 推出的主流多模态对话与深度推理助手，覆盖网页端、桌面端与移动端语音视频交互。",
+    "audience": "需要日常跨语种检索、文案整理、代码逻辑排查、复杂方案推演与语音口语陪练的个人及专业团队。",
+    "features": "支持长上下文文档分析、联网搜索引用核验、内置图表数据分析、实时画布协作编辑以及原生多模态图像理解与生成。",
+    "workflow": "1. 在客户端规则组为 `openai.com` 与 `chatgpt.com` 绑定非香港支持地区节点；2. 通过干净无污染环境登录账号并保持固定出口地区；3. 按任务选择标准对话、深度推理或语音交互模式并及时导出重要结果。",
+    "networkRequirements": "严禁使用香港出口 IP；推荐使用美国、日本、新加坡、台湾或欧洲固定节点，禁止挂在自动测速切换（url-test）策略组上以免 IP 频繁跨国跳转触发人机验证。",
+    "troubleshooting": "若提示所在地区不支持，检查规则分流是否漏掉接口子域或误走香港节点并清理浏览器站点缓存；若频繁弹出验证或语音卡顿，切换至较低并发拥塞的固定日本/美国节点并确认客户端已启用 UDP 转发。"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "category": "长文本与工程大模型",
+    "positioning": "Anthropic 旗下以逻辑严谨、长文档理解及代码架构生成见长的标杆大模型平台（含 Claude Code 终端工具）。",
+    "audience": "软件架构师、技术文档撰写者、法律与学术长篇文献审校人员以及高频使用代码生成工作流的用户。",
+    "features": "具备超大窗口代码库理解能力、Artifacts 实时交互式前端代码预览、结构化自然文风以及极低幻觉率的逻辑推理表现。",
+    "workflow": "1. 为 `claude.ai` 与 `anthropic.com` 分配独立高纯净度固定节点；2. 验证账单与账号地区信息与常用出口区域保持长期一致；3. 利用项目知识库功能上传上下文规范后执行持续工程对话。",
+    "networkRequirements": "对高共享数据中心脏 IP 与频繁变更出口地区的风控极其敏感，不支持香港区域；强烈建议固定使用美国、英国或日本洁净低并发节点。",
+    "troubleshooting": "遇到账号风控拦截或无限循环跳转验证时，切勿用同一脏 IP 反复重试登录，应立刻更换高信誉固定美/日线路、清理本地旧 Cookie 并关闭本地 IPv6 泄漏；终端版 Claude Code 需确保 Shell 已导出代理或开启系统 TUN。"
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "category": "Google 多模态生态大模型",
+    "positioning": "Google 深度整合搜索、Workspace 文档生态与超长多模态上下文分析的旗舰 AI 平台。",
+    "audience": "重度 Google Docs / Gmail / YouTube 用户、需要一次丢入整本 PDF 或长视频分析的研究人员及开发者。",
+    "features": "支持百万级 Token 超长文本与视频帧直接解析、无缝联动 Google Search 实时信源验证，并提供 AI Studio 调试台供 API 开发者快速原型验证。",
+    "workflow": "1. 确认个人 Google 账号所在地区设置与代理出口匹配；2. 开启规则分流确保 `gemini.google.com` 与 `aistudio.google.com` 稳定命中受支持区域；3. 在日常网页端或 AI Studio 中调用对应模型完成长文或跨模态处理。",
+    "networkRequirements": "不支持香港出口 IP；推荐固定使用美国、日本、新加坡或欧洲等明确支持 Gemini 的节点，同时确保客户端加密 DNS 解析不被本地抢答。",
+    "troubleshooting": "若明明切到美国节点却仍提示账号不可用，往往是 Google 账号本身地区归属或浏览器历史位置缓存未同步更新；尝试开启无痕模式测试，并对照调整代理 DNS 防泄漏（如切换 Fake-IP）。"
+  },
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "category": "AI 实时搜索引擎",
+    "positioning": "将大模型总结与实时全网抓取引用深度融合的新一代学术及资讯核验引擎。",
+    "audience": "需要快速追溯一手出处、做竞品市场调研、比对最新技术发布日志及撰写带严谨引文报告的从业者。",
+    "features": "每次提问自动并发检索多个权威网页并给出逐句溯源角标链接，支持学术论文专项过滤（Academic）与深度长研究报告模式（Deep Research）。",
+    "workflow": "1. 在浏览器或桌面端设定好稳定境外规则出口；2. 输入精确问题并切换 Focus 领域过滤噪音来源；3. 逐条点击回复中附带的一手信源角标做最终人工交叉核验。",
+    "networkRequirements": "区域限制相比对话模型宽松得多，主流新加坡、日本、美国及多数海外洁净中转节点均可正常使用，需保证稳定 HTTPS 长连接输出流不被丢包打断。",
+    "troubleshooting": "如出现搜索回答中途卡断或 Cloudflare 验证拦截，先排查是否使用了高滥用率的公共免费或超低价共享节点，更换独立专线节点并刷新页面即可恢复流畅输出。"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "category": "AI 原生代码编辑器",
+    "positioning": "基于 VS Code 内核深度重构、集成全项目多文件理解与 Agent 自动编码的旗舰 AI IDE。",
+    "audience": "日常进行全栈开发、存量大型项目重构、自动化单元测试编写与跨语言迁移的程序员群体。",
+    "features": "提供精准预测光标下一跳的 Tab 智能补全、支持跨文件改动确认的 Composer/Agent 工作流以及可自定义的本地项目规则上下文（.cursorrules）。",
+    "workflow": "1. 先在电脑开启桌面代理客户端 TUN 模式（推荐）或设置系统代理；2. 登录 Cursor 账号并建立索引加载项目目录；3. 结合 Tab 补全与 Composer 逐步审核 Diff 变更提交代码。",
+    "networkRequirements": "重度依赖低延迟稳定的 HTTP/2 与流式 API 长连接，不接受频繁断流或香港节点；推荐稳定 IEPL/IPLC 架构下的日本、新加坡或美国固定节点。",
+    "troubleshooting": "遇到面板登录正常但 Tab 补全或聊天转圈报 Connection Failed 时，打开 Cursor 设置搜索 `http2` 并开启禁用 HTTP/2（`disableHttp2`）强制回退 HTTP/1.1；同时确保开启 TUN 模式让内嵌插件与终端进程全部走同一规则组。"
+  },
+  {
+    "id": "github-copilot",
+    "name": "GitHub Copilot",
+    "category": "IDE 智能编程副驾",
+    "positioning": "GitHub 生态深度整合的代码补全、Pull Request 审查与多模型切换助手。",
+    "audience": "重度依赖 VS Code、JetBrains 全家桶（IntelliJ / PyCharm / GoLand）以及 GitHub 企业工作流的软件团队。",
+    "features": "支持编辑器内联实时行级补全、跨文件编辑建议、终端指令解释以及直接联动 GitHub 仓库 Issue 与 PR 审查。",
+    "workflow": "1. 确保本地 IDE 网络代理设置或客户端 TUN 模式已接管 `github.com`、`githubcopilot.com` 等域名；2. 在插件面板完成 GitHub OAuth 授权；3. 开启自动补全并按需在侧栏呼出多模型对话。",
+    "networkRequirements": "GitHub 主域名部分时段在直连环境下波动剧烈，建议在客户端规则中把 GitHub 与 Copilot 相关 API 域名全部指向低丢包稳定代理节点。",
+    "troubleshooting": "若 JetBrains IDE 内部提示 Copilot 登录或证书握手失败，检查 IDE 自身的 HTTP Proxy 配置是否与系统代理冲突、关闭软件内多余的自定义证书检查，或者直接开启操作系统层级 TUN 接管并重启 IDE。"
+  },
+  {
+    "id": "codex",
+    "name": "Codex",
+    "category": "命令行与云端编程智能体",
+    "positioning": "OpenAI 面向自动化软件工程推出的终端 CLI 智能体及云端沙盒代码执行工具。",
+    "audience": "习惯在纯终端 SSH、Linux/macOS Shell 环境下高效执行仓库检索、批量重构与自动测试验证的工程师。",
+    "features": "直接在终端读取代码仓目录树、自动拟定分步修改计划、在受控沙盒内运行测试命令并根据报错自我修复迭代。",
+    "workflow": "1. 在系统 Shell 配置好 `http_proxy`/`https_proxy` 或启用桌面端 TUN 模式；2. 配置 API Key 或账号登录验证；3. 在项目根目录启动命令行智能体下达明确工程指令并人工审阅补丁。",
+    "networkRequirements": "命令行工具默认往往无视浏览器图形界面系统代理！必须通过系统 TUN 模式接管或显式导出环境变量，并绑定非香港稳定低抖动出口节点。",
+    "troubleshooting": "终端报错超时或 `ECONNRESET` 时，先运行 `curl -I https://api.openai.com` 验证命令行代理确实生效（不要只看浏览器能开）；若存在国内包源混杂拉取，检查 `NO_PROXY` 是否正确排除了本地环回地址。"
+  },
+  {
+    "id": "ai-coding-tools",
+    "name": "AI编程工具",
+    "category": "编码智能体与开发辅助集合",
+    "positioning": "涵盖终端代码代理、自动化 PR 审查、云端沙盒预览与数据库自然语言生成在内的开发者提效工具矩阵。",
+    "audience": "独立开发者、全栈团队、测试自动化工程师以及需要快速原型验证的技术创业团队。",
+    "features": "核心能力集中在多文件依赖图谱检索、自动执行构建测试报错闭环、依赖库最新文档检索（MCP 协议集成）与高并发上下文补全。",
+    "workflow": "1. 统一梳理 IDE、命令行终端、Docker 容器与包管理器的代理作用域；2. 建立稳定的固定非港 AI 分流组；3. 根据任务复杂度组合使用轻量行内补全与重型终端 Agent。",
+    "networkRequirements": "开发工具链请求高频且并发连接数多（如同时拉取 npm/pip 依赖与调用模型 API），对端口并发上限和晚高峰丢包方差极敏感，建议使用稳态专线架构。",
+    "troubleshooting": "常见割裂在于浏览器通、IDE 通但 Docker 或包管理器超时：Windows 用户建议启用 WSL2 镜像网络模式，macOS 配置 zsh 代理别名，Linux 为 dockerd 单独写入 systemd Drop-in 代理变量。"
+  },
+  {
+    "id": "ai-image-tools",
+    "name": "AI图像工具",
+    "category": "多模态视觉生成工作台",
+    "positioning": "覆盖文生图、图生图、局部重绘与高精度商业海报排版渲染的云端视觉创作平台集合。",
+    "audience": "平面设计师、电商视觉运营、UI 原型设计师、独立游戏美术以及需要高质配图的内容创作者。",
+    "features": "支持高分辨率多图并行抽卡、参考图风格垫图迁移、精准控制构图姿态以及大尺寸无损放大导出。",
+    "workflow": "1. 确认分流规则同时涵盖平台网页与图片对象存储 CDN 域名；2. 上传参考底图并调整提示词生成预览小图；3. 选中满意构图放大导出本地做二次精修。",
+    "networkRequirements": "并发加载几十张高清渲染图以及上传高像素底图对上下行吞吐有一定要求，必须注意检查规则是否遗漏海外图片 CDN 域名并优先选用 1x 低倍率节点防扣流过快。",
+    "troubleshooting": "遇到网页操作按钮正常、生成的预览图却一直裂开或转圈失败，八成是第三方图片存储 CDN 子域走了直连超时；打开客户端连接日志找出报错图片域名并添入代理规则集，或者更新权威 GeoSite 规则。"
+  },
+  {
+    "id": "ai-video-tools",
+    "name": "AI视频工具",
+    "category": "时空序列视频生成平台",
+    "positioning": "支持文本生成高清短片、首尾帧平滑运镜控制、口型同步及智能视频风格转绘的高负载 AIGC 平台。",
+    "audience": "短视频创作者、广告分镜师、影视前期概念团队与跨境营销素材制作人员。",
+    "features": "提供物理运动规律模拟、相机运镜参数可控调节、角色多镜头一致性保持与高码率成片导出下载。",
+    "workflow": "1. 切换至 1x 低倍率且上下行吞吐充沛的美西或新加坡固定节点；2. 上传高清参考首帧图或视频片段；3. 等待云端队列渲染完成并单线程高速拉取 MP4 成片。",
+    "networkRequirements": "多模态类别中流量与上下行带宽需求最高的一类！要求较充足的月流量配额、不限速的稳定单线程上传与下载通道以及高洁净出口 IP 防账号冻结。",
+    "troubleshooting": "若上传百兆视频素材频频在半途中断，优先排查节点上行带宽是否被限流或跨海路由严重绕行，尝试换用日本/美西直连落地的稳态节点并确认没有触发客户端单连接超时限制。"
+  },
+  {
+    "id": "ai-voice-tools",
+    "name": "AI语音工具",
+    "category": "实时语音合成与交互平台",
+    "positioning": "涵盖高自然度多语种配音克隆、实时同声传译以及低延迟全双工口语对话的音频类 AI 工具集合。",
+    "audience": "有声内容制作人、外语口语训练者、跨国沟通客服团队以及出海自媒体配音创作者。",
+    "features": "支持极短样本音色复刻、细腻情感语调调节、实时流式语音合成播放与低延迟打断式自然对话。",
+    "workflow": "1. 确保代理客户端已开启 UDP 转发且选用低抖动专线节点；2. 测试音频输入权限与麦克风采集；3. 运行实时对话或生成多语种高清配音音频并下载。",
+    "networkRequirements": "对毫秒级延迟抖动方差、WebSocket 长连接保活与 UDP 音频流转发支持度极其苛刻；晚高峰普通公网中转丢包极易引起抢话与音频撕裂。",
+    "troubleshooting": "实时语音模式经常没反应或断句卡顿时，重点检查三处：第一确认节点和客户端均启用了 `udp: true`；第二确认浏览器和防火墙未拦截 WebRTC 连接；第三在晚高峰切至低抖动 IEPL 或 IPLC 固定节点。"
+  }
+]

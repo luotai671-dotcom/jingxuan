@@ -9,11 +9,13 @@ export async function loadOrderedBrands() {
   const servicesPath = path.join(ROOT_DIR, 'src', 'data', 'services.json');
   const orderPath = path.join(ROOT_DIR, 'src', 'data', 'display-order.json');
   const profilesPath = path.join(ROOT_DIR, 'src', 'data', 'brand-profiles.json');
+  const brandFaqsPath = path.join(ROOT_DIR, 'src', 'data', 'brand-faqs.json');
 
-  const [services, displayOrderDoc, profiles] = await Promise.all([
+  const [services, displayOrderDoc, profiles, brandFaqs] = await Promise.all([
     fs.readFile(servicesPath, 'utf8').then(JSON.parse),
     fs.readFile(orderPath, 'utf8').then(JSON.parse),
-    fs.readFile(profilesPath, 'utf8').then(JSON.parse)
+    fs.readFile(profilesPath, 'utf8').then(JSON.parse),
+    fs.readFile(brandFaqsPath, 'utf8').then(JSON.parse)
   ]);
 
   if (!Array.isArray(services) || services.length !== 23) {
@@ -52,10 +54,14 @@ export async function loadOrderedBrands() {
       throw new Error(`display-order.json references unknown service id: ${entry.id}`);
     }
 
-    const profile = profiles[entry.id];
-    if (!profile) {
+    const rawProfile = profiles[entry.id];
+    if (!rawProfile) {
       throw new Error(`Missing editorial profile in brand-profiles.json for id: ${entry.id}`);
     }
+    const profile = {
+      ...rawProfile,
+      faqs: brandFaqs[entry.id] || rawProfile.faqs
+    };
 
     // Server-side redirect map keeps exact raw target URL (never passed to publicBrands)
     serverRedirects[svc.id] = {

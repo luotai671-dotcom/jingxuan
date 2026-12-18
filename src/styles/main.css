@@ -1005,6 +1005,109 @@ tr:last-child td {
   border-top: 1px solid var(--border-hairline);
 }
 
+/* Stage 3 Long-form Articles, AI Tools & Client Tutorials */
+.article-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+.article-opening {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--text-primary);
+  background: var(--bg-card-subtle);
+  border-left: 4px solid var(--brand-cobalt);
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  margin-bottom: 18px;
+}
+
+.article-closing-box {
+  margin-top: 22px;
+  padding: 16px 18px;
+  background: var(--accent-teal-soft);
+  border: 1px solid rgba(14, 159, 139, 0.25);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+}
+
+.toc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+.toc-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toc-pill:hover {
+  border-color: var(--brand-cobalt);
+  color: var(--brand-cobalt);
+  text-decoration: none;
+}
+
+.ai-tool-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.ai-tool-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-xs);
+}
+
+.ai-tool-card h3 {
+  margin: 8px 0 10px;
+  font-size: 18.5px;
+  color: var(--navy-deep);
+}
+
+.ai-tool-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.ai-field {
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+}
+
+.ai-field strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--brand-cobalt-hover);
+  margin-bottom: 4px;
+}
+
+.ai-field p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
 /* Responsive Rules */
 @media (max-width: 1120px) {
   .brand-grid {
@@ -1068,6 +1171,7 @@ tr:last-child td {
   .brand-grid,
   .spec-grid,
   .pros-cons-grid,
+  .ai-tool-fields,
   .grid-2,
   .grid-3,
   .grid-4,

@@ -1,0 +1,487 @@
+[
+  {
+    "id": "JX-16",
+    "slug": "windows-client-tun-and-terminal-setup",
+    "url": "/benchmarks/windows-client-tun-and-terminal-setup/",
+    "category": "Windows教程",
+    "topicTags": ["Windows教程", "全平台客户端教程", "好用梯子推荐"],
+    "title": "Windows端机场客户端精选与深度调优：系统代理、TUN全局接管与命令行工具协同",
+    "description": "面向 Windows 10/11 用户的代理软件深度指南：对比主流开源客户端、安全开启 TUN 虚拟网卡、排查 UWP 回环与打通 WSL2 终端代理。",
+    "updatedAt": "2026-12-18",
+    "opening": "在 Windows 桌面环境下配置代理，新手常常遇到一种令人抓狂的割裂现象：明明 Chrome 和 Edge 浏览器已经畅通无阻，可一打开桌面版聊天客户端、游戏启动器或者 PowerShell、Git 命令行拉取代码，依然原地卡死超时。症结并不在机场线路坏了，而在于 Windows 的系统代理机制本身存在天然盲区，需要结合 TUN 虚拟网卡模式与开发环境链路协同加以打通。",
+    "sections": [
+      {
+        "pillar": "背景与基础概念",
+        "h2": "一、Windows 主流开源软件架构对比与系统代理边界",
+        "paragraphs": [
+          "目前 Windows 10/11 生态中彻底告别早已停止维护的旧版 Clash 后，主流选择已收敛到四款积极更新的开源客户端。Clash Verge Rev 基于 Rust 与 Tauri 框架构建，界面清爽、内存占用低，内置最新 mihomo 核心，完全支持 23 家名录普遍采用的 VLESS 协议；FlClash 在跨平台界面一致性与轻量交互上表现出色；v2rayN 作为老牌开源工具原生兼容 Xray 与 sing-box 双核心，适合习惯按节点列表直接切换的用户；而 GUI.for.SingBox 则深受喜欢原生 sing-box 规则语法的进阶玩家青睐。",
+          "理解 Windows 代理行为的关键在于分清“系统代理（System Proxy）”与“虚拟网卡（TUN Mode）”。系统代理只是往 Windows 注册表写入本地环回端口（如 127.0.0.1:7897），只有遵循这套 WinINET 接口的浏览器会主动读取；大量桌面端软件、命令行工具、Node/Python 包管理器乃至 UWP 应用默认完全无视系统代理。"
+        ],
+        "h3s": [
+          {
+            "heading": "TUN 虚拟网卡如何在操作系统层完成全域接管",
+            "paragraphs": [
+              "开启 TUN 模式后，客户端会在 Windows 设备管理器里创建一张虚拟网络适配器并接管系统路由表。此后所有不读取系统代理的命令行请求、桌面开发 IDE（如 Cursor 插件更新）甚至独立客户端数据包，都会像进入物理网卡一样先流经虚拟网卡，由 mihomo 或 sing-box 按照规则精准分流。"
+            ]
+          },
+          {
+            "heading": "如何正确核验开源软件安装包安全性",
+            "paragraphs": [
+              "切勿通过第三方网盘分享或百度搜索结果顶部广告站下载 Windows 代理软件。务必访问开发者 GitHub 官方 Releases 页面获取对应 x64 或 arm64 安装包，并比对页面提供的 SHA256 哈希值确认文件未被二次篡改。"
+            ]
+          }
+        ]
+      },
+      {
+        "pillar": "判断方法及操作步骤",
+        "h2": "二、TUN 服务模式启用、UWP 回环与 WSL2 互通实操",
+        "paragraphs": [
+          "想让 Windows 电脑无论是网页浏览还是写代码跑容器都丝滑分流，按下面两个关键调优步骤一次配好即可长期省心。"
+        ],
+        "h3s": [
+          {
+            "heading": "安全安装系统服务以启用免UAC弹窗 TUN 模式",
+            "paragraphs": [
+              "在 Clash Verge Rev 设置页面找到「服务模式（Service Mode）」并按提示以管理员权限安装后台服务，随后再拨动「TUN 模式」开关。这样做的好处在于以后每次开机自启都能静默挂载虚拟网卡，无需每次弹出系统用户账户控制确认窗口；同时记得在配置中将堆栈设为 `mixed` 或 `system`，兼顾吞吐速度与稳定性。"
+            ]
+          },
+          {
+            "heading": "打通 PowerShell、Git 与 Windows 11 WSL2 代理联动",
+            "paragraphs": [
+              "如果习惯保持轻量系统代理而不常驻 TUN，可以在需要拉取 GitHub 代码时于 PowerShell 临时设置 `http_proxy` 与 `https_proxy` 指向本地客户端端口；对于使用 Windows 11 WSL2 Linux 子系统的开发者，强烈推荐在用户目录 `.wslconfig` 中开启 `networkingMode=mirrored` 镜像网络模式，配合 `autoProxy=true`，让子系统自动继承宿主机代理出口。"
+            ]
+          }
+        ]
+      },
+      {
+        "pillar": "适用场景、常见误区与注意事项",
+        "h2": "三、Windows 异常退出断网修复与安全排障清单",
+        "paragraphs": [
+          "Windows 桌面代理日常稳定性极高，但在遇到系统强制蓝屏、直接断电关机，或者与公司内网客户端、杀毒软件安全模块同时运行时，偶尔会出现极具迷惑性的假断网现象。"
+        ],
+        "h3s": [
+          {
+            "heading": "异常关机后“连国内网站都打不开”的快速自救",
+            "paragraphs": [
+              "如果某天开机没启动代理软件却发现所有网页都报错无法连接代理服务器，通常是上次非正常关机时系统代理开关没来得及自动复原。按下 `Win+I` 打开系统设置 -> 网络和 Internet -> 代理，将「使用代理服务器」手动拨回关闭即可一秒恢复国内网络。"
+            ]
+          },
+          {
+            "heading": "防范与企业 SSL VPN 及国内加速器冲突",
+            "paragraphs": [
+              "当电脑上同时运行医院/高校/企业专用 VPN 或者某些网游加速软件时，多张虚拟网卡会争夺默认路由优先级。建议在连接企业内网期间暂时关闭代理软件的 TUN 接管开关，避免出现内外网流量互斥打架。"
+            ]
+          }
+        ]
+      }
+    ],
+    "closing": "玩转 Windows 客户端的核心，在于分清浏览器系统代理与底层 TUN 虚拟网卡的能力边界，并按需把服务模式、WSL2 镜像网络和命令行环境变量理顺。选好官方开源维护版软件、养成退出清理好习惯，Windows 就能成为一台极稳的跨区工作站。",
+    "internalLinks": [
+      { "label": "查看 Windows 配置实操完整十步教程", "url": "/clients/windows/" },
+      { "label": "阅读 AI 编程工具网络连通实战", "url": "/articles/ai-coding-tools-network-setup-guide/" },
+      { "label": "排查分流规则与 DNS 泄漏", "url": "/benchmarks/split-routing-and-dns-leak-defense/" }
+    ],
+    "faqs": [
+      {
+        "q": "Windows 上开启 TUN 模式和只开“系统代理”究竟有什么区别，耗电或占网速吗？",
+        "a": "区别在于流量接管层级。“系统代理”仅修改注册表告知浏览器将 HTTP/SOCKS 请求发给本地端口，大量命令行终端、开发工具、桌面游戏及后台组件会直接绕开它；而“TUN 模式”创建虚拟网卡在操作系统 IP 路由层拦截所有应用请求，无需为单个软件单独填代理参数。在现代 Windows 电脑上，使用 mihomo mixed 栈运行 TUN 模式的 CPU 与内存开销极微弱，也不会无端拉低网速，反而能避免漏接管造成的超时卡顿；遇内网 VPN 共存时临时关闭 TUN 即可。"
+      },
+      {
+        "q": "为什么 Windows 安全中心（Defender）有时会对开源客户端内核发出误报？",
+        "a": "由于部分开源代理核心需要创建虚拟网络适配器、修改系统代理注册表以及进行加密隧道转发，容易触发安全软件的启发式行为告警。面对这种情况，第一步必须严格核实你的安装包确实下载自 GitHub 官方仓库且 SHA256 校验完全一致（切勿放行来源不明的第三方破解站文件）；在确认原版安全的前提下，可在 Windows 安全中心将其安装目录添加至排除项并恢复核心进程即可，切记不要盲目关闭整台电脑的系统实时安全防护核心功能。"
+      },
+      {
+        "q": "Windows 11 下的 WSL2 终端总是连不上 GitHub 或 pip 源超时怎么办？",
+        "a": "早期 WSL2 采用 NAT 虚拟网桥模式，子系统内部访问 `127.0.0.1` 指向子系统本身而非宿主机，导致代理失效。推荐两种最干净的解法：若你的 Windows 11 已更新至 22H2 以上版本，在 Windows 用户目录创建或编辑 `.wslconfig` 写入 `networkingMode=mirrored` 与 `autoProxy=true` 并重启 WSL，子系统即可直接共享本地端口；或者在代理软件打开「允许局域网连接」与 TUN 模式，在 WSL 中直接走宿主机网关出口。"
+      }
+    ]
+  },
+  {
+    "id": "JX-17",
+    "slug": "macos-apple-silicon-client-tuning",
+    "url": "/benchmarks/macos-apple-silicon-client-tuning/",
+    "category": "macOS教程",
+    "topicTags": ["macOS教程", "全平台客户端教程", "稳定机场"],
+    "title": "macOS端代理软件选型与稳态优化：Apple Silicon原生性能、休眠重连与开发终端联动",
+    "description": "面向 Mac 用户的 Apple Silicon 原生客户端选型指南，涵盖系统安全放行、Network Extension 授权、合盖休眠断流自愈及 zsh 终端一键代理别名。",
+    "updatedAt": "2026-12-18",
+    "opening": "MacBook 凭借优秀的续航和流畅 Unix 终端体验成了大量研发与设计从业者的主力机，但合盖即走、开盖即用的移动工作流也经常撞上一个经典痛点：每次从咖啡厅合盖回家打开电脑，浏览器和终端仿佛失忆一样集体卡死无网，非得手工重开一遍代理软件才行。要想让 macOS 代理真正做到像系统原生组件一样丝滑无感，选对 ARM64 原生软件与调好唤醒权限缺一不可。",
+    "sections": [
+      {
+        "pillar": "背景与基础概念",
+        "h2": "一、Apple Silicon 生态软件分化与网络扩展权限机制",
+        "paragraphs": [
+          "针对搭载 M1 至 M4 系列芯片的 Apple Silicon Mac，选择代理软件时第一条铁律就是尽量避开依赖 Rosetta 2 转译运行的老旧 x86_64 架构程序，优先选择提供原生 `arm64` 或 Universal 通用二进制的活跃客户端。在开源免费阵营里，Clash Verge Rev 与 Mihomo Party 对新内核（兼容全部 23 家品牌的 VLESS 协议）及苹果芯片原生性能适配十分成熟；而在付费商业软件里，Stash 与 Surge 则提供了极其深度贴合 macOS 原生界面风格与苹果网络扩展 API 的体验。",
+          "与 Windows 不同，macOS 对系统底层网络修改实施了极其严格的沙盒与权限管控。无论开源软件开启增强模式（TUN），还是商业软件挂载系统扩展（System Extension），都需要经过用户的密码鉴权及系统设置中的明确放行。"
+        ],
+        "h3s": [
+          {
+            "heading": "开源方案与商业原生客户端的理性取舍",
+            "paragraphs": [
+              "对于追求零成本与跨平台配置同步的用户，Clash Verge Rev 已经能满足绝大部分规则分流、终端接管和 TUN 需求；如果预算充足且看重与 iOS/iPadOS iCloud 规则同步、脚本重写及更低后台待机功耗，一次性买断或订阅原生苹果生态软件也是省心选项。"
+            ]
+          },
+          {
+            "heading": "macOS 代理与本地开发终端的隐形隔墙",
+            "paragraphs": [
+              "打开浏览器能畅游外网，在 Mac 默认 Terminal 或 iTerm2 里执行 `brew install`、`git clone` 或 `curl` 却依旧连接超时，这是因为 macOS 图形化系统代理默认不会自动注入 Unix Shell 环境变量，除非启用增强模式或显式配置终端导出变量。"
+            ]
+          }
+        ]
+      },
+      {
+        "pillar": "判断方法及操作步骤",
+        "h2": "二、首次安装放行、增强模式授权与终端快捷键联动",
+        "paragraphs": [
+          "第一次在 Mac 上配置新版开源客户端，顺利绕开系统门禁弹窗和终端不通障壁只需按以下两步规范操作。"
+        ],
+        "h3s": [
+          {
+            "heading": "解决“已损坏无法打开”与 Network Extension 授权",
+            "paragraphs": [
+              "由于部分 GitHub 开源桌面工具尚未购买苹果每年付费的开发者公证签名，拖动进应用程序文件夹双击时可能弹出警告。首先先点击一次提示框的取消，接着打开「系统设置 -> 隐私与安全性」向下滚动点击「仍要打开」；如果新版系统拦截极严，可在核实下载包 SHA256 校验正确后于终端移除隔离属性。启动软件后首次打开 TUN 增强模式时，按弹窗指引在隐私与安全页允许其后台网络扩展加载即可。"
+            ]
+          },
+          {
+            "heading": "在 ~/.zshrc 中添加一键开关终端代理别名",
+            "paragraphs": [
+              "即便日常不想长期挂着全系统 TUN 模式，也可以在用户主目录 `~/.zshrc` 中加入极简函数或别名（例如 `alias proxyon='export https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:7897 all_proxy=socks5://127.0.0.1:7897'` 与 `proxyoff` 取消导出）。每次终端需要拉取境外开源包时敲入两个字母即可瞬间打通，用完即关，丝毫不影响国内镜像高速下载。"
+            ]
+          }
+        ]
+      },
+      {
+        "pillar": "适用场景、常见误区与注意事项",
+        "h2": "三、合盖休眠唤醒假死修复与多网卡切换注意事项",
+        "paragraphs": [
+          "MacBook 经常在公司 Wi-Fi、手机个人热点与家庭千兆路由之间反复无缝切换。一旦网络接口切换过快，部分老版本代理核心未能及时销毁旧的 UDP/TCP 套接字或系统 DNS 缓存未刷，就会在唤醒后出现十来秒甚至持续的无网假死。"
+        ],
+        "h3s": [
+          {
+            "heading": "开启核心自动重载与刷新 mDNSResponder 缓存",
+            "paragraphs": [
+              "优选支持检测本地网络变更自动刷新连接（Network Changed Auto-Reload）的客户端版本，并在发生唤醒断网时利用工具内置的一键关闭旧连接功能或重启核心；若依然无法解析新域名，在终端执行刷新 Mac 系统 DNS 缓存指令配合重新开关一次系统代理即可恢复。"
+            ]
+          },
+          {
+            "heading": "留意苹果私有中继与系统内置防火墙的叠加影响",
+            "paragraphs": [
+              "若用户订阅了 iCloud+ 并开启了「iCloud 专用代理（Private Relay）」，在同时使用第三方机场代理软件时可能会引发部分系统服务路由冲突或提示兼容异常，建议在使用本地代理分流工具期间保持一致的出站规则配置。"
+            ]
+          }
+        ]
+      }
+    ],
+    "closing": "用好 macOS 代理软件，胜在选对原生 ARM64 架构、妥善处理首次安全放行与扩展授权，再把休眠重连和 zsh 终端一键代理别名配进日常工作流。从此合盖带走、开盖编码，跨网环境几乎隐于无形。",
+    "internalLinks": [
+      { "label": "查看 macOS 配置实操十步完整指南", "url": "/clients/macos/" },
+      { "label": "浏览主流 AI 开发工具导航", "url": "/ai-directory/" },
+      { "label": "阅读 VLESS 协议客户端兼容要求", "url": "/benchmarks/vless-reality-deployment-audit/" }
+    ],
+    "faqs": [
+      {
+        "q": "从 GitHub 下载的开源 Mac 客户端双击提示“无法打开”或“已损坏，建议移至废纸篓”怎么办？",
+        "a": "这是 macOS Gatekeeper 门禁针对未支付苹果官方公证年费的开源软件触发的默认保护拦截，并不一定说明安装包真的受损。正确核验与放行流程为：第一步，回 GitHub Releases 原页面核对下载文件的校验码与架构（M 系列芯片应下 `aarch64` 或 `arm64`，Intel 芯片下 `x64`）；第二步，打开系统设置 -> 隐私与安全性页面查看底部是否有「仍要打开」按钮；若仍被拦截，可在确认来源绝对可信后打开终端利用 `xattr -cr /Applications/对应软件.app` 移除下载隔离标记即可正常启动。"
+      },
+      {
+        "q": "MacBook 合盖休眠再打开后，Safari 能打开网页但部分软件或网络经常卡顿半分钟怎么办？",
+        "a": "这大多是因为休眠期间原 Wi-Fi 的网关租约或代理长连接早已失效，而唤醒瞬间客户端尚未清理过期套接字或本地 DNS 缓存还锁着旧状态。改善方法如下：一、将客户端和内置 mihomo/sing-box 内核更新至最新版本，开启“休眠恢复/网络变更时断开旧连接”特性；二、检查 Mac DNS 设置中是否手动残留了不响应的局域网网关地址；三、遇突发无响应时点一下软件菜单栏的“断开现有连接”或开关一次系统代理即可立刻重建通道。"
+      },
+      {
+        "q": "为什么 Mac 浏览器访问谷歌和 ChatGPT 都很顺畅，在终端里执行 brew 或 git clone 却一直卡住？",
+        "a": "因为 macOS 的图形系统代理开关默认主要通知 Safari、Chrome 等桌面应用层程序，而 Terminal、iTerm2 里的 Homebrew、Git、Curl 和 npm 等命令行进程默认直接发起直连请求，不会自动读取图形界面的代理开关。解决方法有两种：要么在代理软件中启用「增强模式 / TUN 模式」从底层虚拟网卡接管全部系统进程；要么更轻量地直接在 `~/.zshrc` 里设置 `proxyon` 别名临时导出 `http_proxy` 与 `https_proxy` 环境变量指向本地代理端口。"
+      }
+    ]
+  },
+  {
+    "id": "JX-18",
+    "slug": "linux-cli-and-transparent-proxy",
+    "url": "/benchmarks/linux-cli-and-transparent-proxy/",
+    "category": "Linux教程",
+    "topicTags": ["Linux教程", "全平台客户端教程", "机场技术研究"],
+    "title": "Linux桌面与服务器代理部署指南：sing-box配置、systemd守护与局域网透明转发",
+    "description": "面向 Ubuntu/Debian/Arch 桌面与无头终端用户的部署实务，讲解原生内核安装、systemd 守护、apt/docker 单独代理及安全透明转发防环回。",
+    "updatedAt": "2026-12-18",
+    "opening": "在 Linux 世界里谈代理，不能只局限于桌面图标点一点。除了 Ubuntu、Fedora 或 Arch 桌面开发机之外，更多极客用户面临的是没有显示器的纯命令行终端、本地实验工作站乃至家庭局域网旁路网关场景。一旦离开图形界面，如何让核心进程开机自启、报错可查、包管理器与 Docker 守护进程乖乖听话走代理，才是真正检验工程基本功的地方。",
+    "sections": [
+      {
+        "pillar": "背景与基础概念",
+        "h2": "一、Linux 桌面 GUI 与无头 CLI 核心的分层选型",
+        "paragraphs": [
+          "对于安装了 GNOME 或 KDE 桌面环境的 Linux 日常开发机，完全可以直接复用跨平台的 Clash Verge Rev（提供 `.deb`、`.rpm` 与 AppImage 打包）或 FlClash，享受与 Windows、macOS 一致的可视化订阅管理体验，轻松适配建档名录全员使用的 VLESS 协议。",
+          "但如果你面对的是纯终端 SSH 管理的编译机、测试虚拟机或轻量网关主机，图形界面反而成了多余开销。此时应当直接部署官方编译好的 `mihomo` 或 `sing-box` 单文件二进制核心。两者均支持极为精简的配置文件管理、完整兼容现代 TLS 与 VLESS/Reality 特性，并且能够以极低的常驻内存稳定运行数月不重启。"
+        ],
+        "h3s": [
+          {
+            "heading": "核心二进制运行权限与 `/dev/net/tun` 内核依赖",
+            "paragraphs": [
+              "在普通 HTTP/SOCKS5 本地监听模式下，代理核心只需要普通用户权限即可运行，安全隔离极佳；一旦需要启用全局 TUN 虚拟网卡接管，系统内核必须具备 `/dev/net/tun` 模块支持，同时建议使用 `setcap cap_net_admin,cap_net_bind_service=+ep` 赋予精确网络能力，而非直接盲目用 root 账户跑全部业务。"
+            ]
+          },
+          {
+            "heading": "apt、curl 与 dockerd 各自读取不同的代理路径",
+            "paragraphs": [
+              "Linux 中很多组件自带独立权限边界。你在当前 shell 终端导出的 `https_proxy` 对 `curl` 和 `git` 立竿见影，但执行 `sudo apt update` 时环境变量默认会被 `sudo` 剥离，而后台运行的 `dockerd` 服务根本不会读取任何交互式终端变量。"
+            ]
+          }
+        ]
+      },
+      {
+        "pillar": "判断方法及操作步骤",
+        "h2": "二、systemd 服务守护与包管理器/Docker 代理规范配置",
+        "paragraphs": [
+          "告别临时在终端挂着 `nohup` 或 `screen` 跑代理的脆弱做法，用标准 `systemd` 单元托管核心进程并分别理顺子系统代理路径，维护难度瞬间下降一个量级。"
+        ],
+        "h3s": [
+          {
+            "heading": "编写稳健的 systemd unit 与 journalctl 实时排障",
+            "paragraphs": [
+              "将下载校验后的二进制核心放入 `/usr/local/bin/`，配置放入 `/etc/sing-box/` 或 `/etc/mihomo/`，随后创建 `/etc/systemd/system/proxy-core.service` 写入 `Restart=on-failure` 与能力限制参数。启用服务后即可随时通过 `systemctl status` 检查健康度，遇到某条 VLESS 节点握手失败时，执行 `journalctl -u proxy-core -f` 就能实时看到精准的报错原因与目标地址。"
+            ]
+          },
+          {
+            "heading": "为 apt 与 dockerd 单独写入 Drop-in 代理配置",
+            "paragraphs": [
+              "需要让系统包管理器稳定拉取海外软件源时，在 `/etc/apt/apt.conf.d/90proxy` 中指定本地代理地址；而针对需要拉取官方海外镜像的 Docker 守护进程，则在 `/etc/systemd/system/docker.service.d/http-proxy.conf` 中配置 `[Service]` 段落的 `Environment=\"HTTPS_PROXY=http://127.0.0.1:7890\"` 并附带 `NO_PROXY=localhost,127.0.0.1`，重载守护进程重启 Docker 即生效。"
+            ]
+          }
+        ]
+      },
+      {
+        "pillar": "适用场景、常见误区与注意事项",
+        "h2": "三、Linux 透明代理防环回与多用户环境安全注意",
+        "paragraphs": [
+          "部分进阶用户喜欢把旧款迷你主机或树莓派刷成 Linux 局域网旁路由网关，通过 nftables / iptables 的 TPROXY 或 TUN 接管全屋设备流量。这类透明网关方案一旦配置疏漏，极易引发网关主机自身流量反复撞进代理端口的死循环风暴。"
+        ],
+        "h3s": [
+          {
+            "heading": "透明转发必须严格配置路由标记（fwmark）防死循环",
+            "paragraphs": [
+              "当代理进程自己向外发出连接海外入口服务器的加密数据包时，如果也被透明转发规则重新抓回本地代理端口，CPU 瞬间就会飙满且网络全断。务必在内核配置文件中配置正确的 `routing-mark`（或借助 sing-box 原生 `auto_route`），并在防火墙规则里显式放行带有该标记的出站包。"
+            ]
+          },
+          {
+            "heading": "仅面向可信内网开放局域网监听端口",
+            "paragraphs": [
+              "若需要将测试机上的本地代理端口临时共享给同局域网其他手机或电脑使用（开启 `allow-lan`），务必配合宿主机防火墙 `ufw` 或 `nftables` 严格限制仅允许私有网段（如 `192.168.0.0/16`）入站，绝对不可将无认证的开放 HTTP/SOCKS 端口直接暴露在公网 IP 上。"
+            ]
+          }
+        ]
+      }
+    ],
+    "closing": "Linux 下的代理部署并不复杂，核心在于摆脱零散命令行临时启动习惯，转而采用规范的 systemd 服务托管、精确区分终端与 Docker 代理作用域，并在涉足透明转发时把好路由标记与内网防火墙安全关。",
+    "internalLinks": [
+      { "label": "进入 Linux 配置实操十步完整页", "url": "/clients/linux/" },
+      { "label": "阅读 VLESS 协议内核兼容性核查", "url": "/benchmarks/vless-reality-deployment-audit/" },
+      { "label": "学习 DNS 分流与防泄漏实操", "url": "/benchmarks/split-routing-and-dns-leak-defense/" }
+    ],
+    "faqs": [
+      {
+        "q": "在 Linux 终端已经 export 了 http_proxy，为什么执行 docker pull 还是直接连接超时？",
+        "a": "这是因为 Docker 客户端命令仅负责向后台常驻的 `dockerd` 守护进程发送指令，真正去远端仓库拉取镜像层的是后台的 `dockerd` 系统服务，而 systemd 启动的系统服务完全不会继承你当前登录用户终端里的 shell 环境变量。正确做法是在 `/etc/systemd/system/docker.service.d/` 目录下新建 `http-proxy.conf`，配置好 `HTTP_PROXY`、`HTTPS_PROXY` 和 `NO_PROXY` 后执行 `systemctl daemon-reload` 并重启 docker 服务即可。"
+      },
+      {
+        "q": "Linux 服务器启动带有 TUN 模式的 sing-box 或 mihomo 时报错权限不足怎么办？",
+        "a": "Linux 内核默认禁止普通非特权进程创建和操控虚拟网卡设备并修改系统全局路由表。首先请运行 `ls -l /dev/net/tun` 确认系统内核已开启 TUN 设备支持（部分极简容器或低配虚拟机可能未挂载）；其次，如果你不想直接以 root 身份启动整个代理程序，可以使用 `sudo setcap cap_net_admin,cap_net_bind_service=+ep /usr/local/bin/对应程序` 单独赋予该二进制文件网络管理能力，或者在 systemd service 文件中通过 `AmbientCapabilities=CAP_NET_ADMIN` 精确授权。"
+      },
+      {
+        "q": "Linux 无头服务器没有图形界面，机场给的订阅链接该怎么自动定时同步更新？",
+        "a": "如果机场支持原生输出 clash yaml 或 sing-box json 格式订阅，你可以编写一个简短的 shell 脚本配合 `curl -fsSL -A \"clash.meta\"` 定时拉取配置文件到指定临时目录，先运行内核自带的 `-t` 配置语法校验命令确认无误后再原子替换正式配置并调用 `systemctl reload/restart`；最后挂入 `crontab` 或 `systemd timer` 每周自动执行一次。切记先校验再替换，防止拉取到错误页面导致服务重启失败断网。"
+      }
+    ]
+  },
+  {
+    "id": "JX-19",
+    "slug": "ios-ipados-client-and-rule-optimization",
+    "url": "/benchmarks/ios-ipados-client-and-rule-optimization/",
+    "category": "iOS与iPadOS教程",
+    "topicTags": ["iOS教程", "iPadOS教程", "全平台客户端教程"],
+    "title": "iOS与iPadOS客户端选购及省电配置：Shadowrocket、Stash与Loon的规则精简实务",
+    "description": "全面比较苹果移动与平板端热门客户端差异，拆解外区账号下载注意项、iOS Network Extension 50MB 内存红线规则瘦身法及 iPadOS 多任务与热点边界。",
+    "updatedAt": "2026-12-18",
+    "opening": "拿到新 iPhone 或 iPad 的第一件事，很多人就是照着教程去找“小火箭”。可软件买下来导入订阅后，不少苹果用户很快就遭遇了两个诡异现象：一是挂着挂着状态栏右上角的 VPN 图标突然悄无声息消失、网页瞬间断开；二是如果开着手机热点共享给旁边的笔记本电脑，电脑居然完全蹭不到代理网络。要想让苹果移动端跑得既省电又坚如磐石，必须摸透 iOS 系统的两道硬性限制。",
+    "sections": [
+      {
+        "pillar": "背景与基础概念",
+        "h2": "一、苹果生态四大主流付费客户端定位与获取提醒",
+        "paragraphs": [
+          "受限于中国大陆区 App Store 的下架政策，iOS 与 iPadOS 端所有正版高质量网络工具均需使用海外地区 Apple ID（如美区、港区、台区）在官方 App Store 购买下载。切记通过官方渠道自行注册与购入，绝对不要在手机主 iCloud 登录来源不明的共享账号，以免遭遇恶意远程锁机风险。",
+          "在软件选型上，目前主流工具均已全面升级支持 VLESS 与 Reality 新协议：Shadowrocket（俗称小火箭）售价最低、单买即可、协议支持极全且日常十分轻便；Stash 直接兼容桌面 Clash/mihomo 配置格式并支持苹果全端同步，适合希望手机与 Mac/Windows 共用同一份规则思路的用户；Loon 与 Quantumult X 则在界面细节、去广告脚本拓展与本地网络调试能力上深受高阶玩家喜爱。"
+        ],
+        "h3s": [
+          {
+            "heading": "iOS Network Extension 严格的 50MB 内存上限红线",
+            "paragraphs": [
+              "这是苹果移动操作系统的底层铁律：任何第三方 VPN 类网络扩展进程在后台常驻运行时的可用内存上限被死死卡在大约 50MB 左右。一旦某条规则集过于臃肿、图片日志缓存过大或并发连接暴涨导致内存触顶，iOS 系统就会毫不留情地直接杀掉该后台扩展进程，表现就是用户突然断网。"
+            ]
+          },
+          {
+            "heading": "iPhone 与 iPad 通用购买（Universal Purchase）协同优势",
+            "paragraphs": [
+              "Shadowrocket、Stash 等主流工具大多支持苹果生态通用购买或配套授权。只要在 iPad 登录同一购买用的外区 App Store ID（注意仅在 App Store 切换商店，无需退出系统设置主体的个人 iCloud 同步账号），即可同步下载安装，省去重复购买开销。"
+            ]
+          }
+        ]
+      },
+      {
+        "pillar": "判断方法及操作步骤",
+        "h2": "二、突破 50MB 内存瓶颈的规则瘦身与省电三步实操",
+        "paragraphs": [
+          "决定手机端掉线率与后台续航耗电量的，九成以上不在机场节点本身，而在于客户端加载的规则规模和连通保活策略。按下面三步精简配置，续航与稳态都会立竿见影地好转。"
+        ],
+        "h3s": [
+          {
+            "heading": "淘汰百万级混合规则集，保留精简核心分流",
+            "paragraphs": [
+              "立即清理配置里那些动辄包含十万条以上的全网去广告列表或老旧冗余域名文件，转而采用机场原生推荐的轻量规则集，或仅保留「海外主流代理域名 + 中国大陆 IP/域名直连（GeoSite/GeoIP CN）+ 个人刚需 AI 专用组」。规则条目从十万压降到数千级别后，扩展内存立刻回归十几 MB 安全水位。"
+            ]
+          },
+          {
+            "heading": "启用按需连接与特定 Wi-Fi SSID 直连自动化",
+            "paragraphs": [
+              "在客户端设置中开启「按需连接（On Demand）」让切网后快速自动接管；若家里的主路由器本身已经配置好了稳定透明代理网关，还可以在客户端内将家中无线网络名称（SSID）加入按需直连规则，进家门自动休眠直连、出门切蜂窝网络秒连，极大降低手机全天发热与耗电。"
+            ]
+          }
+        ]
+      },
+      {
+        "pillar": "适用场景、常见误区与注意事项",
+        "h2": "三、iPadOS 多任务分屏及个人热点共享边界说明",
+        "paragraphs": [
+          "相比手机碎片化使用，iPadOS 经常承担着长时横屏观看 4K 流媒体、配合外接键盘进行网页 AI 写作与分屏阅读文献的重任，同时许多商务人士习惯在高铁上直接把 iPhone 或插卡版 iPad 的个人热点开给笔记本使用。"
+        ],
+        "h3s": [
+          {
+            "heading": "认清个人热点默认不分享本机 VPN 代理的系统边界",
+            "paragraphs": [
+              "必须明确一个苹果官方机制：当你把开启了 Shadowrocket 或 Stash 的 iPhone/iPad 打开个人热点给旁边的电脑或另一台平板连接时，下游设备收到的只是手机蜂窝网络原始流量，完全不会走手机端正在运行的代理通道！因此热点下的笔记本电脑仍需在自己本地独立启动对应桌面客户端。"
+            ]
+          },
+          {
+            "heading": "谨慎开启过度激进的全局 HTTPS 解密（MitM）",
+            "paragraphs": [
+              "部分高阶工具支持本地安装描述文件证书以进行 HTTPS 脚本重写去广告，但开启全量 MitM 不仅大幅推高 CPU 占用与耗电量，还可能触发银行、金融类 App 的证书固定（SSL Pinning）保护导致闪退报错。日常使用建议保持默认仅做域名/IP 规则分流即可。"
+            ]
+          }
+        ]
+      }
+    ],
+    "closing": "把苹果 iOS 与 iPadOS 端的代理调教到极致省心，核心在于两点：正版外区商店获取主流兼容软件，以及牢记 50MB 后台扩展红线果断给规则集做减法。既不盲目追求大而全的巨型规则库，也不误判个人热点转发限制，移动与平板体验就会像原生功能一样可靠。",
+    "internalLinks": [
+      { "label": "查看 iOS 客户端实操十步完整指南", "url": "/clients/ios/" },
+      { "label": "查看 iPadOS 客户端实操十步完整指南", "url": "/clients/ipados/" },
+      { "label": "对比 Android 端分应用与后台保活设置", "url": "/benchmarks/android-per-app-routing-and-keepalive/" }
+    ],
+    "faqs": [
+      {
+        "q": "为什么 iPhone 用着用着顶部状态栏的 VPN 图标突然消失，重启软件才恢复？",
+        "a": "绝大多数情况都是触碰了 iOS 系统对 VPN 扩展进程的硬性内存天花板（约 50MB）。一旦客户端加载了几十万条第三方去广告或全域名列表、或者开启了庞大的日志记录与 HTTPS 脚本抓包，系统会在后台检测到内存超标并强制销毁 Network Extension。解决步骤是打开客户端配置，删除不必要的巨型去广告或全量分流规则集、清空大体积本地缓存并关闭不必要的高级脚本功能，同时升级至新版软件，通常就能彻底根治闪退。"
+      },
+      {
+        "q": "下载美区/港区小火箭等客户端时，直接把手机主系统的 iCloud 账号退出换号登录有风险吗？",
+        "a": "有较大不便与潜在混淆风险。正确的安全操作绝对不是退出「系统设置顶部的个人主 Apple ID（iCloud）」，而应该打开蓝色图标的「App Store」应用本身，点击右上角个人头像滑到最底部退出商店登录，再登录仅用于下载软件的自持外区 Apple ID；下载安装完毕后立刻在 App Store 切回自己常用的国内 Apple ID 即可，既不影响个人照片与备忘录同步，也完全隔离安全边界，切勿购买或登录来历不明的共享号防远程锁机。"
+      },
+      {
+        "q": "外出开 iPhone 个人热点给 MacBook 或 Windows 电脑用，电脑上还要开代理软件吗？",
+        "a": "需要！根据 iOS 与 iPadOS 的网络栈设计，手机开启个人热点共享网络时，移动热点模块直接桥接底层蜂窝数据接口，并不会把连接入热点的下游设备流量导进手机里第三方 VPN 扩展隧道中。因此即便你的 iPhone 自己挂着梯子能打开海外网站，连上它热点的电脑如果不自己运行 Clash Verge Rev 或 v2rayN，依然无法访问外网；同时开启热点时请确保机场套餐并发设备上限允许双端同时在线，以免触发超限断流或封号告警。"
+      }
+    ]
+  },
+  {
+    "id": "JX-20",
+    "slug": "android-per-app-routing-and-keepalive",
+    "url": "/benchmarks/android-per-app-routing-and-keepalive/",
+    "category": "Android教程",
+    "topicTags": ["Android教程", "全平台客户端教程", "好用梯子推荐"],
+    "title": "Android手机代理深度配置攻略：分应用代理、电池白名单与鸿蒙/国产ROM防杀后台指南",
+    "description": "针对安卓与国产定制系统痛点，详解 Clash Meta for Android 与 v2rayNG 分应用绕过设置、系统私人 DNS 冲突解除及全面后台保活清单。",
+    "updatedAt": "2026-12-18",
+    "opening": "安卓平台虽不像苹果那样需要切换外区商店，可到了国内主流定制系统（小米澎湃、华为鸿蒙、OPPO ColorOS、vivo OriginOS）手里，代理软件却往往面对一道更难缠的坎：系统为了延长续航，锁屏不出十分钟就把后台正在运行的 VPN 服务悄悄清理干净；另一边，某些国内银行和政务 App 一检测到手机挂着全局 VPN 就弹窗拒绝打开。用好分应用代理与系统后台白名单，安卓手机才能既不断线又不耽误日常扫码支付。",
+    "sections": [
+      {
+        "pillar": "背景与基础概念",
+        "h2": "一、Android 主流开源客户端选型与国产 ROM 后台机制",
+        "paragraphs": [
+          "针对建档名录全线支持的 VLESS 协议与现代规则分流，目前安卓手机端最值得信赖的开源选择主要集中在三款：Clash Meta for Android（简称 CMFA）完美支持 Clash/Mihomo 配置文件、分应用路由、Fake-IP 分流及最新传输特征；v2rayNG（更新至新版集成 Xray 核心）以极低的内存占用和直观的节点单选方式著称，极少出现多余消耗；FlClash 则是兼顾桌面统一操作体验的新锐跨平台方案。",
+          "和桌面系统按 IP 与域名分流不同，安卓系统原生提供了一项极为好用的系统级特性——「分应用代理（Access Control / Per-App Proxy）」。它允许用户直接指定手机上安装的哪些具体 App 流量完全不经过 VPN 虚拟网卡，从源头上把微信、支付宝、手机银行、高德地图和国内视频软件彻底留在本地网络中。"
+        ],
+        "h3s": [
+          {
+            "heading": "分应用绕过模式比纯规则分流更契合国内金融 App",
+            "paragraphs": [
+              "部分国内手机银行或高安全级别政务应用会直接检测 Android 系统是否处于活跃 VPN 状态，或者在启动时通过多种底层接口查询自身路由。将这些应用直接加入代理客户端的「绕过/黑名单列表」后，该应用彻底与虚拟网卡绝缘，既不会误消耗机场流量，也大幅降低风控拦截报错概率。"
+            ]
+          },
+          {
+            "heading": "Android 系统设置中的“私人 DNS”为何常与代理打架",
+            "paragraphs": [
+              "Android 9 以上系统在连接设置里自带了基于 DoT 的「私人 DNS」选项。如果用户既手动在系统里填了某个第三方加密 DNS，又在代理软件内启用了 Fake-IP 模式，两者会抢夺域名解析权，从而导致国内网站解析慢或海外流媒体解锁规则失效。"
+            ]
+          }
+        ]
+      },
+      {
+        "pillar": "判断方法及操作步骤",
+        "h2": "二、分应用绕过、私人 DNS 协调与三步防杀后台设置",
+        "paragraphs": [
+          "新机入手装好客户端后，花三分钟依次落实以下三步配置，可以彻底告别锁屏断网和国内软件转圈的烦心事。"
+        ],
+        "h3s": [
+          {
+            "heading": "配置分应用黑名单绕过国内高频应用与银行 App",
+            "paragraphs": [
+              "打开 Clash Meta for Android 进入「设置 -> 网络 -> 访问控制模式」，选择「仅允许不在列表中的已选择应用（绕过模式/黑名单）」，随后在应用列表中勾选微信、支付宝、各大手机银行、美团、淘宝及国内长短影音客户端。如果是使用 v2rayNG，同样可以在「设置 -> 分应用代理 -> 绕过应用」中完成等效配置，修改后重连一次立即生效。"
+            ]
+          },
+          {
+            "heading": "落实电池无限制、自启动与多任务卡片锁定",
+            "paragraphs": [
+              "第一步，长按手机桌面代理软件图标进入「应用信息 -> 省电策略/电池用量」，改为「无限制」或「允许后台高耗电」；第二步，在权限管理中打开「允许自启动」与「允许关联启动」；第三步，打开手机多任务最近任务切换视图，下拉或点击代理软件卡片右上角菜单选择「锁定」，防止系统一键清理内存时顺手把它干掉。最后回到系统网络设置，将「私人 DNS」设为「关闭」或「自动」。"
+            ]
+          }
+        ]
+      },
+      {
+        "pillar": "适用场景、常见误区与注意事项",
+        "h2": "三、鸿蒙与国产系统省电模式边界及安全下载提示",
+        "paragraphs": [
+          "哪怕已经加了全部白名单，当手机电量跌破百分之二十触发系统级「超级省电」或夜间极致睡眠优化时，部分厂商 ROM 依然会强制冻结后台非系统网络活动，此时唤醒手机后手工检查顶部钥匙图标是否存在即可。"
+        ],
+        "h3s": [
+          {
+            "heading": "切勿误点系统设置里互斥的“始终开启 VPN”异常组合",
+            "paragraphs": [
+              "在 Android 原生 VPN 设置里有两个进阶选项：「始终开启的 VPN」与「阻断未使用 VPN 的连接」。如果轻易勾选了“阻断未使用 VPN 的连接”，一旦你前面设置了分应用绕过国内 App、或者代理服务意外掉线，全机网络都会被直接掐断，平时普通用户保持关闭即可。"
+            ]
+          },
+          {
+            "heading": "从开源仓库核验 APK 签名，远离第三方打包分发站",
+            "paragraphs": [
+              "安卓 `.apk` 安装包在网盘与非官方中文站点极易被植入广告甚至木马代码。下载 CMFA、v2rayNG 或 FlClash 时务必认准其 GitHub Releases 官方仓库，按处理器架构（现代主流安卓手机几乎全为 `arm64-v8a`）下载原版签名安装包。"
+            ]
+          }
+        ]
+      }
+    ],
+    "closing": "安卓手机配置代理的精髓，在于用分应用绕过替国内生态应用彻底松绑，用电池无限制加任务锁守住系统后台存活权，再用关闭冲突私人 DNS 确保代理规则精准命中。三管齐下，无论是旗舰机还是中端备用机都能做到整天稳稳在线。",
+    "internalLinks": [
+      { "label": "查看 Android 配置实操十步完整页", "url": "/clients/android/" },
+      { "label": "查看 iOS / iPadOS 客户端教程对比", "url": "/benchmarks/ios-ipados-client-and-rule-optimization/" },
+      { "label": "排查分流规则与 DNS 泄漏", "url": "/benchmarks/split-routing-and-dns-leak-defense/" }
+    ],
+    "faqs": [
+      {
+        "q": "安卓手机每次锁屏过一会儿代理就自动断开，后台保活到底要调哪些设置？",
+        "a": "国产安卓定制系统（小米、华为/荣耀、OPPO、vivo）的后台内存回收非常激进，单纯靠代理软件自己发一个常驻通知往往不够，必须同步完成四步系统授权：一、进入系统「应用详情 -> 省电策略/电池管理」，将其改为「无限制」或手动管理允许后台活动/高耗电；二、开启「允许自启动」；三、在最近使用的多任务后台界面把该代理软件卡片下拉加锁；四、尽量避开系统睡眠极致省电模式或关闭夜间自动清理网络后台开关。全部勾选后常驻率可大幅提高。"
+      },
+      {
+        "q": "把国内微信、淘宝和手机银行加入“分应用绕过名单”后，这些 App 还会走机场或扣套餐流量吗？",
+        "a": "完全不会。Android 系统提供的分应用代理属于操作系统网络栈底层机制，一旦某个 App 被列入绕过（黑名单）列表，系统在建立该应用套接字时就会直接将其导向手机本身的 Wi-Fi 或 4G/5G 物理网卡，数据流全程不经过代理客户端的虚拟 VPN 接口。这样既能让国内视频、扫码支付和网银 App 保持百分百原速不弹风控，也能省下大量无谓的套餐月流量，一举两得；配置时注意别误选成白名单模式或勾选阻断未走代理的常规连接。"
+      },
+      {
+        "q": "手机系统自带的“私人 DNS”填了公共 DoT 地址后，挂梯子反而打不开网页怎么回事？",
+        "a": "这是因为系统级私人 DNS（Private DNS）接管了全部非绕过应用的域名查询请求，并将 DNS 报文直接绕开客户端内部 Fake-IP 机制发往预设公共地址，很容易造成代理客户端看不见真实域名而无法命中分流规则，或者部分境外节点与第三方 DoT 产生路由冲突。使用 Clash Meta 或 v2rayNG 期间，最稳妥的做法是进入安卓「设置 -> 更多连接设置 -> 私人 DNS」，将其切换为「关闭」或「自动」，全部交由代理软件内置 DNS 模块统一管理。"
+      }
+    ]
+  }
+]
