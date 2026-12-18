@@ -292,6 +292,22 @@ async function runAudit() {
             errors.push(`Homepage missing ${reqType} JSON-LD`);
           }
         }
+        for (const badWord of ['TODO', 'TBD', 'Lorem', '阅读量', '浏览量', '占位文字']) {
+          if (html.includes(badWord)) {
+            errors.push(`Homepage contains forbidden placeholder/fake metric "${badWord}"`);
+          }
+        }
+        const railCards = html.match(/<section class="rail-card[^"]*"[\s\S]*?<\/section>/gi) || [];
+        if (railCards.length !== 11) {
+          errors.push(`Homepage expected 11 auxiliary rail cards (5 left + 6 right), got ${railCards.length}`);
+        } else {
+          for (const rc of railCards) {
+            const plain = rc.replace(/<[^>]+>/g, ' ').replace(/\s+/g, '').trim();
+            if (!rc.includes('href="') || plain.length < 20) {
+              errors.push(`Empty or linkless rail card detected on Homepage`);
+            }
+          }
+        }
       } else if (route.startsWith('/benchmarks/') || route.startsWith('/articles/')) {
         if (route !== '/articles/') {
           for (const reqType of ['Article', 'BreadcrumbList', 'FAQPage']) {

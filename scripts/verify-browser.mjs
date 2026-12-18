@@ -463,12 +463,13 @@ async function run() {
       errors.push(`Local file mode directory navigation/filter failed: ${JSON.stringify(fileModeDir)}`);
     }
 
-    // Homepage 5-width 3-column responsive layout & geometry checks
+    // Homepage 6-width 3-column responsive layout & live click-through checks
     const homeBreakpoints = [
-      { label: 'WideDesktop-1600', width: 1600, height: 900, mobile: false },
-      { label: 'Laptop-1280', width: 1280, height: 800, mobile: false },
-      { label: 'TabletLandscape-1024', width: 1024, height: 768, mobile: false },
-      { label: 'TabletPortrait-834', width: 834, height: 1194, mobile: false },
+      { label: 'WideDesktop-1920', width: 1920, height: 1080, mobile: false },
+      { label: 'Desktop-1440', width: 1440, height: 900, mobile: false },
+      { label: 'Laptop-1366', width: 1366, height: 768, mobile: false },
+      { label: 'Tablet-1024', width: 1024, height: 768, mobile: false },
+      { label: 'Tablet-768', width: 768, height: 1024, mobile: false },
       { label: 'Mobile-390', width: 390, height: 844, mobile: true }
     ];
     const homeMeasurements = [];
@@ -498,11 +499,17 @@ async function run() {
           const lr = left.getBoundingClientRect();
           const mr = main.getBoundingClientRect();
           const rr = right.getBoundingClientRect();
+          const brokenBtns = Array.from(document.querySelectorAll('.page-home .card .btn, .page-home .brand-card .btn')).filter((b) => {
+            const br = b.getBoundingClientRect();
+            const cr = b.closest('.card, .brand-card').getBoundingClientRect();
+            return br.width === 0 || br.right > cr.right + 2;
+          }).length;
           return {
             scrollWidth: document.documentElement.scrollWidth,
             innerWidth: window.innerWidth,
             overflow: document.documentElement.scrollWidth > window.innerWidth,
             wrapWidth: Math.round(wr.width),
+            wrapLeft: Math.round(wr.left),
             shellLeft: Math.round(sr.left),
             shellWidth: Math.round(sr.width),
             leftWidth: Math.round(lr.width),
@@ -516,6 +523,7 @@ async function run() {
             rightWidth: Math.round(rr.width),
             rightTop: Math.round(rr.top),
             rightLeft: Math.round(rr.left),
+            brokenBtns,
             leftModuleCards: document.querySelectorAll('#homeLeftModulesBody .rail-card').length,
             rightModuleCards: document.querySelectorAll('#homeRightRailBody .rail-card').length,
             brandQuickRows: document.querySelectorAll('#rail-brands-quick .rail-brand-row').length,
@@ -531,24 +539,27 @@ async function run() {
       if (geo.overflow) {
         errors.push(`[Home ${bp.label}] Horizontal overflow: scrollWidth=${geo.scrollWidth} > innerWidth=${geo.innerWidth}`);
       }
+      if (geo.brokenBtns > 0) {
+        errors.push(`[Home ${bp.label}] ${geo.brokenBtns} card buttons overflowed or collapsed to 0px`);
+      }
 
-      if (bp.width === 1600) {
+      if (bp.width === 1920 || bp.width === 1440) {
         const gap1 = geo.mainLeft - geo.leftRight;
         const gap2 = geo.rightLeft - geo.mainRight;
-        if (geo.shellLeft <= 0 || geo.wrapWidth > 1480) {
-          errors.push(`[Home 1600] Container not centered within 1480px: wrapWidth=${geo.wrapWidth}, shellLeft=${geo.shellLeft}`);
+        if (geo.wrapWidth > 1480 || (bp.width === 1920 && geo.wrapLeft < 150)) {
+          errors.push(`[Home ${bp.width}] Container not centered within 1480px: wrapWidth=${geo.wrapWidth}, wrapLeft=${geo.wrapLeft}`);
         }
         if (Math.abs(geo.leftTop - geo.mainTop) > 2 || Math.abs(geo.rightTop - geo.mainTop) > 2) {
-          errors.push(`[Home 1600] Columns not top-aligned: leftTop=${geo.leftTop}, mainTop=${geo.mainTop}, rightTop=${geo.rightTop}`);
+          errors.push(`[Home ${bp.width}] Columns not top-aligned: leftTop=${geo.leftTop}, mainTop=${geo.mainTop}, rightTop=${geo.rightTop}`);
         }
         if (geo.leftWidth < 215 || geo.leftWidth > 225 || geo.mainWidth < 900 || geo.mainWidth > 1000 || geo.rightWidth < 235 || geo.rightWidth > 245) {
-          errors.push(`[Home 1600] Column widths outside target (220/900-1000/240): left=${geo.leftWidth}, main=${geo.mainWidth}, right=${geo.rightWidth}`);
+          errors.push(`[Home ${bp.width}] Column widths outside target (220/900-1000/240): left=${geo.leftWidth}, main=${geo.mainWidth}, right=${geo.rightWidth}`);
         }
         if (gap1 < 18 || gap1 > 24 || gap2 < 18 || gap2 > 24) {
-          errors.push(`[Home 1600] Column gaps outside 18-24px: gap1=${gap1}, gap2=${gap2}`);
+          errors.push(`[Home ${bp.width}] Column gaps outside 18-24px: gap1=${gap1}, gap2=${gap2}`);
         }
         if (geo.leftModuleCards !== 5 || geo.rightModuleCards !== 6 || geo.brandQuickRows !== 23 || geo.tocLinks < 10) {
-          errors.push(`[Home 1600] Populated rail counts mismatch: ${JSON.stringify(geo)}`);
+          errors.push(`[Home ${bp.width}] Populated rail counts mismatch: ${JSON.stringify(geo)}`);
         }
         const bottomScrollCheck = await evalJs(
           cdp,
@@ -562,17 +573,17 @@ async function run() {
           })()`
         );
         if (bottomScrollCheck.leftBottom > bottomScrollCheck.footerTop + 2 || bottomScrollCheck.rightBottom > bottomScrollCheck.footerTop + 2) {
-          errors.push(`[Home 1600] Sticky sidebars overlap footer on scroll: ${JSON.stringify(bottomScrollCheck)}`);
+          errors.push(`[Home ${bp.width}] Sticky sidebars overlap footer on scroll: ${JSON.stringify(bottomScrollCheck)}`);
         }
-      } else if (bp.width === 1280) {
+      } else if (bp.width === 1366) {
         const gap1 = geo.mainLeft - geo.leftRight;
         const gap2 = geo.rightLeft - geo.mainRight;
-        if (geo.mainWidth < 760 || gap1 < 16 || gap2 < 16 || geo.rightLeft < geo.mainRight - 2) {
-          errors.push(`[Home 1280] Laptop 3-column squeeze or overlap: ${JSON.stringify(geo)}`);
+        if (geo.mainWidth < 840 || gap1 < 16 || gap2 < 16 || geo.rightLeft < geo.mainRight - 2 || Math.abs(geo.leftTop - geo.mainTop) > 2) {
+          errors.push(`[Home 1366] Laptop 3-column squeeze/misalignment: ${JSON.stringify(geo)}`);
         }
-      } else if (bp.width === 1024 || bp.width === 834) {
-        if (geo.rightTop < geo.mainBottom - 2) {
-          errors.push(`[Home ${bp.width}] Tablet right rail should sit below main column: rightTop=${geo.rightTop}, mainBottom=${geo.mainBottom}`);
+      } else if (bp.width === 1024 || bp.width === 768) {
+        if (geo.rightTop < geo.mainBottom - 2 || geo.rightBodyDisplay !== 'grid') {
+          errors.push(`[Home ${bp.width}] Tablet right rail should sit below main in 2-col grid: rightTop=${geo.rightTop}, mainBottom=${geo.mainBottom}, display=${geo.rightBodyDisplay}`);
         }
       } else if (bp.width === 390) {
         if (
@@ -619,6 +630,62 @@ async function run() {
       }
     }
 
+    // Real live click-through verification from Homepage side rails (Desktop 1440x900)
+    await cdp.send(
+      'Emulation.setDeviceMetricsOverride',
+      { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false },
+      sessionId
+    );
+    await navigateAndSettle(cdp, sessionId, `${baseUrl}/`);
+    const tocNav = await evalJs(
+      cdp,
+      sessionId,
+      `(() => {
+        const a = document.querySelector('#rail-toc a[href="#home-h2-price"]');
+        a.click();
+        const target = document.getElementById('home-h2-price');
+        return { hash: location.hash, top: Math.round(target.getBoundingClientRect().top) };
+      })()`
+    );
+    if (tocNav.hash !== '#home-h2-price') {
+      errors.push(`Right-rail TOC click failed: ${JSON.stringify(tocNav)}`);
+    }
+
+    const clickChecks = [
+      { sel: '#homeLeftModules a[href="/tools/diagnostics/#dns-leak"]', expectPath: '/tools/diagnostics/', expectId: 'dns-leak', label: 'Left diagnostic DNS anchor' },
+      { sel: '#rail-latest-articles a.rail-article-title', expectPath: '/articles/', expectMinChars: 1400, label: 'Right latest article' },
+      { sel: '#rail-faq-quick a[href="/pricing-guide/#page-faq"]', expectPath: '/pricing-guide/', expectId: 'page-faq', label: 'Right FAQ link' },
+      { sel: '#rail-ai-clients a[href="/ai-directory/"]', expectPath: '/ai-directory/', expectMinCards: 11, label: 'Right AI hub link' },
+      { sel: '#homeLeftModules a[href="/clients/macos/"]', expectPath: '/clients/macos/', expectMinChars: 1400, label: 'Left macOS client tutorial' }
+    ];
+    for (const chk of clickChecks) {
+      await navigateAndSettle(cdp, sessionId, `${baseUrl}/`);
+      const navDone = cdp.waitForEvent('Page.loadEventFired', sessionId, 15000);
+      await evalJs(cdp, sessionId, `document.querySelector('${chk.sel}').click()`);
+      await navDone;
+      await new Promise((r) => setTimeout(r, 120));
+      const res = await evalJs(
+        cdp,
+        sessionId,
+        `(() => ({
+          path: location.pathname,
+          h1: document.querySelector('h1')?.textContent?.trim() || '',
+          mainLen: (document.querySelector('main')?.textContent || '').replace(/\\s+/g, '').length,
+          hasTargetId: ${chk.expectId ? `Boolean(document.getElementById('${chk.expectId}'))` : 'true'},
+          aiCards: document.querySelectorAll('.ai-tool-card').length
+        }))()`
+      );
+      if (
+        !res.path.startsWith(chk.expectPath) ||
+        !res.h1 ||
+        !res.hasTargetId ||
+        (chk.expectMinChars && res.mainLen < chk.expectMinChars) ||
+        (chk.expectMinCards && res.aiCards < chk.expectMinCards)
+      ) {
+        errors.push(`Live click-through failed [${chk.label}]: ${JSON.stringify(res)}`);
+      }
+    }
+
     if (runtimeErrors.length > 0) {
       errors.push(`Browser console/runtime errors detected: ${runtimeErrors.join(' | ')}`);
     }
@@ -631,7 +698,7 @@ async function run() {
       const checkedCount = layoutMatrix.length;
       const desktopSample = layoutMatrix.find((m) => m.viewport === 'Desktop' && m.route === '/clients/windows/');
       console.log(
-        `[verify:browser] 无头 Chromium 多端实测全部通过！已实测 ${viewports.length} 档视口 × ${keyRoutes.length} 个核心页面 = ${checkedCount} 次页面渲染 + 首页 5 档宽度实测（0 横向滚动条、0 图片破损、0 JS 运行错误）；桌面端内页侧栏=${layoutMatrix[0].sidebarBg}、背景=${layoutMatrix[0].bodyBg}、正文区宽=${desktopSample.primaryWidth}px（右侧栏起始 x=${desktopSample.railLeft}px）；首页实测尺寸=${JSON.stringify(homeMeasurements.map((h) => ({ bp: h.label, left: h.leftWidth, main: h.mainWidth, right: h.rightWidth, wrap: h.wrapWidth, scrollW: h.scrollWidth })))}; 桌面折叠/展开、手机左右抽屉开关、目录筛选(6/23)、历史前进后退与文章直刷全部通过。`
+        `[verify:browser] 无头 Chromium 多端实测全部通过！已实测 ${viewports.length} 档视口 × ${keyRoutes.length} 个核心页面 = ${checkedCount} 次页面渲染 + 首页 6 档宽度（1920/1440/1366/1024/768/390）+ 6 路实点跳转（0 横向滚动条、0 图片破损、0 按钮溢出、0 JS 错误）；桌面端内页侧栏=${layoutMatrix[0].sidebarBg}、背景=${layoutMatrix[0].bodyBg}、正文区宽=${desktopSample.primaryWidth}px（右侧栏起始 x=${desktopSample.railLeft}px）；首页 6 档实测=${JSON.stringify(homeMeasurements.map((h) => ({ bp: h.label, left: h.leftWidth, main: h.mainWidth, right: h.rightWidth, wrap: h.wrapWidth, scrollW: h.scrollWidth })))}; 桌面折叠/展开、手机左右抽屉开关、目录筛选(6/23)、历史前进后退与文章直刷全部通过。`
       );
     }
   } finally {

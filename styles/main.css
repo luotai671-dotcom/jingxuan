@@ -1475,7 +1475,13 @@ tr:last-child td {
   width: 100%;
   max-width: 1480px;
   margin: 0 auto;
-  padding: 20px 16px 40px;
+  padding: 20px 12px 40px;
+}
+
+@media (min-width: 1400px) and (max-width: 1499px) {
+  .page-home .is-home-shell {
+    gap: 18px;
+  }
 }
 
 .page-home .is-home-shell {
@@ -1685,13 +1691,26 @@ tr:last-child td {
   display: none;
 }
 
+.page-home [id] {
+  scroll-margin-top: 24px;
+}
+
+.page-home .brand-card {
+  padding: 15px 16px;
+}
+
+.page-home .brand-card .btn {
+  padding: 7px 11px;
+  font-size: 13px;
+}
+
 .page-home .footer-inner {
   max-width: 1480px;
   padding: 0 16px;
 }
 
-/* Standard Laptop (1180px - 1359px): narrower sidebars, spacious 2-col grids */
-@media (max-width: 1359px) {
+/* Standard Laptop (1180px - 1399px, e.g. 1366px): narrower sidebars, spacious 2-col grids */
+@media (max-width: 1399px) {
   .page-home .is-home-shell {
     grid-template-columns: 196px minmax(0, 1fr) 210px;
     gap: 18px;
@@ -1740,8 +1759,12 @@ tr:last-child td {
   }
 }
 
-/* Portrait Tablet & Mobile Header Breakpoint (<= 960px) */
+/* Portrait Tablet & Mobile Header Breakpoint (768px - 960px keeps 2-col grids) */
 @media (max-width: 960px) {
+  .page-home [id] {
+    scroll-margin-top: 72px;
+  }
+
   .page-home .home-layout-wrap {
     padding: 18px 16px 36px;
   }
@@ -1787,6 +1810,26 @@ tr:last-child td {
     height: 34px;
   }
 
+  .page-home .brand-grid,
+  .page-home .grid-2,
+  .page-home .grid-3,
+  .page-home .grid-4,
+  .page-home .entity-brief-grid,
+  .page-home .questions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile (<= 767px, e.g. 390px): collapsible left & right modules + single-column full-width main */
+@media (max-width: 767px) {
+  .page-home .home-layout-wrap {
+    padding: 14px 14px 28px;
+  }
+
+  .page-home .is-home-shell {
+    gap: 14px;
+  }
+
   .page-home .questions-grid,
   .page-home .brand-grid,
   .page-home .grid-2,
@@ -1794,17 +1837,6 @@ tr:last-child td {
   .page-home .grid-4,
   .page-home .entity-brief-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-/* Mobile (<= 768px): collapsible left & right modules + full-width main column */
-@media (max-width: 768px) {
-  .page-home .home-layout-wrap {
-    padding: 14px 14px 28px;
-  }
-
-  .page-home .is-home-shell {
-    gap: 14px;
   }
 
   .page-home .home-rail-mobile-toggle {
