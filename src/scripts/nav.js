@@ -5,10 +5,9 @@
   const desktopToggle = document.getElementById('sidebarCollapseBtn');
   const backdrop = document.getElementById('sidebarBackdrop');
 
-  if (!shell) return;
-
-  const STORAGE_GROUPS = 'jx_nav_groups_v1';
-  const STORAGE_COLLAPSED = 'jx_sidebar_collapsed_v1';
+  if (shell) {
+    const STORAGE_GROUPS = 'jx_nav_groups_v1';
+    const STORAGE_COLLAPSED = 'jx_sidebar_collapsed_v1';
 
   // Restore desktop collapsed preference
   try {
@@ -101,14 +100,47 @@
     });
   });
 
-  // Close drawer on mobile nav link click
-  document.querySelectorAll('.nav-item-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (window.innerWidth <= 960) closeMobileMenu();
+    // Close drawer on mobile nav link click
+    document.querySelectorAll('.nav-item-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 960) closeMobileMenu();
+      });
     });
-  });
+  }
 
-  // Homepage left & right auxiliary rail mobile accordion toggles
+  // Homepage top navigation toggle + right auxiliary rail mobile accordion toggle
+  const homeNavToggle = document.getElementById('homeNavToggle');
+  const homeTopNav = document.getElementById('homeTopNav');
+  if (homeNavToggle && homeTopNav) {
+    function setHomeNavOpen(open) {
+      homeTopNav.classList.toggle('is-open', open);
+      homeNavToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    homeNavToggle.addEventListener('click', () => {
+      setHomeNavOpen(!homeTopNav.classList.contains('is-open'));
+    });
+
+    homeTopNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 1023) setHomeNavOpen(false);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && homeTopNav.classList.contains('is-open')) {
+        setHomeNavOpen(false);
+        homeNavToggle.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1023 && homeTopNav.classList.contains('is-open')) {
+        setHomeNavOpen(false);
+      }
+    });
+  }
+
   function wireMobileRailToggle(containerId, toggleId, collapsedText, expandedText) {
     const container = document.getElementById(containerId);
     const toggle = document.getElementById(toggleId);
@@ -123,12 +155,6 @@
     });
   }
 
-  wireMobileRailToggle(
-    'homeLeftModules',
-    'homeLeftModulesToggle',
-    '展开研究与选购导航',
-    '收起研究与选购导航'
-  );
   wireMobileRailToggle(
     'homeRightRail',
     'homeRightRailToggle',

@@ -176,7 +176,7 @@ export function renderLayout({
   mainHtml,
   rightRailHtml = '',
   isHomeLayout = false,
-  homeLeftModulesHtml = '',
+  homeTopNav = [],
   homeRightRailHtml = '',
   noindex = false,
   extraScripts = []
@@ -217,22 +217,7 @@ export function renderLayout({
 
   const shellContentHtml = isHomeLayout
     ? `<div class="home-layout-wrap">
-    <div id="appShell" class="app-shell is-home-shell">
-      <div class="home-left-column">
-        ${renderSidebar(navigation, currentPath, site, assetPrefix)}
-        <div id="homeLeftModules" class="home-left-modules" aria-label="研究与选购导航">
-          <button id="homeLeftModulesToggle" class="home-rail-mobile-toggle" type="button" aria-expanded="false" aria-controls="homeLeftModulesBody">
-            <span>展开研究与选购导航</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M6 9l6 6 6-6"/>
-            </svg>
-          </button>
-          <div id="homeLeftModulesBody" class="home-left-modules-body">
-            ${homeLeftModulesHtml}
-          </div>
-        </div>
-      </div>
-      <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <div class="home-two-col">
       <main id="main-content" class="home-main-column">
         ${mainHtml}
       </main>
@@ -262,12 +247,47 @@ export function renderLayout({
     </div>
   </div>`;
 
+  const headerHtml = isHomeLayout
+    ? `<header class="home-topbar">
+    <div class="home-topbar-inner">
+      <a class="home-brand" href="/">
+        <img src="${escapeHtml(assetPrefix)}assets/logo-light.svg" width="204" height="38" alt="${escapeHtml(site.brandName)}">
+      </a>
+      <nav id="homeTopNav" class="home-topnav" aria-label="主导航">
+        ${homeTopNav
+          .map(
+            (item) =>
+              `<a class="home-topnav-link${currentPath === item.url ? ' is-active' : ''}" href="${escapeHtml(item.url)}"${currentPath === item.url ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`
+          )
+          .join('')}
+      </nav>
+      <button id="homeNavToggle" class="home-nav-toggle" type="button" aria-expanded="false" aria-controls="homeTopNav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <span>导航菜单</span>
+      </button>
+    </div>
+  </header>`
+    : `<header class="mobile-topbar">
+    <a class="mobile-brand-link" href="/">
+      <img src="${escapeHtml(assetPrefix)}assets/favicon.svg" width="28" height="28" alt="${escapeHtml(site.brandName)}">
+      <span>${escapeHtml(site.brandName)}</span>
+    </a>
+    <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <span>频道导航</span>
+    </button>
+  </header>`;
+
   return `<!DOCTYPE html>
 <html lang="${escapeHtml(site.seo.lang)}" data-root-prefix="${escapeHtml(assetPrefix)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2A1926">
+  <meta name="theme-color" content="${isHomeLayout ? '#16332E' : '#2A1926'}">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   ${robotsMeta}
@@ -288,18 +308,7 @@ export function renderLayout({
 </head>
 <body${isHomeLayout ? ' class="page-home"' : ''}>
   <a class="skip-link" href="#main-content">跳至正文</a>
-  <header class="mobile-topbar">
-    <a class="mobile-brand-link" href="/">
-      <img src="${escapeHtml(assetPrefix)}assets/favicon.svg" width="28" height="28" alt="${escapeHtml(site.brandName)}">
-      <span>${escapeHtml(site.brandName)}</span>
-    </a>
-    <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16"/>
-      </svg>
-      <span>频道导航</span>
-    </button>
-  </header>
+  ${headerHtml}
 
   ${shellContentHtml}
   <script src="${escapeHtml(assetPrefix)}js/nav.js" defer></script>

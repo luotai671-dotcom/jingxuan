@@ -297,14 +297,21 @@ async function runAudit() {
             errors.push(`Homepage contains forbidden placeholder/fake metric "${badWord}"`);
           }
         }
-        const railCards = html.match(/<section class="rail-card[^"]*"[\s\S]*?<\/section>/gi) || [];
-        if (railCards.length !== 11) {
-          errors.push(`Homepage expected 11 auxiliary rail cards (5 left + 6 right), got ${railCards.length}`);
+        if (html.includes('home-left-column') || !html.includes('class="home-topbar"')) {
+          errors.push('Homepage must use the top horizontal nav + two-column layout without home-left-column');
+        }
+        const topNavLinks = html.match(/class="home-topnav-link[^"]*"/g) || [];
+        if (topNavLinks.length !== 8) {
+          errors.push(`Homepage expected 8 top navigation links, got ${topNavLinks.length}`);
+        }
+        const railSections = html.match(/<section class="rail-section"[\s\S]*?<\/section>/gi) || [];
+        if (railSections.length !== 4) {
+          errors.push(`Homepage expected 4 calm right-rail sections, got ${railSections.length}`);
         } else {
-          for (const rc of railCards) {
-            const plain = rc.replace(/<[^>]+>/g, ' ').replace(/\s+/g, '').trim();
-            if (!rc.includes('href="') || plain.length < 20) {
-              errors.push(`Empty or linkless rail card detected on Homepage`);
+          for (const rs of railSections) {
+            const plain = rs.replace(/<[^>]+>/g, ' ').replace(/\s+/g, '').trim();
+            if (!rs.includes('href="') || plain.length < 20) {
+              errors.push(`Empty or linkless right-rail section detected on Homepage`);
             }
           }
         }

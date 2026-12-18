@@ -1963,87 +1963,35 @@ async function build() {
       contactType: 'editorial'
     }
   };
+const HOME_TOP_NAV = [
+  { label: '研究首页', url: '/' },
+  { label: '机场推荐', url: '/reviews/' },
+  { label: '23家品牌档案', url: '/directory/' },
+  { label: '机场评测', url: '/rankings/' },
+  { label: '价格对比', url: '/pricing-guide/' },
+  { label: '技术专题', url: '/tech-lab/' },
+  { label: 'AI工具导航', url: '/ai-directory/' },
+  { label: '客户端教程', url: '/clients/' }
+];
+
 function extractHomeToc(html) {
   const items = [];
-  const regex = /<(h2|h3)\b([^>]*)>([\s\S]*?)<\/\1>/gi;
+  const regex = /<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi;
   let m;
   while ((m = regex.exec(html)) !== null) {
-    const tag = m[1].toLowerCase();
-    const attrs = m[2] || '';
+    const attrs = m[1] || '';
     const idMatch = attrs.match(/\bid="([^"]+)"/i);
     if (!idMatch) continue;
-    if (tag === 'h3' && !/data-toc="h3"/i.test(attrs)) continue;
-    const label = m[3].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const label = m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     if (!label) continue;
-    items.push({ level: tag, id: idMatch[1], label });
+    items.push({ id: idMatch[1], label });
   }
   return items;
 }
 
-function renderHomepageLeftModules() {
-  return `
-    <section class="rail-card">
-      <h3>机场选购指南</h3>
-      <ul class="rail-list">
-        <li><a href="/benchmarks/reliable-proxy-selection-for-beginners/">新手如何选择机场</a></li>
-        <li><a href="/pricing-guide/">机场套餐如何比较</a></li>
-        <li><a href="/benchmarks/tier-plan-selection-monthly-vs-annual/">月付与年付如何选择</a></li>
-        <li><a href="/benchmarks/budget-airport-price-per-gb-model/">低价机场需要注意什么</a></li>
-      </ul>
-    </section>
-
-    <section class="rail-card rail-card-jade">
-      <h3>线路技术索引</h3>
-      <ul class="rail-list">
-        <li><a href="/tech-lab/iepl/">IEPL专线技术</a></li>
-        <li><a href="/tech-lab/iplc/">IPLC专线技术</a></li>
-        <li><a href="/tech-lab/vless-reality/">VLESS协议</a></li>
-        <li><a href="/benchmarks/vless-reality-deployment-audit/">Reality协议</a></li>
-        <li><a href="/tech-lab/speed-stability/">网络延迟与稳定性</a></li>
-      </ul>
-    </section>
-
-    <section class="rail-card rail-card-ochre">
-      <h3>价格专题</h3>
-      <ul class="rail-list">
-        <li><a href="/budget-tiers/free/">免费机场</a></li>
-        <li><a href="/budget-tiers/one-yuan/">一元机场</a></li>
-        <li><a href="/budget-tiers/one-cent/">一分机场</a></li>
-        <li><a href="/budget-tiers/cheap/">便宜机场</a></li>
-        <li><a href="/articles/cheap-airport-8-to-15-yuan-tier-audit/">高性价比机场</a></li>
-      </ul>
-    </section>
-
-    <section class="rail-card">
-      <h3>客户端教程</h3>
-      <div class="rail-os-pills">
-        <a class="rail-os-pill" href="/clients/windows/">Windows</a>
-        <a class="rail-os-pill" href="/clients/macos/">macOS</a>
-        <a class="rail-os-pill" href="/clients/linux/">Linux</a>
-        <a class="rail-os-pill" href="/clients/ios/">iOS</a>
-        <a class="rail-os-pill" href="/clients/android/">Android</a>
-        <a class="rail-os-pill" href="/clients/ipados/">iPadOS</a>
-      </div>
-    </section>
-
-    <section class="rail-card rail-card-terracotta">
-      <h3>网络诊断工具</h3>
-      <ul class="rail-list">
-        <li><a href="/tools/diagnostics/#ip-purity">IP归属与纯净度检测</a></li>
-        <li><a href="/tools/diagnostics/#dns-leak">DNS泄漏检测</a></li>
-        <li><a href="/tools/diagnostics/#webrtc-check">WebRTC检测</a></li>
-        <li><a href="/tools/diagnostics/#latency-loss">延迟与丢包测试</a></li>
-      </ul>
-    </section>
-  `;
-}
-
-function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
+function renderHomepageRightRail({ brands, allArticles, homeToc }) {
   const tocItemsHtml = homeToc
-    .map((item) => {
-      const cls = item.level === 'h3' ? 'rail-toc-sub' : 'rail-toc-h2';
-      return `<li class="${cls}"><a href="#${escapeHtml(item.id)}">${escapeHtml(item.label)}</a></li>`;
-    })
+    .map((item) => `<li><a href="#${escapeHtml(item.id)}">${escapeHtml(item.label)}</a></li>`)
     .join('\n        ');
 
   const brandRowsHtml = brands
@@ -2056,94 +2004,84 @@ function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
     })
     .join('\n        ');
 
-  const recentIds = ['A-11', 'A-06', 'A-01', 'JX-07', 'JX-14'];
+  const recentIds = ['A-11', 'A-06', 'A-01', 'JX-07'];
   const recentArticles = recentIds
     .map((id) => allArticles.find((a) => a.id === id))
     .filter(Boolean);
   const recentHtml = recentArticles
-    .map((a) => {
-      const snippet = a.description.length > 42 ? `${a.description.slice(0, 42)}…` : a.description;
-      return `<li class="rail-article-item">
+    .map(
+      (a) => `<li class="rail-article-item">
           <a class="rail-article-title" href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a>
-          <p class="rail-article-desc">${escapeHtml(snippet)}</p>
-          <span class="rail-article-date">更新：${escapeHtml(a.updatedAt)}</span>
-        </li>`;
-    })
-    .join('\n        ');
-
-  const faqPickSpecs = [
-    { path: '/', anchor: '#home-faq', label: '首页精选评测 FAQ' },
-    { path: '/pricing-guide/', anchor: '/pricing-guide/#page-faq', label: '套餐价格与倍率' },
-    { path: '/budget-tiers/free/', anchor: '/budget-tiers/free/#page-faq', label: '免费机场边界' },
-    { path: '/tech-lab/iepl/', anchor: '/tech-lab/iepl/#page-faq', label: 'IEPL 专线优势' },
-    { path: '/ai-directory/', anchor: '/ai-directory/#page-faq', label: 'AI 平台连通' }
-  ];
-  const faqItemsHtml = faqPickSpecs
-    .map((spec) => {
-      const firstFaq = (faqsByPath[spec.path] || [])[0];
-      if (!firstFaq) return '';
-      return `<li><a href="${escapeHtml(spec.anchor)}" title="${escapeHtml(spec.label)}">${escapeHtml(firstFaq.q)}</a></li>`;
-    })
-    .filter(Boolean)
+          <span class="rail-article-date">${escapeHtml(a.updatedAt)}</span>
+        </li>`
+    )
     .join('\n        ');
 
   return `
-    <section class="rail-card" id="rail-toc">
-      <h3>本页内容目录</h3>
-      <ul class="rail-list rail-toc-list">
-        ${tocItemsHtml}
-      </ul>
-    </section>
+    <div class="rail-panel">
+      <section class="rail-section" id="rail-toc">
+        <h3>本页目录</h3>
+        <ul class="rail-list rail-toc-list">
+          ${tocItemsHtml}
+        </ul>
+      </section>
 
-    <section class="rail-card rail-card-jade" id="rail-brands-quick">
-      <h3>23家机场品牌速览</h3>
-      <ul class="rail-brand-list" aria-label="23家机场起步价与线路速览">
-        ${brandRowsHtml}
-      </ul>
-    </section>
+      <section class="rail-section" id="rail-brands-quick">
+        <div class="rail-section-head">
+          <h3>23家品牌速览</h3>
+          <a href="/directory/">全部 &rarr;</a>
+        </div>
+        <ul class="rail-brand-list" aria-label="23家机场起步价与线路速览">
+          ${brandRowsHtml}
+        </ul>
+      </section>
 
-    <section class="rail-card rail-card-ochre" id="rail-hot-topics">
-      <h3>热门专题</h3>
-      <ul class="rail-list">
-        <li><a href="/reviews/">2027机场推荐指南</a></li>
-        <li><a href="/pricing-guide/">机场价格比较</a></li>
-        <li><a href="/benchmarks/free-airport-security-and-limits/">免费机场使用注意事项</a></li>
-        <li><a href="/articles/one-yuan-airport-bandwidth-and-quota-reality/">一元机场与便宜机场区别</a></li>
-        <li><a href="/benchmarks/iplc-private-circuit-scenarios/">IEPL与IPLC技术区别</a></li>
-        <li><a href="/benchmarks/reliable-proxy-selection-for-beginners/">好用梯子推荐与选择方法</a></li>
-      </ul>
-    </section>
+      <section class="rail-section" id="rail-latest-articles">
+        <div class="rail-section-head">
+          <h3>最新研究</h3>
+          <a href="/articles/">更多 &rarr;</a>
+        </div>
+        <ul class="rail-list rail-article-list">
+          ${recentHtml}
+        </ul>
+      </section>
 
-    <section class="rail-card" id="rail-latest-articles">
-      <h3>最新文章</h3>
-      <ul class="rail-list rail-article-list">
-        ${recentHtml}
-      </ul>
-    </section>
-
-    <section class="rail-card rail-card-ochre" id="rail-faq-quick">
-      <h3>常见问题</h3>
-      <ul class="rail-list">
-        ${faqItemsHtml}
-      </ul>
-      <div style="margin-top:8px;font-size:12.5px;"><a href="/faq/">查看全部 FAQ 汇总 &rarr;</a></div>
-    </section>
-
-    <section class="rail-card rail-card-jade" id="rail-ai-clients">
-      <h3>AI工具与客户端</h3>
-      <ul class="rail-list" style="margin-bottom:8px;">
-        <li><a href="/ai-directory/">AI工具导航（11项模型与编程工具）</a></li>
-        <li><a href="/clients/">六大平台代理软件总览</a></li>
-      </ul>
-      <div class="rail-os-pills">
-        <a class="rail-os-pill" href="/clients/windows/">Windows</a>
-        <a class="rail-os-pill" href="/clients/macos/">macOS</a>
-        <a class="rail-os-pill" href="/clients/linux/">Linux</a>
-        <a class="rail-os-pill" href="/clients/ios/">iOS</a>
-        <a class="rail-os-pill" href="/clients/android/">Android</a>
-        <a class="rail-os-pill" href="/clients/ipados/">iPadOS</a>
-      </div>
-    </section>
+      <section class="rail-section" id="rail-quick-hub">
+        <h3>专题与工具速达</h3>
+        <div class="rail-group">
+          <span class="rail-group-label">低价专题</span>
+          <div class="rail-chip-links">
+            <a href="/budget-tiers/free/">免费机场</a>
+            <a href="/budget-tiers/one-yuan/">一元机场</a>
+            <a href="/budget-tiers/one-cent/">一分机场</a>
+            <a href="/budget-tiers/cheap/">便宜机场</a>
+          </div>
+        </div>
+        <div class="rail-group">
+          <span class="rail-group-label">诊断工具</span>
+          <div class="rail-chip-links">
+            <a href="/tools/diagnostics/#ip-purity">IP纯净度</a>
+            <a href="/tools/diagnostics/#dns-leak">DNS泄漏</a>
+            <a href="/tools/diagnostics/#webrtc-check">WebRTC</a>
+            <a href="/tools/diagnostics/#latency-loss">延迟丢包</a>
+          </div>
+        </div>
+        <div class="rail-group">
+          <span class="rail-group-label">六大客户端</span>
+          <div class="rail-chip-links">
+            <a href="/clients/windows/">Windows</a>
+            <a href="/clients/macos/">macOS</a>
+            <a href="/clients/linux/">Linux</a>
+            <a href="/clients/ios/">iOS</a>
+            <a href="/clients/android/">Android</a>
+            <a href="/clients/ipados/">iPadOS</a>
+          </div>
+        </div>
+        <div class="rail-hub-footer">
+          <a href="/faq/">查看全站 FAQ 汇总 &rarr;</a>
+        </div>
+      </section>
+    </div>
   `;
 }
 
@@ -2157,11 +2095,10 @@ function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
     description: site.description,
     jsonLd: [homeSchema, orgSchema, buildFaqSchema(homeFaqs)],
     isHomeLayout: true,
-    homeLeftModulesHtml: renderHomepageLeftModules(),
+    homeTopNav: HOME_TOP_NAV,
     homeRightRailHtml: renderHomepageRightRail({
       brands: publicBrands,
       allArticles,
-      faqsByPath,
       homeToc
     }),
     mainHtml: homeMainHtml
