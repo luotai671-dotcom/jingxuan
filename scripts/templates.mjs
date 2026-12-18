@@ -176,6 +176,7 @@ export function renderLayout({
   mainHtml,
   rightRailHtml = '',
   isHomeLayout = false,
+  homeLeftModulesHtml = '',
   homeRightRailHtml = '',
   noindex = false,
   extraScripts = []
@@ -217,14 +218,27 @@ export function renderLayout({
   const shellContentHtml = isHomeLayout
     ? `<div class="home-layout-wrap">
     <div id="appShell" class="app-shell is-home-shell">
-      ${renderSidebar(navigation, currentPath, site, assetPrefix)}
+      <div class="home-left-column">
+        ${renderSidebar(navigation, currentPath, site, assetPrefix)}
+        <div id="homeLeftModules" class="home-left-modules" aria-label="研究与选购导航">
+          <button id="homeLeftModulesToggle" class="home-rail-mobile-toggle" type="button" aria-expanded="false" aria-controls="homeLeftModulesBody">
+            <span>展开研究与选购导航</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+          <div id="homeLeftModulesBody" class="home-left-modules-body">
+            ${homeLeftModulesHtml}
+          </div>
+        </div>
+      </div>
       <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
       <main id="main-content" class="home-main-column">
         ${mainHtml}
       </main>
-      <aside id="homeRightRail" class="home-right-rail" aria-label="首页快捷导览与精选入口">
+      <aside id="homeRightRail" class="home-right-rail" aria-label="内容速览与阅读辅助">
         <button id="homeRightRailToggle" class="home-rail-mobile-toggle" type="button" aria-expanded="false" aria-controls="homeRightRailBody">
-          <span>展开首页目录与快捷导览</span>
+          <span>展开内容目录与品牌速览</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M6 9l6 6 6-6"/>
           </svg>

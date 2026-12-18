@@ -41,7 +41,8 @@
 
   <div class="home-layout-wrap">
     <div id="appShell" class="app-shell is-home-shell">
-      <aside class="sidebar" aria-label="主导航">
+      <div class="home-left-column">
+        <aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
         <img class="sidebar-logo-full" src="./assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
@@ -256,6 +257,72 @@
       <span>独立客观评测 · 23家建档档案 · 更新 2026-12-18</span>
     </div>
   </aside>
+        <div id="homeLeftModules" class="home-left-modules" aria-label="研究与选购导航">
+          <button id="homeLeftModulesToggle" class="home-rail-mobile-toggle" type="button" aria-expanded="false" aria-controls="homeLeftModulesBody">
+            <span>展开研究与选购导航</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+          <div id="homeLeftModulesBody" class="home-left-modules-body">
+            
+    <section class="rail-card">
+      <h3>机场选购指南</h3>
+      <ul class="rail-list">
+        <li><a href="/benchmarks/reliable-proxy-selection-for-beginners/">新手如何选择机场</a></li>
+        <li><a href="/pricing-guide/">机场套餐如何比较</a></li>
+        <li><a href="/benchmarks/tier-plan-selection-monthly-vs-annual/">月付与年付如何选择</a></li>
+        <li><a href="/benchmarks/budget-airport-price-per-gb-model/">低价机场需要注意什么</a></li>
+      </ul>
+    </section>
+
+    <section class="rail-card rail-card-jade">
+      <h3>线路技术索引</h3>
+      <ul class="rail-list">
+        <li><a href="/tech-lab/iepl/">IEPL专线技术</a></li>
+        <li><a href="/tech-lab/iplc/">IPLC专线技术</a></li>
+        <li><a href="/tech-lab/vless-reality/">VLESS协议</a></li>
+        <li><a href="/benchmarks/vless-reality-deployment-audit/">Reality协议</a></li>
+        <li><a href="/tech-lab/speed-stability/">网络延迟与稳定性</a></li>
+      </ul>
+    </section>
+
+    <section class="rail-card rail-card-ochre">
+      <h3>价格专题</h3>
+      <ul class="rail-list">
+        <li><a href="/budget-tiers/free/">免费机场</a></li>
+        <li><a href="/budget-tiers/one-yuan/">一元机场</a></li>
+        <li><a href="/budget-tiers/one-cent/">一分机场</a></li>
+        <li><a href="/budget-tiers/cheap/">便宜机场</a></li>
+        <li><a href="/articles/cheap-airport-8-to-15-yuan-tier-audit/">高性价比机场</a></li>
+      </ul>
+    </section>
+
+    <section class="rail-card">
+      <h3>客户端教程</h3>
+      <div class="rail-os-pills">
+        <a class="rail-os-pill" href="/clients/windows/">Windows</a>
+        <a class="rail-os-pill" href="/clients/macos/">macOS</a>
+        <a class="rail-os-pill" href="/clients/linux/">Linux</a>
+        <a class="rail-os-pill" href="/clients/ios/">iOS</a>
+        <a class="rail-os-pill" href="/clients/android/">Android</a>
+        <a class="rail-os-pill" href="/clients/ipados/">iPadOS</a>
+      </div>
+    </section>
+
+    <section class="rail-card rail-card-terracotta">
+      <h3>网络诊断工具</h3>
+      <ul class="rail-list">
+        <li><a href="/tools/diagnostics/#ip-purity">IP归属与纯净度检测</a></li>
+        <li><a href="/tools/diagnostics/#dns-leak">DNS泄漏检测</a></li>
+        <li><a href="/tools/diagnostics/#webrtc-check">WebRTC检测</a></li>
+        <li><a href="/tools/diagnostics/#latency-loss">延迟与丢包测试</a></li>
+      </ul>
+    </section>
+  
+          </div>
+        </div>
+      </div>
       <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
       <main id="main-content" class="home-main-column">
         
@@ -317,7 +384,7 @@
     <section class="section-block" id="recommendations">
       <div class="section-header">
         <div>
-          <h2>2027 机场推荐与客观选型入口</h2>
+          <h2 id="home-h2-recommendations">2027 机场推荐与客观选型入口</h2>
           <p class="section-subtitle">按真实使用场景与预算分层切入，所有排序与对比均明确标注评价维度、样本状态与商业披露。</p>
         </div>
         <a class="btn btn-outline" href="/rankings/">查看独立排行与多维对比</a>
@@ -354,7 +421,7 @@
     <section class="section-block" id="brand-directory">
       <div class="section-header">
         <div>
-          <h2>23 家机场品牌评测名录与主推品牌专题</h2>
+          <h2 id="home-h2-brands">23 家机场品牌评测名录与主推品牌专题</h2>
           <p class="section-subtitle">按锁定展示顺序（#01–#23）统一展示，全部卡片采用均等规格，未核实实测指标均如实标注待核验。</p>
         </div>
         <a class="btn btn-outline" href="/directory/">打开可筛选名录页</a>
@@ -782,7 +849,7 @@
     <section class="section-block" id="price-comparison">
       <div class="section-header">
         <div>
-          <h2>23 家机场套餐价格带对比标尺</h2>
+          <h2 id="home-h2-price">23 家机场套餐价格带对比标尺</h2>
           <p class="section-subtitle">基于已建档 23 家起步月费分布整理（8 元至 30 元区间），点击品牌名直达独立详情页。</p>
         </div>
         <a class="btn btn-outline" href="/pricing-guide/">查看完整定价标尺</a>
@@ -837,7 +904,7 @@
     <section class="section-block" id="core-questions">
       <div class="section-header">
         <div>
-          <h2>20 个核心研究问题（含三节结构化长文拆解）</h2>
+          <h2 id="home-h2-questions">20 个核心研究问题（含三节结构化长文拆解）</h2>
           <p class="section-subtitle">每道核心问题对应一篇 1500–2000 字独立长文（<code>/benchmarks/&lt;slug&gt;/</code>），首页显式展示三大内容小节（背景概念 / 判断步骤 / 场景与注意事项）。</p>
         </div>
         <a class="btn btn-outline" href="/articles/">查看全站 32 篇研究目录</a>
@@ -1350,7 +1417,7 @@
     <section class="section-block" id="budget-tiers">
       <div class="section-header">
         <div>
-          <h2>免费、一元、一分与便宜机场专刊（各含 2 篇深度长文）</h2>
+          <h2 id="home-h2-budget">免费、一元、一分与便宜机场专刊（各含 2 篇深度长文）</h2>
           <p class="section-subtitle">客观区分低门槛试错渠道与安全边界，避免被极端营销词误导。</p>
         </div>
         <a class="btn btn-outline" href="/budget-tiers/">查看低价专刊总览</a>
@@ -1358,25 +1425,25 @@
       <div class="grid-4">
         <article class="card">
           <span class="badge badge-terracotta">2篇深析长文</span>
-          <h3>免费机场专题</h3>
+          <h3 id="home-h3-free" data-toc="h3">免费机场专题</h3>
           <p>评估公共节点的存活周期、带宽争抢以及不登录敏感账号的安全红线。</p>
           <div class="card-footer-actions"><a class="btn btn-outline" href="/budget-tiers/free/">进入专题</a></div>
         </article>
         <article class="card">
           <span class="badge badge-claret">2篇深析长文</span>
-          <h3>一元机场专题</h3>
+          <h3 id="home-h3-oneyuan" data-toc="h3">一元机场专题</h3>
           <p>解析一元月付套餐的隐性限速阈值、备用容灾配置与正价续费落差。</p>
           <div class="card-footer-actions"><a class="btn btn-outline" href="/budget-tiers/one-yuan/">进入专题</a></div>
         </article>
         <article class="card">
           <span class="badge badge-ochre">2篇深析长文</span>
-          <h3>一分机场专题</h3>
+          <h3 id="home-h3-onecent" data-toc="h3">一分机场专题</h3>
           <p>核验一分钱试用活动的设备绑定门槛、自动续费条款与过渡选型方法。</p>
           <div class="card-footer-actions"><a class="btn btn-outline" href="/budget-tiers/one-cent/">进入专题</a></div>
         </article>
         <article class="card">
           <span class="badge badge-jade">2篇深析长文</span>
-          <h3>便宜机场专题</h3>
+          <h3 id="home-h3-cheap" data-toc="h3">便宜机场专题</h3>
           <p>汇总 8–15 元建档 9 家样本与倍率折算模型，筛选真正高性价比的实用方案。</p>
           <div class="card-footer-actions"><a class="btn btn-outline" href="/budget-tiers/cheap/">进入专题</a></div>
         </article>
@@ -1387,20 +1454,20 @@
     <section class="section-block" id="ai-tools">
       <div class="section-header">
         <div>
-          <h2>AI 工具导航与传输协议技术专题</h2>
+          <h2 id="home-h2-ai">AI 工具导航与传输协议技术专题</h2>
           <p class="section-subtitle">覆盖 ChatGPT、Claude、Gemini、Cursor、Copilot、Codex 及多模态工具连通实务，并梳理专线电路与 VLESS 协议。</p>
         </div>
       </div>
       <div class="grid-3">
         <article class="card">
           <span class="badge badge-jade">11项工具导航</span>
-          <h3>主流 AI 平台与工具导航</h3>
+          <h3 id="home-h3-aidir" data-toc="h3">主流 AI 平台与工具导航</h3>
           <p>含工具定位、使用流程、出口地区与纯净度要求及常见故障排查，并配两篇专项实战长文。</p>
           <div class="card-footer-actions"><a class="btn btn-primary" href="/ai-directory/">打开 AI 工具导航</a></div>
         </article>
         <article class="card" id="tech-topics">
           <span class="badge badge-claret">专线与协议</span>
-          <h3>IEPL / IPLC 与 VLESS + Reality</h3>
+          <h3 id="home-h3-tech" data-toc="h3">IEPL / IPLC 与 VLESS + Reality</h3>
           <p>关联 23 家建档品牌线路分布，深入对比二层以太网专线、独享国际电路及 VLESS 协议特性。</p>
           <div class="card-footer-actions">
             <a class="btn btn-outline" href="/tech-lab/iepl/">IEPL 解析</a>
@@ -1410,7 +1477,7 @@
         </article>
         <article class="card">
           <span class="badge badge-neutral">测速与诊断</span>
-          <h3>测速基准与网络诊断工具箱</h3>
+          <h3 id="home-h3-diag" data-toc="h3">测速基准与网络诊断工具箱</h3>
           <p>提供单线程吞吐测法、DNS 泄漏验证、Fake-IP/Redir-Host 对照与订阅故障排查清单。</p>
           <div class="card-footer-actions">
             <a class="btn btn-outline" href="/tech-lab/speed-stability/">稳态基准</a>
@@ -1424,7 +1491,7 @@
     <section class="section-block" id="client-guides">
       <div class="section-header">
         <div>
-          <h2>六大平台客户端配置实操入口（各含完整 10 步教程）</h2>
+          <h2 id="home-h2-clients">六大平台客户端配置实操入口（各含完整 10 步教程）</h2>
           <p class="section-subtitle">全部 23 家建档品牌均支持 VLESS 协议，可按下方系统教程完成选型、安装、DNS 设置与 TUN/故障排查。</p>
         </div>
         <a class="btn btn-outline" href="/clients/">软件总览</a>
@@ -1467,7 +1534,7 @@
     <section class="section-block" id="latest-articles">
       <div class="section-header">
         <div>
-          <h2>最新专题深度长文精选</h2>
+          <h2 id="home-h2-latest">最新专题深度长文精选</h2>
           <p class="section-subtitle">精选低价专题、选型战略与 AI 工具深度长文，全站 32 篇独立长文可于目录页一览阅读。</p>
         </div>
         <a class="btn btn-outline" href="/articles/">查看全部 32 篇文章</a>
@@ -1510,7 +1577,7 @@
     <section class="section-block" id="home-faq">
       <div class="section-header">
         <div>
-          <h2>常见问题 FAQ 速览</h2>
+          <h2 id="home-h2-faq">常见问题 FAQ 速览</h2>
           <p class="section-subtitle">提炼自 23 家待核验口径、锁定展示顺序、302 直达、AI 分流与 20 题/客户端联动的深度解答。</p>
         </div>
         <a class="btn btn-outline" href="/faq/">查看全站 FAQ 汇总</a>
@@ -1544,74 +1611,204 @@
     </section>
   
       </main>
-      <aside id="homeRightRail" class="home-right-rail" aria-label="首页快捷导览与精选入口">
+      <aside id="homeRightRail" class="home-right-rail" aria-label="内容速览与阅读辅助">
         <button id="homeRightRailToggle" class="home-rail-mobile-toggle" type="button" aria-expanded="false" aria-controls="homeRightRailBody">
-          <span>展开首页目录与快捷导览</span>
+          <span>展开内容目录与品牌速览</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M6 9l6 6 6-6"/>
           </svg>
         </button>
         <div id="homeRightRailBody" class="home-right-rail-body">
           
-    <section class="rail-card">
-      <h3>本页直达目录</h3>
-      <ul class="rail-list">
-        <li><a href="#recommendations">2027 推荐与客观选型</a></li>
-        <li><a href="#brand-directory">23 家建档品牌名录</a></li>
-        <li><a href="#price-comparison">套餐价格带对比标尺</a></li>
-        <li><a href="#core-questions">20 个核心研究问题</a></li>
-        <li><a href="#budget-tiers">免费 / 一元 / 便宜专题</a></li>
-        <li><a href="#ai-tools">AI 平台与专线协议</a></li>
-        <li><a href="#client-guides">六大系统客户端实操</a></li>
-        <li><a href="#latest-articles">最新深度长文精选</a></li>
-        <li><a href="#home-faq">首页常见问题 FAQ</a></li>
+    <section class="rail-card" id="rail-toc">
+      <h3>本页内容目录</h3>
+      <ul class="rail-list rail-toc-list">
+        <li class="rail-toc-h2"><a href="#home-h2-recommendations">2027 机场推荐与客观选型入口</a></li>
+        <li class="rail-toc-h2"><a href="#home-h2-brands">23 家机场品牌评测名录与主推品牌专题</a></li>
+        <li class="rail-toc-h2"><a href="#home-h2-price">23 家机场套餐价格带对比标尺</a></li>
+        <li class="rail-toc-h2"><a href="#home-h2-questions">20 个核心研究问题（含三节结构化长文拆解）</a></li>
+        <li class="rail-toc-h2"><a href="#home-h2-budget">免费、一元、一分与便宜机场专刊（各含 2 篇深度长文）</a></li>
+        <li class="rail-toc-sub"><a href="#home-h3-free">免费机场专题</a></li>
+        <li class="rail-toc-sub"><a href="#home-h3-oneyuan">一元机场专题</a></li>
+        <li class="rail-toc-sub"><a href="#home-h3-onecent">一分机场专题</a></li>
+        <li class="rail-toc-sub"><a href="#home-h3-cheap">便宜机场专题</a></li>
+        <li class="rail-toc-h2"><a href="#home-h2-ai">AI 工具导航与传输协议技术专题</a></li>
+        <li class="rail-toc-sub"><a href="#home-h3-aidir">主流 AI 平台与工具导航</a></li>
+        <li class="rail-toc-sub"><a href="#home-h3-tech">IEPL / IPLC 与 VLESS + Reality</a></li>
+        <li class="rail-toc-sub"><a href="#home-h3-diag">测速基准与网络诊断工具箱</a></li>
+        <li class="rail-toc-h2"><a href="#home-h2-clients">六大平台客户端配置实操入口（各含完整 10 步教程）</a></li>
+        <li class="rail-toc-h2"><a href="#home-h2-latest">最新专题深度长文精选</a></li>
+        <li class="rail-toc-h2"><a href="#home-h2-faq">常见问题 FAQ 速览</a></li>
       </ul>
     </section>
 
-    <section class="rail-card rail-card-jade">
-      <h3>按预算与特性筛选</h3>
-      <ul class="rail-list">
-        <li><a href="/directory/">打开可筛选名录（23家）</a></li>
-        <li><a href="/budget-tiers/cheap/">便宜机场专题（¥8 起 6家）</a></li>
-        <li><a href="/pricing-guide/">价格对比标尺（16家优惠码）</a></li>
-        <li><a href="/budget-tiers/free/">免费机场风险边界（2篇）</a></li>
-        <li><a href="/budget-tiers/one-yuan/">一元机场备用攻略（2篇）</a></li>
-        <li><a href="/budget-tiers/one-cent/">一分机场活动核验（2篇）</a></li>
+    <section class="rail-card rail-card-jade" id="rail-brands-quick">
+      <h3>23家机场品牌速览</h3>
+      <ul class="rail-brand-list" aria-label="23家机场起步价与线路速览">
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/shandianshu/">闪电鼠</a>
+          <span class="rail-brand-meta">¥8起 · IEPL+内网专线</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/dalaoyun/">大佬云</a>
+          <span class="rail-brand-meta">¥8起 · IEPL</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/yunjiexian/">云界线</a>
+          <span class="rail-brand-meta">¥8起 · IEPL</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/shenxing/">神行加速</a>
+          <span class="rail-brand-meta">¥8起 · IEPL</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/liulianyun/">榴莲云</a>
+          <span class="rail-brand-meta">¥8起 · IEPL</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/huanqiuti/">环球梯</a>
+          <span class="rail-brand-meta">¥8起 · 内网专线+IEPL</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/jilianyun/">极连云</a>
+          <span class="rail-brand-meta">¥18起 · IEPL</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/yuntu/">云图</a>
+          <span class="rail-brand-meta">¥20起 · IPLC专线</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/yinxingren/">隐形人</a>
+          <span class="rail-brand-meta">¥24起 · IPLC专线</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/muguang/">暮光加速</a>
+          <span class="rail-brand-meta">¥20起 · IPLC专线</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/tiziyun/">梯子云</a>
+          <span class="rail-brand-meta">¥25起 · IPLC专线</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/guangnianti/">光年梯</a>
+          <span class="rail-brand-meta">¥15起 · IEPL</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/langwang/">浪网</a>
+          <span class="rail-brand-meta">¥30起 · IPLC专线</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/guangsuyun/">光速云</a>
+          <span class="rail-brand-meta">¥24起 · IPLC专线</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/feiv/">飞V</a>
+          <span class="rail-brand-meta">¥25起 · IEPL</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/kunpeng/">鲲鹏加速</a>
+          <span class="rail-brand-meta">¥15起 · IPLC专线</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/bianyuanjiedian/">边缘节点</a>
+          <span class="rail-brand-meta">¥22起 · 待核验</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/xingdaomeng/">星岛梦</a>
+          <span class="rail-brand-meta">¥20起 · IPLC专线</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/shanyue/">闪跃</a>
+          <span class="rail-brand-meta">¥24起 · IEPL</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/lingdongyun/">灵动云</a>
+          <span class="rail-brand-meta">¥20起 · IPLC专线</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/shunyun/">瞬云</a>
+          <span class="rail-brand-meta">¥20起 · IPLC专线</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/ermaoyun/">二猫云</a>
+          <span class="rail-brand-meta">¥25起 · IEPL</span>
+        </li>
+        <li class="rail-brand-row">
+          <a class="rail-brand-name" href="/brands/sujie/">速界</a>
+          <span class="rail-brand-meta">¥15起 · IPLC专线</span>
+        </li>
       </ul>
     </section>
 
-    <section class="rail-card rail-card-ochre">
-      <h3>专线与协议速查</h3>
+    <section class="rail-card rail-card-ochre" id="rail-hot-topics">
+      <h3>热门专题</h3>
       <ul class="rail-list">
-        <li><a href="/tech-lab/iepl/">IEPL 专线解析（11家）</a></li>
-        <li><a href="/tech-lab/iplc/">IPLC 独享电路（11家）</a></li>
-        <li><a href="/tech-lab/vless-reality/">VLESS + Reality（全库23家）</a></li>
-        <li><a href="/tech-lab/speed-stability/">晚高峰单流测速基准</a></li>
-        <li><a href="/tools/diagnostics/">网络故障五步诊断箱</a></li>
+        <li><a href="/reviews/">2027机场推荐指南</a></li>
+        <li><a href="/pricing-guide/">机场价格比较</a></li>
+        <li><a href="/benchmarks/free-airport-security-and-limits/">免费机场使用注意事项</a></li>
+        <li><a href="/articles/one-yuan-airport-bandwidth-and-quota-reality/">一元机场与便宜机场区别</a></li>
+        <li><a href="/benchmarks/iplc-private-circuit-scenarios/">IEPL与IPLC技术区别</a></li>
+        <li><a href="/benchmarks/reliable-proxy-selection-for-beginners/">好用梯子推荐与选择方法</a></li>
       </ul>
     </section>
 
-    <section class="rail-card">
-      <h3>AI 与六端教程直达</h3>
-      <ul class="rail-list">
-        <li><a href="/ai-directory/">AI 平台导航（11项工具）</a></li>
-        <li><a href="/clients/windows/">Windows（TUN / WSL2）</a></li>
-        <li><a href="/clients/macos/">macOS（Apple Silicon）</a></li>
-        <li><a href="/clients/linux/">Linux（sing-box / 透明代理）</a></li>
-        <li><a href="/clients/ios/">iOS（Shadowrocket / Stash）</a></li>
-        <li><a href="/clients/android/">Android（分应用与保活）</a></li>
-        <li><a href="/clients/ipados/">iPadOS（分屏与规则同步）</a></li>
+    <section class="rail-card" id="rail-latest-articles">
+      <h3>最新文章</h3>
+      <ul class="rail-list rail-article-list">
+        <li class="rail-article-item">
+          <a class="rail-article-title" href="/articles/ai-coding-tools-network-setup-guide/">ChatGPT、Claude、Cursor与Codex网络连通实战：纯净IP分流、HTTP/2与终端代理排障</a>
+          <p class="rail-article-desc">全面拆解 ChatGPT、Claude、Gemini、Cursor、GitHub C…</p>
+          <span class="rail-article-date">更新：2026-12-18</span>
+        </li>
+        <li class="rail-article-item">
+          <a class="rail-article-title" href="/articles/cheap-airport-8-to-15-yuan-tier-audit/">便宜机场与便宜梯子选购实录：8元至15元档位9家建档样本的参数对照与核验法</a>
+          <p class="rail-article-desc">基于机场精选评测网真实建档数据，横向对照 ¥8 与 ¥15 档位共 9 家品牌的线路…</p>
+          <span class="rail-article-date">更新：2026-12-18</span>
+        </li>
+        <li class="rail-article-item">
+          <a class="rail-article-title" href="/articles/free-airport-node-sources-and-privacy-audit/">免费机场节点都从哪来？公共订阅的带宽争抢、流量审计与隐私风险深析</a>
+          <p class="rail-article-desc">从底层服务器供给、公共订阅带宽争抢模型、客户端隐私边界及合规替代路径四个角度深析免费…</p>
+          <span class="rail-article-date">更新：2026-12-18</span>
+        </li>
+        <li class="rail-article-item">
+          <a class="rail-article-title" href="/benchmarks/vless-reality-deployment-audit/">VLESS加Reality为什么成为主流标配？抗主动探测机制与客户端版本兼容实测</a>
+          <p class="rail-article-desc">深入拆解 VLESS 无状态轻量化架构与 Reality 借用真实外部站 TLS 指…</p>
+          <span class="rail-article-date">更新：2026-12-18</span>
+        </li>
+        <li class="rail-article-item">
+          <a class="rail-article-title" href="/benchmarks/split-routing-and-dns-leak-defense/">分流规则配置与DNS防泄漏实战：国内外流量精准分治与访问提速核心原理</a>
+          <p class="rail-article-desc">全面解释规则分流匹配优先级、Fake-IP 与 Redir-Host 两种 DNS …</p>
+          <span class="rail-article-date">更新：2026-12-18</span>
+        </li>
       </ul>
     </section>
 
-    <section class="rail-card rail-card-terracotta">
-      <h3>客观核验与透明披露</h3>
-      <p style="margin:0 0 8px;font-size:12.8px;color:var(--text-secondary);">全库保持统一展示规格，未采集实测的流量配额、倍率与吞吐统一标示<strong>待核验</strong>。</p>
+    <section class="rail-card rail-card-ochre" id="rail-faq-quick">
+      <h3>常见问题</h3>
       <ul class="rail-list">
-        <li><a href="/rankings/">独立排行与多维对比表</a></li>
-        <li><a href="/about/#standards">阅读独立评测三原则</a></li>
-        <li><a href="/about/#contact">勘误反馈（2026-12-18）</a></li>
+        <li><a href="#home-faq" title="首页精选评测 FAQ">为什么机场精选评测网在 23 家名录卡片里保留大量“待核验”标注，不直接给出测速榜单？</a></li>
+        <li><a href="/pricing-guide/#page-faq" title="套餐价格与倍率">为什么看懂“标称月费”还不够，必须计算折算倍率后的真实每 GB 流量成本？</a></li>
+        <li><a href="/budget-tiers/free/#page-faq" title="免费机场边界">公开免费机场订阅连上去之后，日常到底哪些事情能做、哪些操作绝对不能碰？</a></li>
+        <li><a href="/tech-lab/iepl/#page-faq" title="IEPL 专线优势">IEPL 专线机场到底解决了什么问题，哪些链路问题又是 IEPL 解决不了的？</a></li>
+        <li><a href="/ai-directory/#page-faq" title="AI 平台连通">为什么同一条美国节点能顺畅打开 ChatGPT 网页对话，可到了 Claude 却秒封或者弹验证？</a></li>
       </ul>
+      <div style="margin-top:8px;font-size:12.5px;"><a href="/faq/">查看全部 FAQ 汇总 &rarr;</a></div>
+    </section>
+
+    <section class="rail-card rail-card-jade" id="rail-ai-clients">
+      <h3>AI工具与客户端</h3>
+      <ul class="rail-list" style="margin-bottom:8px;">
+        <li><a href="/ai-directory/">AI工具导航（11项模型与编程工具）</a></li>
+        <li><a href="/clients/">六大平台代理软件总览</a></li>
+      </ul>
+      <div class="rail-os-pills">
+        <a class="rail-os-pill" href="/clients/windows/">Windows</a>
+        <a class="rail-os-pill" href="/clients/macos/">macOS</a>
+        <a class="rail-os-pill" href="/clients/linux/">Linux</a>
+        <a class="rail-os-pill" href="/clients/ios/">iOS</a>
+        <a class="rail-os-pill" href="/clients/android/">Android</a>
+        <a class="rail-os-pill" href="/clients/ipados/">iPadOS</a>
+      </div>
     </section>
   
         </div>

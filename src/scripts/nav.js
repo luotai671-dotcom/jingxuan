@@ -108,19 +108,33 @@
     });
   });
 
-  // Homepage right rail mobile accordion toggle
-  const homeRightRail = document.getElementById('homeRightRail');
-  const homeRightRailToggle = document.getElementById('homeRightRailToggle');
-  if (homeRightRail && homeRightRailToggle) {
-    homeRightRailToggle.addEventListener('click', () => {
-      const expanded = homeRightRail.classList.toggle('is-expanded');
-      homeRightRailToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      const labelEl = homeRightRailToggle.querySelector('span');
+  // Homepage left & right auxiliary rail mobile accordion toggles
+  function wireMobileRailToggle(containerId, toggleId, collapsedText, expandedText) {
+    const container = document.getElementById(containerId);
+    const toggle = document.getElementById(toggleId);
+    if (!container || !toggle) return;
+    toggle.addEventListener('click', () => {
+      const expanded = container.classList.toggle('is-expanded');
+      toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      const labelEl = toggle.querySelector('span');
       if (labelEl) {
-        labelEl.textContent = expanded ? '收起首页目录与快捷导览' : '展开首页目录与快捷导览';
+        labelEl.textContent = expanded ? expandedText : collapsedText;
       }
     });
   }
+
+  wireMobileRailToggle(
+    'homeLeftModules',
+    'homeLeftModulesToggle',
+    '展开研究与选购导航',
+    '收起研究与选购导航'
+  );
+  wireMobileRailToggle(
+    'homeRightRail',
+    'homeRightRailToggle',
+    '展开内容目录与品牌速览',
+    '收起内容目录与品牌速览'
+  );
 
   // Progressive fallback when viewing HTML directly via local file protocol
   if (window.location.protocol === 'file:') {

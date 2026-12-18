@@ -270,6 +270,14 @@
 <ol><li>核对本地系统时间误差是否在 30 秒内（VLESS 与 TLS 握手严格依赖标准时钟）；</li><li>确认客户端处于 Rule 规则分流模式而非误开 Global 全局模式；</li><li>排查系统私人 DNS 或浏览器自带安全 DNS 抢先解析引发的风控分流偏差；</li><li>验证订阅域名当前网络可达或前往官网面板切换备用订阅地址；</li><li>对比同机场另一接入点（如由香港换日本、由 TCP 切换其他支持协议）定位单节点或本地宽带限制。</li></ol><p>深入长文：<a href="/benchmarks/split-routing-and-dns-leak-defense/">分流规则配置与DNS防泄漏实战（JX-14）</a> · <a href="/benchmarks/subscription-format-and-node-hygiene/">订阅链接无法更新排查（JX-15）</a></p>
 <h2 id="sec-2">二、高频异常症状–根因–解法速查表</h2>
 <div class="table-wrap"><table><thead><tr><th>常见故障现象</th><th>核心根因定位</th><th>标准排查解决步骤</th></tr></thead><tbody><tr><td><strong>全节点测速超时</strong></td><td>本机系统时钟偏差超过 60 秒或订阅 Token 失效</td><td>开启操作系统网络时间自动同步，再尝试刷新或重置订阅链接</td></tr><tr><td><strong>浏览器通畅但 CLI / IDE 报连接重置</strong></td><td>命令行与后台插件未走 WinINET / 系统 HTTP 代理</td><td>在客户端安装系统服务并开启 TUN 虚拟网卡，或配置终端代理端口</td></tr><tr><td><strong>关闭软件后本机完全断网</strong></td><td>异常退出导致系统代理端口 `127.0.0.1` 未自动清理</td><td>打开操作系统网络代理设置，手动关掉残余代理开关即可恢复</td></tr><tr><td><strong>国内 App 变慢或消耗机场流量</strong></td><td>误选全局模式、规则过期或国产系统私人 DNS 抢答</td><td>切回 Rule 规则模式、更新最新 GeoSite/GeoIP 规则并在 Android 关掉私人 DNS</td></tr><tr><td><strong>AI 平台弹出地区不支持警告</strong></td><td>分流规则错指香港节点或共用低信誉公网出口 IP</td><td>在策略组锁定非港日/新/美洁净节点，避开万人共用极低价池</td></tr></tbody></table></div>
+<h2 id="ip-purity">三、IP 归属与纯净度检测实操方法</h2>
+<p>使用 ChatGPT、Claude、Gemini 或观看流媒体前，需先核查当前代理出口 IP 的归属地区、ASN 类型（数据中心托管段还是常规 ISP 段）以及风控信誉状况：首先在客户端确认策略组已选中日本、新加坡或美国等非香港落地节点；其次访问常规 IP 归属检测页核查国家代码与城市识别是否一致（排查广播 IP 漂移问题）；最后尝试在无痕窗口访问目标 AI 登录页或流媒体测试页，若出现连续人机验证或地区封锁，则应更换同一服务商下的冷门低并发落地节点。详细 AI 连通分流设置可参阅 <a href="/articles/ai-coding-tools-network-setup-guide/">AI 编程工具网络连通实战（A-11）</a>。</p>
+<h2 id="dns-leak">四、DNS 泄漏检测与防泄漏核验步骤</h2>
+<p>DNS 泄漏表现为“网页流量虽然走了代理，但域名解析请求却直接通过本地宽带运营商 DNS 服务器明文发出”，不仅暴露访问意图，还容易把海外域名解析到失效 IP 或触发 CDN 绕远。标准核验分为三步：第一步，在客户端内核设置启用 Fake-IP 或分流 DNS（国内域名使用本地加密 DoH，境外域名强制由远端节点代为解析）；第二步，打开 Chrome 或 Edge 浏览器设置，关闭内置“使用安全 DNS”以避免浏览器绕开客户端接管抢先解析；第三步，运行多节点 DNS 泄漏自检页，确认最终出现的境外域名解析服务器均属于节点所在国家或上游公共 DNS，且不含国内宽带运营商解析点。原理细节见 <a href="/benchmarks/split-routing-and-dns-leak-defense/">DNS 防泄漏实战指南（JX-14）</a>。</p>
+<h2 id="webrtc-check">五、WebRTC 检测与真实出口 IP 防暴露排查</h2>
+<p>现代浏览器在启用 WebRTC 实时音视频通信接口时，可能会向 STUN/ICE 服务器发送 UDP 探测请求；如果代理客户端未打开 TUN 全接管或只配置了传统 HTTP 代理，浏览器有概率通过底层网卡绕过代理暴露真实的本地局域网 IP 甚至公网宽带 IP。排查步骤：一、若长期使用浏览器与网页应用，建议在桌面客户端开启 TUN 虚拟网卡模式接管非 HTTP UDP 流量；二、若仅依赖浏览器代理端口，可在 Edge/Chrome 隐私安全设置或策略里限制 WebRTC 仅使用代理接口并关闭非代理 UDP 直连通道；三、打开任意 WebRTC 测试面板核查 Candidate 列表，确认结果中未漏出真实宽带公网地址后再进行高敏感区域操作。</p>
+<h2 id="latency-loss">六、晚高峰延迟与丢包持续测试方法</h2>
+<p>判断线路是否真正适合长期主力使用，不能只凭客户端列表里一次 TCP Ping 毫秒数，必须观察晚高峰 20:00–23:30 的延迟波动幅度与持续丢包率：第一，选择常连的 2–3 个主力节点（切忌频繁运行全节点批量测速脚本白白浪费月流量），在 21:00 左右连续开启十分钟长连接（例如 SSH 保活窗口或浏览器单线程下载测试包）；第二，重点盯住速度曲线是否稳在 20–80 Mbps 以上且无断崖式掉零，而非追求凌晨闲时数百兆跑分；第三，对照自己家庭的电信、联通或移动宽带类型，连续记录三天晚高峰是否出现同一时间段规律性重连。详细指标定义见 <a href="/tech-lab/speed-stability/">跨境测速与稳态基准</a>。</p>
     </article>
     
   
@@ -280,6 +288,10 @@
       <ul class="rail-list">
         <li><a href="#sec-1">一、五步日常故障自查顺序</a></li>
         <li><a href="#sec-2">二、高频异常症状–根因–解法速查表</a></li>
+        <li><a href="#ip-purity">三、IP 归属与纯净度检测实操方法</a></li>
+        <li><a href="#dns-leak">四、DNS 泄漏检测与防泄漏核验步骤</a></li>
+        <li><a href="#webrtc-check">五、WebRTC 检测与真实出口 IP 防暴露排查</a></li>
+        <li><a href="#latency-loss">六、晚高峰延迟与丢包持续测试方法</a></li>
       </ul>
     </section>
 <section class="rail-card rail-card-jade">

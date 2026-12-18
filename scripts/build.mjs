@@ -274,7 +274,7 @@ function renderHomepageMain(site, questions, brands, specialArticles, homeFaqs) 
     <section class="section-block" id="recommendations">
       <div class="section-header">
         <div>
-          <h2>2027 机场推荐与客观选型入口</h2>
+          <h2 id="home-h2-recommendations">2027 机场推荐与客观选型入口</h2>
           <p class="section-subtitle">按真实使用场景与预算分层切入，所有排序与对比均明确标注评价维度、样本状态与商业披露。</p>
         </div>
         <a class="btn btn-outline" href="/rankings/">查看独立排行与多维对比</a>
@@ -311,7 +311,7 @@ function renderHomepageMain(site, questions, brands, specialArticles, homeFaqs) 
     <section class="section-block" id="brand-directory">
       <div class="section-header">
         <div>
-          <h2>23 家机场品牌评测名录与主推品牌专题</h2>
+          <h2 id="home-h2-brands">23 家机场品牌评测名录与主推品牌专题</h2>
           <p class="section-subtitle">按锁定展示顺序（#01–#23）统一展示，全部卡片采用均等规格，未核实实测指标均如实标注待核验。</p>
         </div>
         <a class="btn btn-outline" href="/directory/">打开可筛选名录页</a>
@@ -349,7 +349,7 @@ function renderHomepageMain(site, questions, brands, specialArticles, homeFaqs) 
     <section class="section-block" id="price-comparison">
       <div class="section-header">
         <div>
-          <h2>23 家机场套餐价格带对比标尺</h2>
+          <h2 id="home-h2-price">23 家机场套餐价格带对比标尺</h2>
           <p class="section-subtitle">基于已建档 23 家起步月费分布整理（8 元至 30 元区间），点击品牌名直达独立详情页。</p>
         </div>
         <a class="btn btn-outline" href="/pricing-guide/">查看完整定价标尺</a>
@@ -375,7 +375,7 @@ function renderHomepageMain(site, questions, brands, specialArticles, homeFaqs) 
     <section class="section-block" id="core-questions">
       <div class="section-header">
         <div>
-          <h2>20 个核心研究问题（含三节结构化长文拆解）</h2>
+          <h2 id="home-h2-questions">20 个核心研究问题（含三节结构化长文拆解）</h2>
           <p class="section-subtitle">每道核心问题对应一篇 1500–2000 字独立长文（<code>/benchmarks/&lt;slug&gt;/</code>），首页显式展示三大内容小节（背景概念 / 判断步骤 / 场景与注意事项）。</p>
         </div>
         <a class="btn btn-outline" href="/articles/">查看全站 32 篇研究目录</a>
@@ -389,7 +389,7 @@ function renderHomepageMain(site, questions, brands, specialArticles, homeFaqs) 
     <section class="section-block" id="budget-tiers">
       <div class="section-header">
         <div>
-          <h2>免费、一元、一分与便宜机场专刊（各含 2 篇深度长文）</h2>
+          <h2 id="home-h2-budget">免费、一元、一分与便宜机场专刊（各含 2 篇深度长文）</h2>
           <p class="section-subtitle">客观区分低门槛试错渠道与安全边界，避免被极端营销词误导。</p>
         </div>
         <a class="btn btn-outline" href="/budget-tiers/">查看低价专刊总览</a>
@@ -397,25 +397,25 @@ function renderHomepageMain(site, questions, brands, specialArticles, homeFaqs) 
       <div class="grid-4">
         <article class="card">
           <span class="badge badge-terracotta">2篇深析长文</span>
-          <h3>免费机场专题</h3>
+          <h3 id="home-h3-free" data-toc="h3">免费机场专题</h3>
           <p>评估公共节点的存活周期、带宽争抢以及不登录敏感账号的安全红线。</p>
           <div class="card-footer-actions"><a class="btn btn-outline" href="/budget-tiers/free/">进入专题</a></div>
         </article>
         <article class="card">
           <span class="badge badge-claret">2篇深析长文</span>
-          <h3>一元机场专题</h3>
+          <h3 id="home-h3-oneyuan" data-toc="h3">一元机场专题</h3>
           <p>解析一元月付套餐的隐性限速阈值、备用容灾配置与正价续费落差。</p>
           <div class="card-footer-actions"><a class="btn btn-outline" href="/budget-tiers/one-yuan/">进入专题</a></div>
         </article>
         <article class="card">
           <span class="badge badge-ochre">2篇深析长文</span>
-          <h3>一分机场专题</h3>
+          <h3 id="home-h3-onecent" data-toc="h3">一分机场专题</h3>
           <p>核验一分钱试用活动的设备绑定门槛、自动续费条款与过渡选型方法。</p>
           <div class="card-footer-actions"><a class="btn btn-outline" href="/budget-tiers/one-cent/">进入专题</a></div>
         </article>
         <article class="card">
           <span class="badge badge-jade">2篇深析长文</span>
-          <h3>便宜机场专题</h3>
+          <h3 id="home-h3-cheap" data-toc="h3">便宜机场专题</h3>
           <p>汇总 8–15 元建档 9 家样本与倍率折算模型，筛选真正高性价比的实用方案。</p>
           <div class="card-footer-actions"><a class="btn btn-outline" href="/budget-tiers/cheap/">进入专题</a></div>
         </article>
@@ -426,20 +426,20 @@ function renderHomepageMain(site, questions, brands, specialArticles, homeFaqs) 
     <section class="section-block" id="ai-tools">
       <div class="section-header">
         <div>
-          <h2>AI 工具导航与传输协议技术专题</h2>
+          <h2 id="home-h2-ai">AI 工具导航与传输协议技术专题</h2>
           <p class="section-subtitle">覆盖 ChatGPT、Claude、Gemini、Cursor、Copilot、Codex 及多模态工具连通实务，并梳理专线电路与 VLESS 协议。</p>
         </div>
       </div>
       <div class="grid-3">
         <article class="card">
           <span class="badge badge-jade">11项工具导航</span>
-          <h3>主流 AI 平台与工具导航</h3>
+          <h3 id="home-h3-aidir" data-toc="h3">主流 AI 平台与工具导航</h3>
           <p>含工具定位、使用流程、出口地区与纯净度要求及常见故障排查，并配两篇专项实战长文。</p>
           <div class="card-footer-actions"><a class="btn btn-primary" href="/ai-directory/">打开 AI 工具导航</a></div>
         </article>
         <article class="card" id="tech-topics">
           <span class="badge badge-claret">专线与协议</span>
-          <h3>IEPL / IPLC 与 VLESS + Reality</h3>
+          <h3 id="home-h3-tech" data-toc="h3">IEPL / IPLC 与 VLESS + Reality</h3>
           <p>关联 23 家建档品牌线路分布，深入对比二层以太网专线、独享国际电路及 VLESS 协议特性。</p>
           <div class="card-footer-actions">
             <a class="btn btn-outline" href="/tech-lab/iepl/">IEPL 解析</a>
@@ -449,7 +449,7 @@ function renderHomepageMain(site, questions, brands, specialArticles, homeFaqs) 
         </article>
         <article class="card">
           <span class="badge badge-neutral">测速与诊断</span>
-          <h3>测速基准与网络诊断工具箱</h3>
+          <h3 id="home-h3-diag" data-toc="h3">测速基准与网络诊断工具箱</h3>
           <p>提供单线程吞吐测法、DNS 泄漏验证、Fake-IP/Redir-Host 对照与订阅故障排查清单。</p>
           <div class="card-footer-actions">
             <a class="btn btn-outline" href="/tech-lab/speed-stability/">稳态基准</a>
@@ -463,7 +463,7 @@ function renderHomepageMain(site, questions, brands, specialArticles, homeFaqs) 
     <section class="section-block" id="client-guides">
       <div class="section-header">
         <div>
-          <h2>六大平台客户端配置实操入口（各含完整 10 步教程）</h2>
+          <h2 id="home-h2-clients">六大平台客户端配置实操入口（各含完整 10 步教程）</h2>
           <p class="section-subtitle">全部 23 家建档品牌均支持 VLESS 协议，可按下方系统教程完成选型、安装、DNS 设置与 TUN/故障排查。</p>
         </div>
         <a class="btn btn-outline" href="/clients/">软件总览</a>
@@ -506,7 +506,7 @@ function renderHomepageMain(site, questions, brands, specialArticles, homeFaqs) 
     <section class="section-block" id="latest-articles">
       <div class="section-header">
         <div>
-          <h2>最新专题深度长文精选</h2>
+          <h2 id="home-h2-latest">最新专题深度长文精选</h2>
           <p class="section-subtitle">精选低价专题、选型战略与 AI 工具深度长文，全站 32 篇独立长文可于目录页一览阅读。</p>
         </div>
         <a class="btn btn-outline" href="/articles/">查看全部 32 篇文章</a>
@@ -520,7 +520,7 @@ function renderHomepageMain(site, questions, brands, specialArticles, homeFaqs) 
     <section class="section-block" id="home-faq">
       <div class="section-header">
         <div>
-          <h2>常见问题 FAQ 速览</h2>
+          <h2 id="home-h2-faq">常见问题 FAQ 速览</h2>
           <p class="section-subtitle">提炼自 23 家待核验口径、锁定展示顺序、302 直达、AI 分流与 20 题/客户端联动的深度解答。</p>
         </div>
         <a class="btn btn-outline" href="/faq/">查看全站 FAQ 汇总</a>
@@ -1553,7 +1553,11 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       rightRailHtml: buildRightRailHtml({
         toc: [
           { label: '一、五步日常故障自查顺序', href: '#sec-1' },
-          { label: '二、高频异常症状–根因–解法速查表', href: '#sec-2' }
+          { label: '二、高频异常症状–根因–解法速查表', href: '#sec-2' },
+          { label: '三、IP 归属与纯净度检测实操方法', href: '#ip-purity' },
+          { label: '四、DNS 泄漏检测与防泄漏核验步骤', href: '#dns-leak' },
+          { label: '五、WebRTC 检测与真实出口 IP 防暴露排查', href: '#webrtc-check' },
+          { label: '六、晚高峰延迟与丢包持续测试方法', href: '#latency-loss' }
         ],
         clients: OS_RECOMMENDED_CLIENTS.windows,
         faults: [
@@ -1582,6 +1586,26 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
           id: 'sec-2',
           h2: '二、高频异常症状–根因–解法速查表',
           body: '<div class="table-wrap"><table><thead><tr><th>常见故障现象</th><th>核心根因定位</th><th>标准排查解决步骤</th></tr></thead><tbody><tr><td><strong>全节点测速超时</strong></td><td>本机系统时钟偏差超过 60 秒或订阅 Token 失效</td><td>开启操作系统网络时间自动同步，再尝试刷新或重置订阅链接</td></tr><tr><td><strong>浏览器通畅但 CLI / IDE 报连接重置</strong></td><td>命令行与后台插件未走 WinINET / 系统 HTTP 代理</td><td>在客户端安装系统服务并开启 TUN 虚拟网卡，或配置终端代理端口</td></tr><tr><td><strong>关闭软件后本机完全断网</strong></td><td>异常退出导致系统代理端口 `127.0.0.1` 未自动清理</td><td>打开操作系统网络代理设置，手动关掉残余代理开关即可恢复</td></tr><tr><td><strong>国内 App 变慢或消耗机场流量</strong></td><td>误选全局模式、规则过期或国产系统私人 DNS 抢答</td><td>切回 Rule 规则模式、更新最新 GeoSite/GeoIP 规则并在 Android 关掉私人 DNS</td></tr><tr><td><strong>AI 平台弹出地区不支持警告</strong></td><td>分流规则错指香港节点或共用低信誉公网出口 IP</td><td>在策略组锁定非港日/新/美洁净节点，避开万人共用极低价池</td></tr></tbody></table></div>'
+        },
+        {
+          id: 'ip-purity',
+          h2: '三、IP 归属与纯净度检测实操方法',
+          body: '<p>使用 ChatGPT、Claude、Gemini 或观看流媒体前，需先核查当前代理出口 IP 的归属地区、ASN 类型（数据中心托管段还是常规 ISP 段）以及风控信誉状况：首先在客户端确认策略组已选中日本、新加坡或美国等非香港落地节点；其次访问常规 IP 归属检测页核查国家代码与城市识别是否一致（排查广播 IP 漂移问题）；最后尝试在无痕窗口访问目标 AI 登录页或流媒体测试页，若出现连续人机验证或地区封锁，则应更换同一服务商下的冷门低并发落地节点。详细 AI 连通分流设置可参阅 <a href="/articles/ai-coding-tools-network-setup-guide/">AI 编程工具网络连通实战（A-11）</a>。</p>'
+        },
+        {
+          id: 'dns-leak',
+          h2: '四、DNS 泄漏检测与防泄漏核验步骤',
+          body: '<p>DNS 泄漏表现为“网页流量虽然走了代理，但域名解析请求却直接通过本地宽带运营商 DNS 服务器明文发出”，不仅暴露访问意图，还容易把海外域名解析到失效 IP 或触发 CDN 绕远。标准核验分为三步：第一步，在客户端内核设置启用 Fake-IP 或分流 DNS（国内域名使用本地加密 DoH，境外域名强制由远端节点代为解析）；第二步，打开 Chrome 或 Edge 浏览器设置，关闭内置“使用安全 DNS”以避免浏览器绕开客户端接管抢先解析；第三步，运行多节点 DNS 泄漏自检页，确认最终出现的境外域名解析服务器均属于节点所在国家或上游公共 DNS，且不含国内宽带运营商解析点。原理细节见 <a href="/benchmarks/split-routing-and-dns-leak-defense/">DNS 防泄漏实战指南（JX-14）</a>。</p>'
+        },
+        {
+          id: 'webrtc-check',
+          h2: '五、WebRTC 检测与真实出口 IP 防暴露排查',
+          body: '<p>现代浏览器在启用 WebRTC 实时音视频通信接口时，可能会向 STUN/ICE 服务器发送 UDP 探测请求；如果代理客户端未打开 TUN 全接管或只配置了传统 HTTP 代理，浏览器有概率通过底层网卡绕过代理暴露真实的本地局域网 IP 甚至公网宽带 IP。排查步骤：一、若长期使用浏览器与网页应用，建议在桌面客户端开启 TUN 虚拟网卡模式接管非 HTTP UDP 流量；二、若仅依赖浏览器代理端口，可在 Edge/Chrome 隐私安全设置或策略里限制 WebRTC 仅使用代理接口并关闭非代理 UDP 直连通道；三、打开任意 WebRTC 测试面板核查 Candidate 列表，确认结果中未漏出真实宽带公网地址后再进行高敏感区域操作。</p>'
+        },
+        {
+          id: 'latency-loss',
+          h2: '六、晚高峰延迟与丢包持续测试方法',
+          body: '<p>判断线路是否真正适合长期主力使用，不能只凭客户端列表里一次 TCP Ping 毫秒数，必须观察晚高峰 20:00–23:30 的延迟波动幅度与持续丢包率：第一，选择常连的 2–3 个主力节点（切忌频繁运行全节点批量测速脚本白白浪费月流量），在 21:00 左右连续开启十分钟长连接（例如 SSH 保活窗口或浏览器单线程下载测试包）；第二，重点盯住速度曲线是否稳在 20–80 Mbps 以上且无断崖式掉零，而非追求凌晨闲时数百兆跑分；第三，对照自己家庭的电信、联通或移动宽带类型，连续记录三天晚高峰是否出现同一时间段规律性重连。详细指标定义见 <a href="/tech-lab/speed-stability/">跨境测速与稳态基准</a>。</p>'
         }
       ]
     },
@@ -1939,76 +1963,192 @@ async function build() {
       contactType: 'editorial'
     }
   };
-function renderHomepageRightRail(site, brands) {
-  const entry8Count = brands.filter((b) => b.price <= 10).length;
-  const ieplCount = brands.filter((b) => b.routeType === 'iepl').length;
-  const iplcCount = brands.filter((b) => b.routeType === 'iplc').length;
-  const couponCount = brands.filter((b) => b.hasCoupon).length;
+function extractHomeToc(html) {
+  const items = [];
+  const regex = /<(h2|h3)\b([^>]*)>([\s\S]*?)<\/\1>/gi;
+  let m;
+  while ((m = regex.exec(html)) !== null) {
+    const tag = m[1].toLowerCase();
+    const attrs = m[2] || '';
+    const idMatch = attrs.match(/\bid="([^"]+)"/i);
+    if (!idMatch) continue;
+    if (tag === 'h3' && !/data-toc="h3"/i.test(attrs)) continue;
+    const label = m[3].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (!label) continue;
+    items.push({ level: tag, id: idMatch[1], label });
+  }
+  return items;
+}
 
+function renderHomepageLeftModules() {
   return `
     <section class="rail-card">
-      <h3>本页直达目录</h3>
+      <h3>机场选购指南</h3>
       <ul class="rail-list">
-        <li><a href="#recommendations">2027 推荐与客观选型</a></li>
-        <li><a href="#brand-directory">23 家建档品牌名录</a></li>
-        <li><a href="#price-comparison">套餐价格带对比标尺</a></li>
-        <li><a href="#core-questions">20 个核心研究问题</a></li>
-        <li><a href="#budget-tiers">免费 / 一元 / 便宜专题</a></li>
-        <li><a href="#ai-tools">AI 平台与专线协议</a></li>
-        <li><a href="#client-guides">六大系统客户端实操</a></li>
-        <li><a href="#latest-articles">最新深度长文精选</a></li>
-        <li><a href="#home-faq">首页常见问题 FAQ</a></li>
+        <li><a href="/benchmarks/reliable-proxy-selection-for-beginners/">新手如何选择机场</a></li>
+        <li><a href="/pricing-guide/">机场套餐如何比较</a></li>
+        <li><a href="/benchmarks/tier-plan-selection-monthly-vs-annual/">月付与年付如何选择</a></li>
+        <li><a href="/benchmarks/budget-airport-price-per-gb-model/">低价机场需要注意什么</a></li>
       </ul>
     </section>
 
     <section class="rail-card rail-card-jade">
-      <h3>按预算与特性筛选</h3>
+      <h3>线路技术索引</h3>
       <ul class="rail-list">
-        <li><a href="/directory/">打开可筛选名录（${brands.length}家）</a></li>
-        <li><a href="/budget-tiers/cheap/">便宜机场专题（¥8 起 ${entry8Count}家）</a></li>
-        <li><a href="/pricing-guide/">价格对比标尺（${couponCount}家优惠码）</a></li>
-        <li><a href="/budget-tiers/free/">免费机场风险边界（2篇）</a></li>
-        <li><a href="/budget-tiers/one-yuan/">一元机场备用攻略（2篇）</a></li>
-        <li><a href="/budget-tiers/one-cent/">一分机场活动核验（2篇）</a></li>
+        <li><a href="/tech-lab/iepl/">IEPL专线技术</a></li>
+        <li><a href="/tech-lab/iplc/">IPLC专线技术</a></li>
+        <li><a href="/tech-lab/vless-reality/">VLESS协议</a></li>
+        <li><a href="/benchmarks/vless-reality-deployment-audit/">Reality协议</a></li>
+        <li><a href="/tech-lab/speed-stability/">网络延迟与稳定性</a></li>
       </ul>
     </section>
 
     <section class="rail-card rail-card-ochre">
-      <h3>专线与协议速查</h3>
+      <h3>价格专题</h3>
       <ul class="rail-list">
-        <li><a href="/tech-lab/iepl/">IEPL 专线解析（${ieplCount}家）</a></li>
-        <li><a href="/tech-lab/iplc/">IPLC 独享电路（${iplcCount}家）</a></li>
-        <li><a href="/tech-lab/vless-reality/">VLESS + Reality（全库23家）</a></li>
-        <li><a href="/tech-lab/speed-stability/">晚高峰单流测速基准</a></li>
-        <li><a href="/tools/diagnostics/">网络故障五步诊断箱</a></li>
+        <li><a href="/budget-tiers/free/">免费机场</a></li>
+        <li><a href="/budget-tiers/one-yuan/">一元机场</a></li>
+        <li><a href="/budget-tiers/one-cent/">一分机场</a></li>
+        <li><a href="/budget-tiers/cheap/">便宜机场</a></li>
+        <li><a href="/articles/cheap-airport-8-to-15-yuan-tier-audit/">高性价比机场</a></li>
       </ul>
     </section>
 
     <section class="rail-card">
-      <h3>AI 与六端教程直达</h3>
-      <ul class="rail-list">
-        <li><a href="/ai-directory/">AI 平台导航（11项工具）</a></li>
-        <li><a href="/clients/windows/">Windows（TUN / WSL2）</a></li>
-        <li><a href="/clients/macos/">macOS（Apple Silicon）</a></li>
-        <li><a href="/clients/linux/">Linux（sing-box / 透明代理）</a></li>
-        <li><a href="/clients/ios/">iOS（Shadowrocket / Stash）</a></li>
-        <li><a href="/clients/android/">Android（分应用与保活）</a></li>
-        <li><a href="/clients/ipados/">iPadOS（分屏与规则同步）</a></li>
-      </ul>
+      <h3>客户端教程</h3>
+      <div class="rail-os-pills">
+        <a class="rail-os-pill" href="/clients/windows/">Windows</a>
+        <a class="rail-os-pill" href="/clients/macos/">macOS</a>
+        <a class="rail-os-pill" href="/clients/linux/">Linux</a>
+        <a class="rail-os-pill" href="/clients/ios/">iOS</a>
+        <a class="rail-os-pill" href="/clients/android/">Android</a>
+        <a class="rail-os-pill" href="/clients/ipados/">iPadOS</a>
+      </div>
     </section>
 
     <section class="rail-card rail-card-terracotta">
-      <h3>客观核验与透明披露</h3>
-      <p style="margin:0 0 8px;font-size:12.8px;color:var(--text-secondary);">全库保持统一展示规格，未采集实测的流量配额、倍率与吞吐统一标示<strong>待核验</strong>。</p>
+      <h3>网络诊断工具</h3>
       <ul class="rail-list">
-        <li><a href="/rankings/">独立排行与多维对比表</a></li>
-        <li><a href="/about/#standards">阅读独立评测三原则</a></li>
-        <li><a href="/about/#contact">勘误反馈（${escapeHtml(site.updatedAt)}）</a></li>
+        <li><a href="/tools/diagnostics/#ip-purity">IP归属与纯净度检测</a></li>
+        <li><a href="/tools/diagnostics/#dns-leak">DNS泄漏检测</a></li>
+        <li><a href="/tools/diagnostics/#webrtc-check">WebRTC检测</a></li>
+        <li><a href="/tools/diagnostics/#latency-loss">延迟与丢包测试</a></li>
       </ul>
     </section>
   `;
 }
 
+function renderHomepageRightRail({ brands, allArticles, faqsByPath, homeToc }) {
+  const tocItemsHtml = homeToc
+    .map((item) => {
+      const cls = item.level === 'h3' ? 'rail-toc-sub' : 'rail-toc-h2';
+      return `<li class="${cls}"><a href="#${escapeHtml(item.id)}">${escapeHtml(item.label)}</a></li>`;
+    })
+    .join('\n        ');
+
+  const brandRowsHtml = brands
+    .map((b) => {
+      const routeShort = b.route ? b.route : '待核验';
+      return `<li class="rail-brand-row">
+          <a class="rail-brand-name" href="${escapeHtml(b.detailUrl)}">${escapeHtml(b.name)}</a>
+          <span class="rail-brand-meta">¥${escapeHtml(b.price)}起 · ${escapeHtml(routeShort)}</span>
+        </li>`;
+    })
+    .join('\n        ');
+
+  const recentIds = ['A-11', 'A-06', 'A-01', 'JX-07', 'JX-14'];
+  const recentArticles = recentIds
+    .map((id) => allArticles.find((a) => a.id === id))
+    .filter(Boolean);
+  const recentHtml = recentArticles
+    .map((a) => {
+      const snippet = a.description.length > 42 ? `${a.description.slice(0, 42)}…` : a.description;
+      return `<li class="rail-article-item">
+          <a class="rail-article-title" href="${escapeHtml(a.url)}">${escapeHtml(a.title)}</a>
+          <p class="rail-article-desc">${escapeHtml(snippet)}</p>
+          <span class="rail-article-date">更新：${escapeHtml(a.updatedAt)}</span>
+        </li>`;
+    })
+    .join('\n        ');
+
+  const faqPickSpecs = [
+    { path: '/', anchor: '#home-faq', label: '首页精选评测 FAQ' },
+    { path: '/pricing-guide/', anchor: '/pricing-guide/#page-faq', label: '套餐价格与倍率' },
+    { path: '/budget-tiers/free/', anchor: '/budget-tiers/free/#page-faq', label: '免费机场边界' },
+    { path: '/tech-lab/iepl/', anchor: '/tech-lab/iepl/#page-faq', label: 'IEPL 专线优势' },
+    { path: '/ai-directory/', anchor: '/ai-directory/#page-faq', label: 'AI 平台连通' }
+  ];
+  const faqItemsHtml = faqPickSpecs
+    .map((spec) => {
+      const firstFaq = (faqsByPath[spec.path] || [])[0];
+      if (!firstFaq) return '';
+      return `<li><a href="${escapeHtml(spec.anchor)}" title="${escapeHtml(spec.label)}">${escapeHtml(firstFaq.q)}</a></li>`;
+    })
+    .filter(Boolean)
+    .join('\n        ');
+
+  return `
+    <section class="rail-card" id="rail-toc">
+      <h3>本页内容目录</h3>
+      <ul class="rail-list rail-toc-list">
+        ${tocItemsHtml}
+      </ul>
+    </section>
+
+    <section class="rail-card rail-card-jade" id="rail-brands-quick">
+      <h3>23家机场品牌速览</h3>
+      <ul class="rail-brand-list" aria-label="23家机场起步价与线路速览">
+        ${brandRowsHtml}
+      </ul>
+    </section>
+
+    <section class="rail-card rail-card-ochre" id="rail-hot-topics">
+      <h3>热门专题</h3>
+      <ul class="rail-list">
+        <li><a href="/reviews/">2027机场推荐指南</a></li>
+        <li><a href="/pricing-guide/">机场价格比较</a></li>
+        <li><a href="/benchmarks/free-airport-security-and-limits/">免费机场使用注意事项</a></li>
+        <li><a href="/articles/one-yuan-airport-bandwidth-and-quota-reality/">一元机场与便宜机场区别</a></li>
+        <li><a href="/benchmarks/iplc-private-circuit-scenarios/">IEPL与IPLC技术区别</a></li>
+        <li><a href="/benchmarks/reliable-proxy-selection-for-beginners/">好用梯子推荐与选择方法</a></li>
+      </ul>
+    </section>
+
+    <section class="rail-card" id="rail-latest-articles">
+      <h3>最新文章</h3>
+      <ul class="rail-list rail-article-list">
+        ${recentHtml}
+      </ul>
+    </section>
+
+    <section class="rail-card rail-card-ochre" id="rail-faq-quick">
+      <h3>常见问题</h3>
+      <ul class="rail-list">
+        ${faqItemsHtml}
+      </ul>
+      <div style="margin-top:8px;font-size:12.5px;"><a href="/faq/">查看全部 FAQ 汇总 &rarr;</a></div>
+    </section>
+
+    <section class="rail-card rail-card-jade" id="rail-ai-clients">
+      <h3>AI工具与客户端</h3>
+      <ul class="rail-list" style="margin-bottom:8px;">
+        <li><a href="/ai-directory/">AI工具导航（11项模型与编程工具）</a></li>
+        <li><a href="/clients/">六大平台代理软件总览</a></li>
+      </ul>
+      <div class="rail-os-pills">
+        <a class="rail-os-pill" href="/clients/windows/">Windows</a>
+        <a class="rail-os-pill" href="/clients/macos/">macOS</a>
+        <a class="rail-os-pill" href="/clients/linux/">Linux</a>
+        <a class="rail-os-pill" href="/clients/ios/">iOS</a>
+        <a class="rail-os-pill" href="/clients/android/">Android</a>
+        <a class="rail-os-pill" href="/clients/ipados/">iPadOS</a>
+      </div>
+    </section>
+  `;
+}
+
+  const homeMainHtml = renderHomepageMain(site, questions, publicBrands, specialArticles, homeFaqs);
+  const homeToc = extractHomeToc(homeMainHtml);
   const homeHtml = renderLayout({
     site,
     navigation,
@@ -2017,8 +2157,14 @@ function renderHomepageRightRail(site, brands) {
     description: site.description,
     jsonLd: [homeSchema, orgSchema, buildFaqSchema(homeFaqs)],
     isHomeLayout: true,
-    homeRightRailHtml: renderHomepageRightRail(site, publicBrands),
-    mainHtml: renderHomepageMain(site, questions, publicBrands, specialArticles, homeFaqs)
+    homeLeftModulesHtml: renderHomepageLeftModules(),
+    homeRightRailHtml: renderHomepageRightRail({
+      brands: publicBrands,
+      allArticles,
+      faqsByPath,
+      homeToc
+    }),
+    mainHtml: homeMainHtml
   });
   await writeRouteHtml('/', homeHtml);
   publicUrls.push('/');

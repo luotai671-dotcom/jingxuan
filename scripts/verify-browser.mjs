@@ -486,7 +486,9 @@ async function run() {
         `(() => {
           const wrap = document.querySelector('.home-layout-wrap');
           const shell = document.querySelector('.is-home-shell');
-          const left = document.querySelector('.page-home .sidebar');
+          const left = document.querySelector('.home-left-column');
+          const leftBody = document.getElementById('homeLeftModulesBody');
+          const leftToggle = document.getElementById('homeLeftModulesToggle');
           const main = document.querySelector('.home-main-column');
           const right = document.querySelector('.home-right-rail');
           const rightBody = document.getElementById('homeRightRailBody');
@@ -514,6 +516,12 @@ async function run() {
             rightWidth: Math.round(rr.width),
             rightTop: Math.round(rr.top),
             rightLeft: Math.round(rr.left),
+            leftModuleCards: document.querySelectorAll('#homeLeftModulesBody .rail-card').length,
+            rightModuleCards: document.querySelectorAll('#homeRightRailBody .rail-card').length,
+            brandQuickRows: document.querySelectorAll('#rail-brands-quick .rail-brand-row').length,
+            tocLinks: document.querySelectorAll('#rail-toc .rail-toc-list a').length,
+            leftBodyDisplay: getComputedStyle(leftBody).display,
+            leftToggleDisplay: getComputedStyle(leftToggle).display,
             rightBodyDisplay: getComputedStyle(rightBody).display,
             toggleDisplay: getComputedStyle(toggle).display
           };
@@ -539,6 +547,23 @@ async function run() {
         if (gap1 < 18 || gap1 > 24 || gap2 < 18 || gap2 > 24) {
           errors.push(`[Home 1600] Column gaps outside 18-24px: gap1=${gap1}, gap2=${gap2}`);
         }
+        if (geo.leftModuleCards !== 5 || geo.rightModuleCards !== 6 || geo.brandQuickRows !== 23 || geo.tocLinks < 10) {
+          errors.push(`[Home 1600] Populated rail counts mismatch: ${JSON.stringify(geo)}`);
+        }
+        const bottomScrollCheck = await evalJs(
+          cdp,
+          sessionId,
+          `(() => {
+            window.scrollTo(0, document.documentElement.scrollHeight);
+            const lr = document.querySelector('.home-left-column').getBoundingClientRect();
+            const rr = document.querySelector('.home-right-rail').getBoundingClientRect();
+            const fr = document.querySelector('.site-footer').getBoundingClientRect();
+            return { leftBottom: Math.round(lr.bottom), rightBottom: Math.round(rr.bottom), footerTop: Math.round(fr.top) };
+          })()`
+        );
+        if (bottomScrollCheck.leftBottom > bottomScrollCheck.footerTop + 2 || bottomScrollCheck.rightBottom > bottomScrollCheck.footerTop + 2) {
+          errors.push(`[Home 1600] Sticky sidebars overlap footer on scroll: ${JSON.stringify(bottomScrollCheck)}`);
+        }
       } else if (bp.width === 1280) {
         const gap1 = geo.mainLeft - geo.leftRight;
         const gap2 = geo.rightLeft - geo.mainRight;
@@ -550,25 +575,46 @@ async function run() {
           errors.push(`[Home ${bp.width}] Tablet right rail should sit below main column: rightTop=${geo.rightTop}, mainBottom=${geo.mainBottom}`);
         }
       } else if (bp.width === 390) {
-        if (geo.mainWidth < 350 || geo.toggleDisplay === 'none' || geo.rightBodyDisplay !== 'none') {
-          errors.push(`[Home 390] Mobile layout or collapsed right rail assertion failed: ${JSON.stringify(geo)}`);
+        if (
+          geo.mainWidth < 350 ||
+          geo.leftToggleDisplay === 'none' ||
+          geo.leftBodyDisplay !== 'none' ||
+          geo.toggleDisplay === 'none' ||
+          geo.rightBodyDisplay !== 'none'
+        ) {
+          errors.push(`[Home 390] Mobile layout or collapsed rails assertion failed: ${JSON.stringify(geo)}`);
         }
-        const mobileRightToggle = await evalJs(
+        const mobileToggles = await evalJs(
           cdp,
           sessionId,
           `(() => {
-            const btn = document.getElementById('homeRightRailToggle');
-            const body = document.getElementById('homeRightRailBody');
-            btn.click();
-            const expandedDisplay = getComputedStyle(body).display;
-            const expandedOverflow = document.documentElement.scrollWidth > window.innerWidth;
-            btn.click();
-            const collapsedDisplay = getComputedStyle(body).display;
-            return { expandedDisplay, expandedOverflow, collapsedDisplay };
+            const lBtn = document.getElementById('homeLeftModulesToggle');
+            const lBody = document.getElementById('homeLeftModulesBody');
+            lBtn.click();
+            const lExpanded = getComputedStyle(lBody).display;
+            const lOverflow = document.documentElement.scrollWidth > window.innerWidth;
+            lBtn.click();
+            const lCollapsed = getComputedStyle(lBody).display;
+
+            const rBtn = document.getElementById('homeRightRailToggle');
+            const rBody = document.getElementById('homeRightRailBody');
+            rBtn.click();
+            const rExpanded = getComputedStyle(rBody).display;
+            const rOverflow = document.documentElement.scrollWidth > window.innerWidth;
+            rBtn.click();
+            const rCollapsed = getComputedStyle(rBody).display;
+            return { lExpanded, lOverflow, lCollapsed, rExpanded, rOverflow, rCollapsed };
           })()`
         );
-        if (mobileRightToggle.expandedDisplay !== 'grid' || mobileRightToggle.expandedOverflow || mobileRightToggle.collapsedDisplay !== 'none') {
-          errors.push(`[Home 390] Mobile right rail accordion failed: ${JSON.stringify(mobileRightToggle)}`);
+        if (
+          mobileToggles.lExpanded !== 'grid' ||
+          mobileToggles.lOverflow ||
+          mobileToggles.lCollapsed !== 'none' ||
+          mobileToggles.rExpanded !== 'grid' ||
+          mobileToggles.rOverflow ||
+          mobileToggles.rCollapsed !== 'none'
+        ) {
+          errors.push(`[Home 390] Mobile left/right rail accordion failed: ${JSON.stringify(mobileToggles)}`);
         }
       }
     }
