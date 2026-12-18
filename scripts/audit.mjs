@@ -23,7 +23,7 @@ const FORBIDDEN_RANK_LABELS = [
 
 const OLD_BLUE_THEME_TOKENS = ['#1D4ED8', '#0F1D3A', '#172A4F', '--brand-cobalt'];
 
-function extractJsonLdTypes(html) {
+function extractJsonLdTypes(html, route, errors) {
   const types = [];
   const regex = /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi;
   let m;
@@ -31,8 +31,8 @@ function extractJsonLdTypes(html) {
     try {
       const parsed = JSON.parse(m[1]);
       if (parsed && parsed['@type']) types.push(parsed['@type']);
-    } catch {
-      // ignore invalid JSON-LD here; checked explicitly below
+    } catch (err) {
+      errors.push(`Invalid JSON-LD on ${route}: ${err.message}`);
     }
   }
   return types;
@@ -89,6 +89,7 @@ async function runAudit() {
   const errors = [];
   const routesData = await readJson(path.join(DATA_DIR, 'routes.json'));
   const questions = await readJson(path.join(DATA_DIR, 'questions.json'));
+  const keywordsDoc = await readJson(path.join(DATA_DIR, 'keywords.json'));
   const services = await readJson(path.join(SRC_DATA_DIR, 'services.json'));
   const displayOrderDoc = await readJson(path.join(SRC_DATA_DIR, 'display-order.json'));
 
@@ -238,9 +239,23 @@ async function runAudit() {
       const imgTags = html.match(/<img\b[^>]*>/gi) || [];
       for (const tag of imgTags) {
         const altMatch = tag.match(/\balt="([^"]*)"/i);
+        const widthMatch = tag.match(/\bwidth="(\d+)"/i);
+        const heightMatch = tag.match(/\bheight="(\d+)"/i);
         if (!altMatch || !altMatch[1].trim()) {
           errors.push(`<img> missing non-empty alt attribute on ${route}: ${tag}`);
         }
+        if (!widthMatch || !heightMatch) {
+          errors.push(`<img> missing explicit width/height attributes on ${route}: ${tag}`);
+        }
+      }
+
+      const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+      const mainPlainLen = (mainMatch ? mainMatch[1] : '')
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, '').length;
+      if (mainPlainLen < 500) {
+        errors.push(`Thin/incomplete page content on ${route}: <main> has only ${mainPlainLen} non-whitespace chars (< 500)`);
       }
 
       const headings = html.match(/<(?:title|h1|h2|h3)\b[^>]*>([\s\S]*?)<\/(?:title|h1|h2|h3)>/gi) || [];
@@ -266,7 +281,7 @@ async function runAudit() {
         errors.push(`Incomplete footer brand/contact/legal links on ${route}`);
       }
 
-      const ldTypes = extractJsonLdTypes(html);
+      const ldTypes = extractJsonLdTypes(html, route, errors);
       if (route === '/') {
         for (const reqType of ['WebSite', 'Organization', 'FAQPage']) {
           if (!ldTypes.includes(reqType)) {
@@ -288,8 +303,10 @@ async function runAudit() {
       }
     }
 
-    // 2.5 Verify 45 contextual right rail pages
+    // 2.5 Verify 47 contextual right rail pages
     const rightRailRoutes = [
+      '/budget-tiers/',
+      '/clients/',
       '/clients/windows/',
       '/clients/macos/',
       '/clients/linux/',
@@ -318,15 +335,29 @@ async function runAudit() {
       }
     }
 
-    // 3. Verify 23 brand detail pages completeness & display order consistency
+    // 3. Verify 23 brand detail pages completeness, price/coupon/order/protocol & display order consistency
+    const orderById = new Map((displayOrderDoc.order || []).map((o) => [o.id, o.displayCode || String(o.displayOrder).padStart(2, '0')]));
     for (const svc of services) {
       const brandRoute = `/brands/${svc.id}/`;
       const html = pageHtmlCache.get(brandRoute) || '';
+      const expectedCode = orderById.get(svc.id);
       if (!html.includes(svc.name)) errors.push(`Brand page ${brandRoute} missing brand name ${svc.name}`);
+      if (!html.includes(`¥${svc.price}`)) errors.push(`Brand page ${brandRoute} missing price ¥${svc.price}`);
+      if (svc.coupon && !html.includes(svc.coupon)) errors.push(`Brand page ${brandRoute} missing coupon ${svc.coupon}`);
+      if (svc.route && !html.includes(svc.route)) errors.push(`Brand page ${brandRoute} missing route ${svc.route}`);
+      if (expectedCode && !html.includes(`#${expectedCode}`)) errors.push(`Brand page ${brandRoute} missing displayCode #${expectedCode}`);
       if (!html.includes(`href="/go/${svc.id}"`)) errors.push(`Brand page ${brandRoute} missing /go/${svc.id} CTA`);
       if (!html.includes(svc.protocol)) errors.push(`Brand page ${brandRoute} missing protocol ${svc.protocol}`);
       if (!html.includes('待核验')) errors.push(`Brand page ${brandRoute} missing 待核验 marker`);
       if (!html.includes('非品牌官方认证')) errors.push(`Brand page ${brandRoute} missing non-official disclaimer`);
+    }
+
+    // 3.5 Verify tier-1 and tier-2 keyword matrix coverage on built target routes
+    for (const kw of [...(keywordsDoc.levels?.tier1_head || []), ...(keywordsDoc.levels?.tier2_category || [])]) {
+      const targetHtml = pageHtmlCache.get(kw.targetUrl) || '';
+      if (!targetHtml.includes(kw.keyword)) {
+        errors.push(`Keyword "${kw.keyword}" not found on targetUrl ${kw.targetUrl}`);
+      }
     }
 
     const homeOrder = extractOrderOfBrandCards(pageHtmlCache.get('/') || '');
@@ -450,6 +481,12 @@ async function runAudit() {
       if (loc !== svc.url) {
         errors.push(`/go/${svc.id} Location mismatch: expected "${svc.url}", got "${loc}"`);
       }
+      const hashCodeMatch = svc.url.match(/code=([A-Za-z0-9]+)/);
+      if (!hashCodeMatch) {
+        errors.push(`Brand ${svc.id} missing code= parameter in services.json URL`);
+      } else if (!loc.includes(hashCodeMatch[1])) {
+        errors.push(`/go/${svc.id} lost invite code ${hashCodeMatch[1]} in Location: ${loc}`);
+      }
       if (loc.startsWith(baseUrl) || loc.includes('/go/')) {
         errors.push(`/go/${svc.id} redirect loop detected: ${loc}`);
       }
@@ -519,7 +556,7 @@ async function runAudit() {
       process.exitCode = 1;
     } else {
       console.log(
-        `[audit] Stage 4 全站视觉、布局、SEO/GEO 与技术验收通过！已校验 ${expectedRoutes.length} 个公开路由、${rightRailRoutes.length} 页上下文右侧栏、8 组 301 规范别名、${contentAudit.summary.articleCount} 篇独立长文（字数 ${contentAudit.summary.minArticleChars}–${contentAudit.summary.maxArticleChars}）、${contentAudit.summary.totalFaqCount} 条 FAQ（最短 ${contentAudit.summary.minFaqChars} 字）、23 路 /go/<id> 真实 HTTP 302、零旧蓝色遗留与零 AFF 泄露。`
+        `[audit] Stage 5 全站终检通过！已校验 ${expectedRoutes.length} 个公开路由（正文 >= 500 字、图片带宽高/alt、JSON-LD 可解析）、${rightRailRoutes.length} 页上下文右侧栏、8 组 301 规范别名、关键词矩阵与 23 家品牌数据/302 邀请码、${contentAudit.summary.articleCount} 篇独立长文（${contentAudit.summary.minArticleChars}–${contentAudit.summary.maxArticleChars} 字）、${contentAudit.summary.totalFaqCount} 条 FAQ（最短 ${contentAudit.summary.minFaqChars} 字）与零 AFF 泄露。`
       );
     }
   } finally {

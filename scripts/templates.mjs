@@ -95,8 +95,8 @@ export function renderSidebar(navigation, currentPath, site) {
   return `<aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="${escapeHtml(site.brandName)}">
-        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="${escapeHtml(site.brandName)}">
+        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="${escapeHtml(site.brandName)}" width="212" height="40">
+        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="${escapeHtml(site.brandName)}" width="32" height="32">
       </a>
       <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

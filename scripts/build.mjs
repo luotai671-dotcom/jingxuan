@@ -1119,10 +1119,10 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
   return [
     {
       path: '/directory/',
-      breadcrumb: '23家品牌评测名录',
+      breadcrumb: '23家机场评测名录',
       badge: '全量 23 家名录 · 锁定展示顺序',
-      title: '23 家机场品牌评测名录与实时筛选目录',
-      description: '完整收录 23 家建档机场品牌（按锁定展示顺序 #01–#23 排列），支持按价位档、IEPL/IPLC 线路与优惠码实时筛选。',
+      title: '23 家机场评测名录与实时筛选目录',
+      description: '完整收录 23 家建档品牌独立机场评测档案（按锁定展示顺序 #01–#23 排列），支持按价位档、IEPL/IPLC 线路与优惠码实时筛选。',
       extraScripts: ['/scripts/filter.js'],
       faqs: faqsByPath['/directory/'] || [],
       faqTitle: '品牌名录筛选与参数核对 FAQ',
@@ -1150,10 +1150,10 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
     },
     {
       path: '/reviews/',
-      breadcrumb: '2027 机场综合评鉴',
+      breadcrumb: '2027机场综合评鉴',
       badge: '年度评鉴 · 2027',
-      title: '2027 机场推荐与 23 家品牌综合评鉴中心',
-      description: '覆盖 2027 机场推荐、2027 梯子推荐与 23 家建档品牌客观档案入口，明确区分已核实参数与待核验指标。',
+      title: '2027机场推荐、2027梯子推荐与 23 家品牌综合评鉴中心',
+      description: '面向2027机场推荐与2027梯子推荐场景的客观评鉴中心，完整提供 23 家建档品牌档案入口与已核实参数说明。',
       sections: [
         {
           h2: '一、四维评鉴权重说明',
@@ -1215,10 +1215,44 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       badge: '低价与试错专刊 · 8篇专题长文',
       title: '免费机场、一元机场、一分机场与便宜机场专刊总览',
       description: '集中评测免费、一元、一分体验与高性价比便宜机场的实际限制、风险边界与适用场景，每类均配备 2 篇完整长文。',
+      rightRailHtml: buildRightRailHtml({
+        toc: [
+          { label: '一、四大重点低价专题直达', href: '#sec-1' },
+          { label: '二、四大低价档位横向对照表', href: '#sec-2' },
+          { label: '三、低价试错购前四项核查清单', href: '#sec-3' }
+        ],
+        clients: OS_RECOMMENDED_CLIENTS.windows,
+        faults: [
+          { symptom: '试用套餐转正后价格暴涨', fix: '结算前先查清正价档位区间及是否捆绑自动续费协议。' },
+          { symptom: '标称大流量但数天便提示耗尽', fix: '查核节点倍率标记，同时确保客户端处于规则分流模式。' },
+          { symptom: '免费订阅导入两天即全线超时', fix: '公共订阅极易因刷号耗尽而失效，勿将其用于核心工作。' }
+        ],
+        tutorials: [
+          { label: 'Windows 规则分流防跑流教程', url: '/clients/windows/' },
+          { label: 'Android 分应用绕过设置', url: '/clients/android/' },
+          { label: 'iOS 规则精简省流实操', url: '/clients/ios/' }
+        ],
+        techArticles: [
+          { label: '真实每 GB 单价与倍率折算（JX-08）', url: '/benchmarks/budget-airport-price-per-gb-model/' },
+          { label: '免费节点隐私与安全边界（JX-09）', url: '/benchmarks/free-airport-security-and-limits/' },
+          { label: '8–15 元建档 9 家实录（A-06）', url: '/articles/cheap-airport-8-to-15-yuan-tier-audit/' }
+        ]
+      }),
       sections: [
         {
+          id: 'sec-1',
           h2: '一、四大重点低价专题直达（每类均含 2 篇完整长文）',
           body: '<div class="grid-2"><div class="card"><h3><a href="/budget-tiers/free/">免费机场专题（2篇）</a></h3><p>公共节点存活周期、带宽争抢与隐私安全红线。</p></div><div class="card"><h3><a href="/budget-tiers/one-yuan/">一元机场专题（2篇）</a></h3><p>低价月付限速阈值、备用容灾配置与续费落差。</p></div><div class="card"><h3><a href="/budget-tiers/one-cent/">一分机场专题（2篇）</a></h3><p>体验活动防刷规则、自动续费识别与转正过渡。</p></div><div class="card"><h3><a href="/budget-tiers/cheap/">便宜机场专题（2篇）</a></h3><p>8–15 元 9 家建档样本参数对照与倍率核算。</p></div></div>'
+        },
+        {
+          id: 'sec-2',
+          h2: '二、四大低价档位横向对照表',
+          body: '<div class="table-wrap"><table><thead><tr><th>档位类型</th><th>典型成本与门槛</th><th>核心限制与风险</th><th>适用人群与边界</th><th>深入专题</th></tr></thead><tbody><tr><td><strong>免费机场</strong></td><td>¥0 / 公益或采集节点</td><td>无带宽 SLA、极短存活期、未知出口隐私审计风险</td><td>仅限临时应急检索；严禁登录网银、主邮箱及支付后台</td><td><a href="/budget-tiers/free/">查看 2 篇长文</a></td></tr><tr><td><strong>一元机场</strong></td><td>¥1 / 月起（分首月引流与常态直连）</td><td>单线公网直连居多、1–2 台设备限制、高峰降速、高分享 IP 易风控</td><td>适合极低频查资料或作为主力断线后的第二备用订阅</td><td><a href="/budget-tiers/one-yuan/">查看 2 篇长文</a></td></tr><tr><td><strong>一分机场</strong></td><td>¥0.01 象征性防刷验证</td><td>有效期 12–72 小时、流量仅数 GB、部分独立低优先级体验池、免密代扣隐患</td><td>用于购买正价前测试本地校园网或窄带第一跳握手连通性</td><td><a href="/budget-tiers/one-cent/">查看 2 篇长文</a></td></tr><tr><td><strong>便宜机场（¥8–¥15）</strong></td><td>¥8–¥15 / 月（名录建档 9 家）</td><td>需按官网核实基础流量总额、节点倍率与并发数（当前待核验）</td><td>预算敏感且需要独立鉴权、支持 VLESS 协议的入门主力用户</td><td><a href="/budget-tiers/cheap/">查看 2 篇长文</a></td></tr></tbody></table></div>'
+        },
+        {
+          id: 'sec-3',
+          h2: '三、低价试错购前四项核查清单',
+          body: '<ol><li><strong>核实续费周期条款：</strong>明确优惠是否仅限首月或是否隐藏连续包月自动扣款协议，支付后及时检查钱包免密授权记录。</li><li><strong>用公式估算真实单价：</strong>以官网实际标明的基础流量除以主力节点倍率，避免被 3x–5x 倍率导致有效流量缩水。</li><li><strong>确认支持开源通用客户端：</strong>确保所购订阅可直接导入 Clash Verge Rev、v2rayN、Shadowrocket 等开源客户端，拒绝来源不明的闭源安装包。</li><li><strong>以单月预算起步验证晚高峰：</strong>哪怕提供年付大额折扣，首次尝试陌生品牌仍应坚持月付先测一周晚上 20:00–23:30 连续可用性。</li></ol>'
         }
       ]
     },
@@ -1305,7 +1339,10 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       title: '传输架构与跨境线路技术实验室',
       description: '系统整理 IEPL、IPLC 专线原理、VLESS+Reality 协议架构与晚高峰测速稳态研究。',
       rightRailHtml: buildRightRailHtml({
-        toc: [{ label: '一、技术研究子频道', href: '#sec-1' }],
+        toc: [
+          { label: '一、技术研究子频道', href: '#sec-1' },
+          { label: '二、主流线路架构与传输协议对照表', href: '#sec-2' }
+        ],
         clients: OS_RECOMMENDED_CLIENTS.windows,
         faults: [
           { symptom: '专线和普通中转难以肉眼分辨', fix: '用路由追踪核查跨省/跨海跳数与晚九点丢包曲线。' },
@@ -1332,6 +1369,11 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
           id: 'sec-1',
           h2: '一、技术研究子频道',
           body: '<div class="grid-2"><div class="card"><h3><a href="/tech-lab/iepl/">IEPL 专线深度解析</a></h3><p>二层以太网透传与晚高峰抖动抑制（含 ' + ieplBrands.length + ' 家对应品牌）。</p></div><div class="card"><h3><a href="/tech-lab/iplc/">IPLC 独享电路解析</a></h3><p>点到点专有电路的溢价临界点（含 ' + iplcBrands.length + ' 家对应品牌）。</p></div><div class="card"><h3><a href="/tech-lab/vless-reality/">VLESS 与 Reality 协议解析</a></h3><p>轻量化协议头与全部 23 家 VLESS 生态兼容性。</p></div><div class="card"><h3><a href="/tech-lab/speed-stability/">跨境测速与稳态基准</a></h3><p>单线程持续吞吐与丢包方差评测。</p></div></div>'
+        },
+        {
+          id: 'sec-2',
+          h2: '二、主流线路架构与传输协议对照表',
+          body: '<div class="table-wrap"><table><thead><tr><th>技术层级 / 分类</th><th>代表方案</th><th>传输原理与核心特征</th><th>适用场景与建档分布</th></tr></thead><tbody><tr><td><strong>国际以太网专线</strong></td><td>IEPL / 内网专线</td><td>二层以太网透传机制，国内多线入口接入后走专有跨海通道直达落地，绕开常规国际出口公网排队拥塞</td><td>晚高峰 4K 观影、AI 日常办公与均衡性价比选型；名录含 ' + ieplBrands.length + ' 家标称品牌</td></tr><tr><td><strong>独享出租电路</strong></td><td>IPLC 专线</td><td>点到点私有国际电路架构，抗公网抖动能力强、链路路径相对固定，对底层租赁带宽预算要求更高</td><td>持续远程 SSH 开发、高频协同与高预算稳定性诉求；名录含 ' + iplcBrands.length + ' 家标称品牌</td></tr><tr><td><strong>现代传输协议</strong></td><td>VLESS + Reality</td><td>去除冗余协议头加密，并可在启用 Reality 时借用外部目标站点正常 TLS 指纹减少主动探测识别风险</td><td>全库 23 家建档品牌已全面兼容 VLESS，需搭配新版 mihomo / sing-box / Xray 内核</td></tr><tr><td><strong>传统与 QUIC 协议</strong></td><td>Trojan / Hysteria2</td><td>Trojan 依托标准 TLS 端口，Hysteria2 基于 UDP QUIC 在高丢包弱网环境改善单流拥塞恢复能力</td><td>校园网、移动复杂无线切换场景常作为备选连接方案（具体支持情况以各官网实时节点为准）</td></tr></tbody></table></div>'
         }
       ]
     },
@@ -1468,7 +1510,10 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       title: '跨境测速指标与晚高峰稳态评估基准',
       description: '区分多线程峰值带宽、单线程持续传输速率与 4K 起播首帧时间，建立客观测速认知。',
       rightRailHtml: buildRightRailHtml({
-        toc: [{ label: '一、建立可复现的本地自测流程', href: '#sec-1' }],
+        toc: [
+          { label: '一、建立可复现的本地自测流程', href: '#sec-1' },
+          { label: '二、四项核心客观测速与稳态评价指标', href: '#sec-2' }
+        ],
         clients: OS_RECOMMENDED_CLIENTS.macos,
         faults: [
           { symptom: 'Speedtest 五百兆但看视频卡顿', fix: '并发多线程掩盖了单连接拥塞，改测晚九点单流下载连续曲线。' },
@@ -1490,7 +1535,12 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
         {
           id: 'sec-1',
           h2: '一、建立可复现的本地自测流程',
-          body: '<p>在 20:00–23:30 窗口记录单线程持续下载速度、连续 Ping 丢包率及长连接 SSH 保活表现。</p><p>关联长文：<a href="/benchmarks/bandwidth-speed-and-single-thread-test/">机场测速图怎么看才不被误导？（JX-12）</a> · <a href="/benchmarks/stable-airport-peak-hour-audit/">什么是真正意义上的稳定机场？（JX-03）</a></p>'
+          body: '<p>在 20:00–23:30 晚高峰窗口下，脱离本地宽带运营商谈速度没有意义。应在同一台终端设备上关闭大流量后台同步后，连续记录单线程下载速度、持续 Ping 丢包率与长连接保活状态。</p><p>关联长文：<a href="/benchmarks/bandwidth-speed-and-single-thread-test/">机场测速图怎么看才不被误导？（JX-12）</a> · <a href="/benchmarks/stable-airport-peak-hour-audit/">什么是真正意义上的稳定机场？（JX-03）</a></p>'
+        },
+        {
+          id: 'sec-2',
+          h2: '二、四项核心客观测速与稳态评价指标',
+          body: '<div class="table-wrap"><table><thead><tr><th>评测指标</th><th>自测建议操作方式</th><th>合格与理想观察重点</th><th>常见误判陷阱</th></tr></thead><tbody><tr><td><strong>单线程持续下载速率</strong></td><td>晚九点用浏览器原生单流拉取 200MB 以上海外开源镜像包</td><td>观察前 30 秒能否稳步维持在 20–80 Mbps 且不骤降至零</td><td>仅看 16 并发测速跑满带宽，却忽略单流剧烈波动</td></tr><tr><td><strong>晚高峰抖动与丢包率</strong></td><td>20:00–23:30 对主力入口及落地发起连续小包探测</td><td>抖动幅度平缓收敛，连续十分钟不出现规律性丢包断片</td><td>在凌晨两点闲时截全绿图充当全天候稳定证明</td></tr><tr><td><strong>首字节响应耗时 (TTFB)</strong></td><td>连续开启技术文档页面、AI 对话框并检查控制台耗时</td><td>指令发出后页面与流式文本秒级起跑，体感干脆跟手</td><td>混用客户端 TCP 握手毫秒数当成整条网页加载时间</td></tr><tr><td><strong>4K 2160p60 起播拖拽</strong></td><td>锁定 2160p60 画质开启二倍速后随机拖动进度条三次</td><td>每次拖动可在两秒内重建缓冲且无降画质卡顿</td><td>未检查本地 2.4GHz Wi-Fi 或百兆网口瓶颈就归因节点</td></tr></tbody></table></div>'
         }
       ]
     },
@@ -1501,7 +1551,10 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       title: '网络连通与链路诊断工具箱',
       description: '汇总 DNS 泄漏检测、Fake-IP 与 Redir-Host 模式对照、系统代理残留清理及订阅超时排查步骤。',
       rightRailHtml: buildRightRailHtml({
-        toc: [{ label: '一、五步日常故障自查顺序', href: '#sec-1' }],
+        toc: [
+          { label: '一、五步日常故障自查顺序', href: '#sec-1' },
+          { label: '二、高频异常症状–根因–解法速查表', href: '#sec-2' }
+        ],
         clients: OS_RECOMMENDED_CLIENTS.windows,
         faults: [
           { symptom: '关闭代理软件后浏览器上不了网', fix: '前往系统网络设置取消残留 HTTP/PAC 手动代理端口绑定。' },
@@ -1523,7 +1576,12 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
         {
           id: 'sec-1',
           h2: '一、五步日常故障自查顺序',
-          body: '<ol><li>核对本地系统时间误差是否在 30 秒内；</li><li>确认客户端处于规则模式而非全局错误分流；</li><li>排查系统私人 DNS 或浏览器安全 DNS 抢答；</li><li>验证订阅域名直连或备用域名可拉取；</li><li>切换不同接入协议（如 TCP/Reality 与 QUIC/Hysteria2）。</li></ol><p>深入长文：<a href="/benchmarks/split-routing-and-dns-leak-defense/">分流规则配置与DNS防泄漏实战（JX-14）</a> · <a href="/benchmarks/subscription-format-and-node-hygiene/">订阅链接无法更新排查（JX-15）</a></p>'
+          body: '<ol><li>核对本地系统时间误差是否在 30 秒内（VLESS 与 TLS 握手严格依赖标准时钟）；</li><li>确认客户端处于 Rule 规则分流模式而非误开 Global 全局模式；</li><li>排查系统私人 DNS 或浏览器自带安全 DNS 抢先解析引发的风控分流偏差；</li><li>验证订阅域名当前网络可达或前往官网面板切换备用订阅地址；</li><li>对比同机场另一接入点（如由香港换日本、由 TCP 切换其他支持协议）定位单节点或本地宽带限制。</li></ol><p>深入长文：<a href="/benchmarks/split-routing-and-dns-leak-defense/">分流规则配置与DNS防泄漏实战（JX-14）</a> · <a href="/benchmarks/subscription-format-and-node-hygiene/">订阅链接无法更新排查（JX-15）</a></p>'
+        },
+        {
+          id: 'sec-2',
+          h2: '二、高频异常症状–根因–解法速查表',
+          body: '<div class="table-wrap"><table><thead><tr><th>常见故障现象</th><th>核心根因定位</th><th>标准排查解决步骤</th></tr></thead><tbody><tr><td><strong>全节点测速超时</strong></td><td>本机系统时钟偏差超过 60 秒或订阅 Token 失效</td><td>开启操作系统网络时间自动同步，再尝试刷新或重置订阅链接</td></tr><tr><td><strong>浏览器通畅但 CLI / IDE 报连接重置</strong></td><td>命令行与后台插件未走 WinINET / 系统 HTTP 代理</td><td>在客户端安装系统服务并开启 TUN 虚拟网卡，或配置终端代理端口</td></tr><tr><td><strong>关闭软件后本机完全断网</strong></td><td>异常退出导致系统代理端口 `127.0.0.1` 未自动清理</td><td>打开操作系统网络代理设置，手动关掉残余代理开关即可恢复</td></tr><tr><td><strong>国内 App 变慢或消耗机场流量</strong></td><td>误选全局模式、规则过期或国产系统私人 DNS 抢答</td><td>切回 Rule 规则模式、更新最新 GeoSite/GeoIP 规则并在 Android 关掉私人 DNS</td></tr><tr><td><strong>AI 平台弹出地区不支持警告</strong></td><td>分流规则错指香港节点或共用低信誉公网出口 IP</td><td>在策略组锁定非港日/新/美洁净节点，避开万人共用极低价池</td></tr></tbody></table></div>'
         }
       ]
     },
@@ -1575,10 +1633,48 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       badge: '全平台客户端 · 6大系统十步实操',
       title: '六大操作系统代理客户端选型与实操总览',
       description: '覆盖 Windows、macOS、Linux、iOS、Android 与 iPadOS 六大系统的开源软件获取校验、TUN 模式、DNS 分流与故障排查全案。',
+      rightRailHtml: buildRightRailHtml({
+        toc: [
+          { label: '一、按操作系统进入十步配置实操', href: '#sec-1' },
+          { label: '二、六大平台开源客户端横向选型对照表', href: '#sec-2' },
+          { label: '三、安装包安全校验与通用避坑规范', href: '#sec-3' }
+        ],
+        clients: [
+          { label: 'Windows 实操指南（Clash Verge Rev / v2rayN）', url: '/clients/windows/' },
+          { label: 'macOS 实操指南（Clash Verge Rev / Stash）', url: '/clients/macos/' },
+          { label: 'iOS / iPadOS（Shadowrocket / Loon）', url: '/clients/ios/' }
+        ],
+        faults: [
+          { symptom: '老旧 Clash for Windows 导入 VLESS 失败', fix: '立即更换为基于活跃 mihomo 或 sing-box 内核的现代客户端。' },
+          { symptom: '第三方下载站套壳包存在安全风险', fix: '所有电脑与安卓端仅从开发者官方 GitHub Releases 核验下载。' },
+          { symptom: '移动端规则过大频繁触发系统闪退', fix: 'iOS/iPadOS 须删减冗余重写脚本，严格匹配 50MB 内存红线。' }
+        ],
+        tutorials: [
+          { label: 'Windows 十步完整配置', url: '/clients/windows/' },
+          { label: 'macOS Apple Silicon 调优', url: '/clients/macos/' },
+          { label: 'Linux CLI 与透明转发', url: '/clients/linux/' },
+          { label: 'Android 分应用与保活', url: '/clients/android/' }
+        ],
+        techArticles: [
+          { label: 'VLESS 与 Reality 全端兼容实测（JX-07）', url: '/benchmarks/vless-reality-deployment-audit/' },
+          { label: '分流规则与 DNS 防泄漏实战（JX-14）', url: '/benchmarks/split-routing-and-dns-leak-defense/' }
+        ]
+      }),
       sections: [
         {
+          id: 'sec-1',
           h2: '一、按操作系统进入十步配置实操',
           body: '<div class="grid-3"><div class="card"><h3><a href="/clients/windows/">Windows 实操</a></h3><p>Clash Verge Rev / v2rayN / 服务模式 TUN / WSL2</p></div><div class="card"><h3><a href="/clients/macos/">macOS 实操</a></h3><p>Apple Silicon 原生 / 门禁放行 / 休眠自愈</p></div><div class="card"><h3><a href="/clients/linux/">Linux 实操</a></h3><p>sing-box / systemd / apt &amp; Docker 代理</p></div><div class="card"><h3><a href="/clients/ios/">iOS 实操</a></h3><p>外区商店安全下载 / Shadowrocket / 50MB 规则瘦身</p></div><div class="card"><h3><a href="/clients/android/">Android 实操</a></h3><p>分应用绕过 / 关闭私人 DNS / ROM 防杀后台</p></div><div class="card"><h3><a href="/clients/ipados/">iPadOS 实操</a></h3><p>台前调度分流 / 通用购买共享与热点边界</p></div></div>'
+        },
+        {
+          id: 'sec-2',
+          h2: '二、六大平台开源客户端横向选型对照表',
+          body: '<div class="table-wrap"><table><thead><tr><th>操作系统</th><th>推荐客户端软件</th><th>底层核心与 VLESS 兼容性</th><th>全系统流量接管方式</th><th>重点排错方向</th></tr></thead><tbody><tr><td><a href="/clients/windows/">Windows</a></td><td>Clash Verge Rev / FlClash / v2rayN</td><td>mihomo / Xray / sing-box 全系原生支持 VLESS</td><td>服务模式安装后开启 TUN 虚拟网卡，WSL2 用 mirrored 网络</td><td>系统时钟同步、内网 SSL VPN 冲突与断网代理残留</td></tr><tr><td><a href="/clients/macos/">macOS</a></td><td>Clash Verge Rev / Mihomo Party / Stash</td><td>arm64 原生编译支持，低功耗支持 VLESS+Reality</td><td>macOS Network Extension 授权启用 TUN 接管终端</td><td>合盖唤醒重连、浏览器与 iTerm 终端代理协调</td></tr><tr><td><a href="/clients/linux/">Linux</a></td><td>sing-box / mihomo CLI / FlClash</td><td>原生命令行二进制，完整支撑现代配置与出站</td><td>tun / tproxy 内核规则配合 systemd 服务自启</td><td>路由防环回 fwmark 标记、Docker daemon 与 apt 环境变量</td></tr><tr><td><a href="/clients/ios/">iOS</a></td><td>Shadowrocket / Stash / Loon</td><td>全面支持 VLESS，适合精细化域名与地区分流</td><td>Apple NEVPNManager 系统 VPN 描述文件接管</td><td>50MB 网络扩展内存红线精简规则、严禁共享账号切店锁机</td></tr><tr><td><a href="/clients/android/">Android</a></td><td>Clash Meta for Android / v2rayNG / FlClash</td><td>mihomo 与 Xray 内核驱动，兼容稳定低功耗</td><td>Android VPNService（强烈建议配置分应用代理白名单）</td><td>国产 ROM 后台查杀加白锁定、系统私人 DNS 关闭</td></tr><tr><td><a href="/clients/ipados/">iPadOS</a></td><td>Shadowrocket / Stash / Loon</td><td>支持 Apple 生态通用购买同步，兼容 VLESS 分流</td><td>NEVPNManager 接管多任务台前调度窗口应用</td><td>大屏高码率消耗控制、个人热点不转发 VPN 流量边界</td></tr></tbody></table></div>'
+        },
+        {
+          id: 'sec-3',
+          h2: '三、安装包安全校验与通用避坑规范',
+          body: '<p>所有电脑及移动端代理软件均属于底层网络接管工具，安全获取始终排在第一位：Windows、macOS、Linux 与 Android 用户应坚持前往开源项目的官方 GitHub Releases 核对 SHA256 哈希值下载，切勿通过搜索引擎竞价广告或陌生网盘群文件安装来历不明的「魔改专版」；Apple 生态用户应注册个人独享的非国区 Apple ID 通过官方 App Store 购买，严禁在系统设置「iCloud」栏登录共享账号，防止设备被远程锁定。</p>'
         }
       ]
     },
@@ -1642,8 +1738,19 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       description: '闪电鼠品牌在机场精选评测网的专题承接页，包含客观定价（¥8/月）、优惠码 sd88、IEPL+内网专线、VLESS 协议及服务端 302 直达入口。',
       sections: [
         {
+          id: 'sec-1',
           h2: '一、已建档资料与商业合作披露',
-          body: `<p>闪电鼠（建档 #${escapeHtml(shandianshu.displayCode)}）为本站商业合作披露重点品牌之一，本站严格遵守规范四客观呈现原则，绝不冒充品牌官方认证或虚构测速结果。</p><dl class="spec-grid"><div class="spec-box"><dt>起步价格</dt><dd>¥${escapeHtml(shandianshu.price)} / 月</dd></div><div class="spec-box"><dt>公开优惠码</dt><dd>${escapeHtml(shandianshu.coupon)}</dd></div><div class="spec-box"><dt>线路定位</dt><dd>${escapeHtml(shandianshu.routeDisplay)}</dd></div><div class="spec-box"><dt>支持协议 / 实测速率</dt><dd>${escapeHtml(shandianshu.protocol)} / 晚高峰实测待核验</dd></div></dl><p><a class="btn btn-primary" href="${escapeHtml(shandianshu.goRoute)}" rel="nofollow noopener">前往品牌官网</a> <a class="btn btn-outline" href="${escapeHtml(shandianshu.detailUrl)}">进入完整品牌档案</a></p>`
+          body: `<p>闪电鼠（品牌 ID：<code>${escapeHtml(shandianshu.id)}</code>，锁定展示序：#${escapeHtml(shandianshu.displayCode)}）是本站建立商业合作披露的专题品牌之一。本站严格执行品牌展示客观化准则，绝不冒充品牌官方认证，亦不以“固定排名”“虚假测速成绩”等未经核实的话术干预读者判断。</p><dl class="spec-grid"><div class="spec-box"><dt>已核实起步价格</dt><dd>¥${escapeHtml(shandianshu.price)} / 月起</dd></div><div class="spec-box"><dt>公开优惠码</dt><dd>${escapeHtml(shandianshu.coupon)}</dd></div><div class="spec-box"><dt>登记线路定位</dt><dd>${escapeHtml(shandianshu.routeDisplay)}</dd></div><div class="spec-box"><dt>支持协议与待核验状态</dt><dd>${escapeHtml(shandianshu.protocol)} / 晚高峰速度与配额标注待核验</dd></div></dl><p><a class="btn btn-primary" href="${escapeHtml(shandianshu.goRoute)}" rel="nofollow noopener">前往品牌官网</a> <a class="btn btn-jade" href="${escapeHtml(shandianshu.goRoute)}" rel="nofollow noopener">查看套餐详情</a> <a class="btn btn-outline" href="${escapeHtml(shandianshu.detailUrl)}">进入完整 11 项档案</a></p>`
+        },
+        {
+          id: 'sec-2',
+          h2: '二、技术定位与多平台客户端兼容清单',
+          body: `<p>在已建档参数中，闪电鼠明确登记采用 <strong>${escapeHtml(shandianshu.routeDisplay)}</strong> 线路定位，并以轻量化的 <strong>${escapeHtml(shandianshu.protocol)}</strong> 协议作为核心接入基础。对于日常跨端协同与低门槛试错用户，无需专用闭源软件即可配合主流开源客户端接入：Windows 端推荐 <a href="/clients/windows/">Clash Verge Rev / v2rayN</a>，macOS 端推荐 <a href="/clients/macos/">Clash Verge Rev / Stash</a>，Linux 端可使用 <a href="/clients/linux/">sing-box</a>，移动端可选 <a href="/clients/ios/">iOS Shadowrocket</a> 与 <a href="/clients/android/">Android Clash Meta / v2rayNG</a>。</p>`
+        },
+        {
+          id: 'sec-3',
+          h2: '三、下单试错前必查五项待核验边界',
+          body: '<ol><li><strong>基础月流量配额：</strong>跳转品牌官网后先查看 ¥8 入门档位的具体月度可用 GB 上限及重置日规则。</li><li><strong>主力节点倍率标注：</strong>核实香港、日本、新加坡等常见主力节点是按 1x 计费还是设置更高倍率。</li><li><strong>同时在线设备限制：</strong>确认同时在线终端与 IP 并发要求是否能覆盖个人电脑、手机和平板环境。</li><li><strong>优惠码 <code>sd88</code> 使用范围：</strong>在结算页实地核验优惠码仅限首单折扣还是可循环抵扣。</li><li><strong>单月本地宽带实测：</strong>优先从月付周期开始检验自家电信、联通或移动宽带在晚 20:00–23:30 的实际连续表现。</li></ol>'
         }
       ]
     },
@@ -1673,8 +1780,14 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       description: '机场精选评测网关于站内品牌推广链接、商业合作披露以及客观评测独立性的公开承诺。',
       sections: [
         {
-          h2: '一、披露原则',
-          body: `<p>${escapeHtml(site.disclosure.summary)}</p><p>用户通过站内 <code>/go/&lt;id&gt;</code> 点击品牌套餐直达入口时，本站可能会在用户完成购买后获得相应推广分成，但这不会增加用户的购买成本，也不会改变实测数据呈现口径。</p>`
+          id: 'sec-1',
+          h2: '一、商业推广合作披露原则',
+          body: `<p>${escapeHtml(site.disclosure.summary)}</p><p>用户通过站内 <code>/go/&lt;id&gt;</code> 点击品牌套餐直达入口时，本站可能会在用户完成购买后获得相应推广分成，但这绝不会增加用户的官网采购价格，亦不改变任何已公开记录的起步月费、线路名称或优惠码参数。</p>`
+        },
+        {
+          id: 'sec-2',
+          h2: '二、客观展示隔离与排名独立性承诺',
+          body: '<ul><li><strong>卡片与字段均等：</strong>全站 23 家建档品牌采用一致尺寸卡片及对比维度呈现，禁止为合作方设置虚假测速数字或固定第一名宣传标签。</li><li><strong>待核验如实标注：</strong>只要某项速率、流量倍率、并发上限或退款条款未完成跨网实测核验，无论是否存在商业披露，均统一公开保留待核验标识。</li><li><strong>外部直达链路管理：</strong>全站不直接在公开页面展示推广链接或邀请码参数，全部通过服务端 302 接口统一跳转处理。</li><li><strong>勘误申诉机制：</strong>若发现任何披露表述或官网变动存在出入，可随时致信编辑部邮箱 <strong>editorial@jichangjingxuan.homes</strong> 申请复核修正。</li></ul>'
         }
       ]
     },
@@ -1686,8 +1799,14 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       description: '说明本站在静态内容访问、本地导航折叠偏好保存以及服务端 302 跳转过程中不采集敏感个人信息的原则。',
       sections: [
         {
-          h2: '一、数据最小化原则',
-          body: '<p>本站为纯静态内容与评测研究平台，不要求访客注册账号，也不在前端植入跨站追踪脚本；左侧导航折叠状态仅保存在用户浏览器本地 <code>localStorage</code> 中。</p><p>服务端 <code>/go/&lt;id&gt;</code> 跳转响应强制附带 <code>Referrer-Policy: no-referrer</code> 与 <code>Cache-Control: no-store</code>。</p>'
+          id: 'sec-1',
+          h2: '一、数据最小化与零前端追踪原则',
+          body: '<p>机场精选评测网为纯静态内容与跨境网络技术研究平台，不设置访客注册登录体系，不收集任何个人身份识别信息、支付凭证或访问记录，亦不在页面代码中植入第三方跨站广告跟踪脚本。</p><p>为记忆用户的桌面端左侧导航折叠习惯及分组展开状态，脚本仅在访客自己浏览器的本地 <code>localStorage</code> 存储简洁开关标识，您可随时在浏览器设置中一键清除。</p>'
+        },
+        {
+          id: 'sec-2',
+          h2: '二、服务端跳转隐私头保护与外部站点边界',
+          body: '<p>站内全部品牌官网跳转统一由服务端私有路由 <code>/go/&lt;id&gt;</code> 返回 HTTP 302，并在响应头中强制附带 <code>Referrer-Policy: no-referrer</code>、<code>Cache-Control: no-store</code> 与 <code>X-Robots-Tag: noindex, nofollow</code>，避免在静态源码暴露或传递多余来源标识。</p><p>点击跳转离开本站进入第三方服务商官网后，您在对方网站上的注册、支付、工单交流与隐私处理受该服务商自身隐私政策约束，建议坚持使用独立非主力邮箱及高强度随机密码进行严格账号隔离，如需勘误可联系 editorial@jichangjingxuan.homes。</p>'
         }
       ]
     },
@@ -1699,8 +1818,14 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       description: '关于跨境网络技术研究内容用途、第三方服务商动态条款变动以及用户独立评估责任的免责说明。',
       sections: [
         {
-          h2: '一、信息时效与责任边界',
-          body: '<p>本站发布的线路分析、价格区间、23 家品牌建档资料与客户端配置指南均基于建档日期公开信息与技术研究整理，供网络技术学习与客观对比参考。第三方服务商可能随时调整套餐条款、优惠码或节点状况，请以购买前服务商官网实时说明为准。</p>'
+          id: 'sec-1',
+          h2: '一、信息时效与第三方条款变动边界',
+          body: '<p>机场精选评测网发布的 IEPL/IPLC 专线分析、VLESS 与 Reality 技术解析、23 家品牌建档资料以及六大操作系统客户端实操教程，均基于建档更新日期（2026-12-18）的公开信息与客观技术原理整理，仅作网络技术学习与选型对比参考。</p><p>各第三方机场服务商拥有随时调整套餐价格、月流量配额、倍率扣费规则、公开优惠码有效状态及退款细则的权利。任何实际交易请以采购当时服务商官网结算页面展示的实时条款为准。</p>'
+        },
+        {
+          id: 'sec-2',
+          h2: '二、非官方认证声明与合理合规使用提示',
+          body: '<p>本站与名录中全部 23 家服务商之间均不存在“官方认证”“品牌直营”或“官方代运营”从属关系，品牌商标、面板页面与服务名称分属各自版权持有人所有。</p><p>请读者自觉遵守所在地适用法律法规，合理合规配置跨境学术文献检索、代码仓库协作、AI 协同办公与个人学习网络工具。在首次选购任何第三方服务前，均应坚持单月小额验证原则并保留官网订单依据；如有数据过期或失效链接，欢迎向 editorial@jichangjingxuan.homes 反馈。</p>'
         }
       ]
     }
@@ -2044,7 +2169,7 @@ ${publicUrls
   ].join('\n');
   await fs.writeFile(path.join(DIST_DIR, '_redirects'), redirectsRules, 'utf8');
 
-  console.log(`[build] 构建完成: ${publicUrls.length} 个公开路由（含 ${allArticles.length} 篇完整长文、23 家品牌详情页与 45 页上下文右侧栏） + 404.html + robots.txt + sitemap.xml + _redirects -> dist/`);
+  console.log(`[build] 构建完成: ${publicUrls.length} 个公开路由（含 ${allArticles.length} 篇完整长文、23 家品牌详情页与 47 页上下文右侧栏） + 404.html + robots.txt + sitemap.xml + _redirects -> dist/`);
 }
 
 build().catch((err) => {

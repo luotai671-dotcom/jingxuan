@@ -201,14 +201,14 @@
         "keyword": "闪电鼠机场评测 / 闪电鼠套餐 / 闪电鼠线路 / 闪电鼠官网直达",
         "intent": "navigational / commercial",
         "targetUrl": "/featured/shandianshu/",
-        "secondaryUrls": ["/directory/"],
-        "h1Focus": "主推品牌专题：闪电鼠档案、透明披露与 Stage 2 实测入口"
+        "secondaryUrls": ["/directory/", "/brands/shandianshu/"],
+        "h1Focus": "主推品牌专题：闪电鼠档案、透明披露与直达入口"
       },
       {
         "keyword": "<品牌名>机场评测 / <品牌名>优惠码 / <品牌名>怎么样（23家品牌长尾模板）",
         "intent": "navigational / informational",
         "targetUrl": "/directory/",
-        "secondaryUrls": ["/brands/<slug>/ (Stage 2 接入)"],
+        "secondaryUrls": ["/brands/<id>/"],
         "h1Focus": "23 家品牌独立评测档案标准模板（客观展示价格、架构、协议、优缺点）"
       }
     ]
