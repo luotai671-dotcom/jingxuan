@@ -28,20 +28,49 @@ const SECURITY_NO_CACHE_HEADERS = {
 };
 
 export function loadDefaultRedirects() {
-  const localPath = path.join(__dirname, 'redirects.local.json');
-  const templatePath = path.join(__dirname, 'redirects.template.json');
-  const targetPath = existsSync(localPath) ? localPath : templatePath;
-  if (!existsSync(targetPath)) return {};
-  try {
-    const parsed = JSON.parse(readFileSync(targetPath, 'utf8'));
-    delete parsed._notice;
-    return parsed;
-  } catch {
-    return {};
+  const redirects = {};
+  const servicesPath = path.join(ROOT_DIR, 'src', 'data', 'services.json');
+  if (existsSync(servicesPath)) {
+    try {
+      const services = JSON.parse(readFileSync(servicesPath, 'utf8'));
+      for (const svc of services) {
+        if (svc?.id && svc?.url) {
+          redirects[svc.id] = { target: svc.url, name: svc.name };
+        }
+      }
+    } catch {
+      // ignore invalid services.json
+    }
   }
+
+  const localPath = path.join(__dirname, 'redirects.local.json');
+  if (existsSync(localPath)) {
+    try {
+      const localMap = JSON.parse(readFileSync(localPath, 'utf8'));
+      delete localMap._notice;
+      for (const [k, v] of Object.entries(localMap)) {
+        if (v && v.target) {
+          redirects[k] = v;
+        }
+      }
+    } catch {
+      // ignore invalid local override
+    }
+  }
+
+  return redirects;
 }
 
 export function resolveRedirectUrl(targetUrl, requestSearchParams) {
+  let hasExtraParams = false;
+  for (const _ of requestSearchParams.entries()) {
+    hasExtraParams = true;
+    break;
+  }
+  if (!hasExtraParams) {
+    return targetUrl;
+  }
+
   const dest = new URL(targetUrl);
   for (const [key, value] of requestSearchParams.entries()) {
     if (!dest.searchParams.has(key)) {
@@ -79,7 +108,7 @@ export function createPreviewServer({
             'Content-Type': 'text/plain; charset=utf-8',
             ...SECURITY_NO_CACHE_HEADERS
           });
-          res.end(`Stage 2 configuration pending for /go/${slug}`);
+          res.end(`Redirect target not configured for /go/${slug}`);
           return;
         }
         const location = resolveRedirectUrl(entry.target, reqUrl.searchParams);

@@ -1,0 +1,100 @@
+{
+  "site": "https://jichangjingxuan.homes",
+  "generatedAt": "2026-12-18",
+  "locked": true,
+  "keyField": "id",
+  "order": [
+    {
+      "displayOrder": 1,
+      "id": "shandianshu"
+    },
+    {
+      "displayOrder": 2,
+      "id": "dalaoyun"
+    },
+    {
+      "displayOrder": 3,
+      "id": "yunjiexian"
+    },
+    {
+      "displayOrder": 4,
+      "id": "shenxing"
+    },
+    {
+      "displayOrder": 5,
+      "id": "liulianyun"
+    },
+    {
+      "displayOrder": 6,
+      "id": "huanqiuti"
+    },
+    {
+      "displayOrder": 7,
+      "id": "jilianyun"
+    },
+    {
+      "displayOrder": 8,
+      "id": "yuntu"
+    },
+    {
+      "displayOrder": 9,
+      "id": "yinxingren"
+    },
+    {
+      "displayOrder": 10,
+      "id": "muguang"
+    },
+    {
+      "displayOrder": 11,
+      "id": "tiziyun"
+    },
+    {
+      "displayOrder": 12,
+      "id": "guangnianti"
+    },
+    {
+      "displayOrder": 13,
+      "id": "langwang"
+    },
+    {
+      "displayOrder": 14,
+      "id": "guangsuyun"
+    },
+    {
+      "displayOrder": 15,
+      "id": "feiv"
+    },
+    {
+      "displayOrder": 16,
+      "id": "kunpeng"
+    },
+    {
+      "displayOrder": 17,
+      "id": "bianyuanjiedian"
+    },
+    {
+      "displayOrder": 18,
+      "id": "xingdaomeng"
+    },
+    {
+      "displayOrder": 19,
+      "id": "shanyue"
+    },
+    {
+      "displayOrder": 20,
+      "id": "lingdongyun"
+    },
+    {
+      "displayOrder": 21,
+      "id": "shunyun"
+    },
+    {
+      "displayOrder": 22,
+      "id": "ermaoyun"
+    },
+    {
+      "displayOrder": 23,
+      "id": "sujie"
+    }
+  ]
+}

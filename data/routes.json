@@ -34,9 +34,31 @@
     { "path": "/legal/privacy/", "title": "隐私保护政策", "type": "legal" },
     { "path": "/legal/disclaimer/", "title": "内容免责声明", "type": "legal" }
   ],
+  "brandRoutes": [
+    { "displayOrder": 1, "id": "shandianshu", "name": "闪电鼠", "path": "/brands/shandianshu/" },
+    { "displayOrder": 2, "id": "dalaoyun", "name": "大佬云", "path": "/brands/dalaoyun/" },
+    { "displayOrder": 3, "id": "yunjiexian", "name": "云界线", "path": "/brands/yunjiexian/" },
+    { "displayOrder": 4, "id": "shenxing", "name": "神行加速", "path": "/brands/shenxing/" },
+    { "displayOrder": 5, "id": "liulianyun", "name": "榴莲云", "path": "/brands/liulianyun/" },
+    { "displayOrder": 6, "id": "huanqiuti", "name": "环球梯", "path": "/brands/huanqiuti/" },
+    { "displayOrder": 7, "id": "jilianyun", "name": "极连云", "path": "/brands/jilianyun/" },
+    { "displayOrder": 8, "id": "yuntu", "name": "云图", "path": "/brands/yuntu/" },
+    { "displayOrder": 9, "id": "yinxingren", "name": "隐形人", "path": "/brands/yinxingren/" },
+    { "displayOrder": 10, "id": "muguang", "name": "暮光加速", "path": "/brands/muguang/" },
+    { "displayOrder": 11, "id": "tiziyun", "name": "梯子云", "path": "/brands/tiziyun/" },
+    { "displayOrder": 12, "id": "guangnianti", "name": "光年梯", "path": "/brands/guangnianti/" },
+    { "displayOrder": 13, "id": "langwang", "name": "浪网", "path": "/brands/langwang/" },
+    { "displayOrder": 14, "id": "guangsuyun", "name": "光速云", "path": "/brands/guangsuyun/" },
+    { "displayOrder": 15, "id": "feiv", "name": "飞V", "path": "/brands/feiv/" },
+    { "displayOrder": 16, "id": "kunpeng", "name": "鲲鹏加速", "path": "/brands/kunpeng/" },
+    { "displayOrder": 17, "id": "bianyuanjiedian", "name": "边缘节点", "path": "/brands/bianyuanjiedian/" },
+    { "displayOrder": 18, "id": "xingdaomeng", "name": "星岛梦", "path": "/brands/xingdaomeng/" },
+    { "displayOrder": 19, "id": "shanyue", "name": "闪跃", "path": "/brands/shanyue/" },
+    { "displayOrder": 20, "id": "lingdongyun", "name": "灵动云", "path": "/brands/lingdongyun/" },
+    { "displayOrder": 21, "id": "shunyun", "name": "瞬云", "path": "/brands/shunyun/" },
+    { "displayOrder": 22, "id": "ermaoyun", "name": "二猫云", "path": "/brands/ermaoyun/" },
+    { "displayOrder": 23, "id": "sujie", "name": "速界", "path": "/brands/sujie/" }
+  ],
   "benchmarkPattern": "/benchmarks/<slug>/",
-  "dynamicStage2Patterns": [
-    "/brands/<slug>/ (23家品牌独立详情页，Stage 2 接入完整实测数据)",
-    "/go/<slug> (服务端 HTTP 302 无感直达路由，不生成静态 HTML)"
-  ]
+  "server302Pattern": "/go/<id> (服务端 HTTP 302 无感直达路由，不生成静态 HTML)"
 }

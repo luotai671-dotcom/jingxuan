@@ -139,7 +139,8 @@ export function renderLayout({
   jsonLd = [],
   breadcrumbs = [],
   mainHtml,
-  noindex = false
+  noindex = false,
+  extraScripts = []
 }) {
   const canonicalUrl = `${site.domain}${currentPath}`;
   const breadcrumbHtml =
@@ -204,6 +205,7 @@ export function renderLayout({
     </div>
   </div>
   <script src="/scripts/nav.js" defer></script>
+  ${extraScripts.map((src) => `<script src="${escapeHtml(src)}" defer></script>`).join('\n  ')}
 </body>
 </html>
 `;
