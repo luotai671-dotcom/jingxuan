@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2A1926">
+  <title>主流 AI 平台与生产力工具导航中心 - 机场精选评测网</title>
+  <meta name="description" content="完整覆盖 ChatGPT、Claude、Gemini、Perplexity、Cursor、GitHub Copilot、Codex 及 AI 编程/图像/视频/语音工具的定位、流程、网络连接要求与排障解法。">
+  
+  <link rel="canonical" href="https://jichangjingxuan.homes/ai-directory/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <meta property="og:site_name" content="机场精选评测网">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="主流 AI 平台与生产力工具导航中心 - 机场精选评测网">
+  <meta property="og:description" content="完整覆盖 ChatGPT、Claude、Gemini、Perplexity、Cursor、GitHub Copilot、Codex 及 AI 编程/图像/视频/语音工具的定位、流程、网络连接要求与排障解法。">
+  <meta property="og:url" content="https://jichangjingxuan.homes/ai-directory/">
+  <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"主流 AI 平台与工具导航","item":"https://jichangjingxuan.homes/ai-directory/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么同一条美国节点能顺畅打开 ChatGPT 网页对话，可到了 Claude 却秒封或者弹验证？","acceptedAnswer":{"@type":"Answer","text":"这是因为 Anthropic 对 Claude 平台实施了远比 OpenAI 更严格的风控评级机制。除了地区准入限制之外，Claude 还会深度核查出口 IP 的 ASN 归属、数据中心共享历史黑名单记录以及该 IP 在过去一段时间内发起高频注册或并发对话的密度。如果某条大众美国节点同时被几百名机场用户用来刷接口或登录大量共享号，它往往会在 OpenAI 还能勉强使用的时候就已经被 Claude 拉黑。此时应优先更换机场内较少人使用的冷门日本、新加坡或英国节点，或者搭配更高纯净度的固定出口方案。"}},{"@type":"Question","name":"Cursor、GitHub Copilot 和 Codex 等 AI 编程工具在开启代理后仍然报网络超时怎么定位？","acceptedAnswer":{"@type":"Answer","text":"编程工具的网络请求链路通常比网页端更复杂，因为它涉及编辑器主进程插件与内置终端两个独立上下文。排查建议遵循三步：第一，确认本地桌面代理软件已开启 TUN 虚拟网卡模式，或者已经明确把本地代理地址填入 IDE 的 `http.proxy` 设置中；第二，针对 Cursor 用户常见的补全转圈卡顿问题，在编辑器设置中搜索并禁用 HTTP/2 回退到 HTTP/1.1 往往能立刻解决；第三，检查本地终端环境是否真正导出了 `https_proxy`，并在 AI 分流规则中确保涵盖所有编辑器相关域名。"}},{"@type":"Question","name":"使用 Google Gemini 与 Perplexity 时，为什么有时账号所在地被判到了其他国家影响功能解锁？","acceptedAnswer":{"@type":"Answer","text":"Google Gemini 的网页版功能开放区域与高级订阅权益高度绑定当前出口 IP 所在国家以及用户 Google 账户自身的关联地区档案。如果你把代理规则配置在了会自动测速切换的节点组上，上午连美国节点打开、下午连新加坡节点，甚至不小心漏过了某条香港规则，就可能触发地区受限提示或模型版本降级。解决措施同样是把 `gemini.google.com`、`generativelanguage.googleapis.com` 与 Perplexity 域名放入手动锁定美/日/新固定节点的策略组，并清理一次浏览器 Cookie。"}},{"@type":"Question","name":"使用 AI 图像、AI 视频和 AI 语音工具时，怎么防止高清生成预览把机场流量很快刷爆？","acceptedAnswer":{"@type":"Answer","text":"多模态 AI 工具的流量开销主要集中在高分辨率结果图下载、参考视频上传与成片拉取以及连续实时音视频交互上。首先务必确认客户端已开启规则分流，确保非 AI 类的国内常规图床和视频完全走直连；其次如果账号里包含多种倍率节点，在集中进行大量生图预览或 AI 视频片段传输时，切忌挂在 3x 高倍率香港专线节点上（否则还要承受地区不可用和三倍扣流双重打击），而应手动选择 1x 倍率且单线程吞吐充沛的美国或新加坡固定节点，并留意月度账单消耗趋势防止提前耗尽配额。"}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+  <header class="mobile-topbar">
+    <a class="mobile-brand-link" href="/">
+      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <span>机场精选评测网</span>
+    </a>
+    <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <span>频道导航</span>
+    </button>
+  </header>
+
+  <div id="appShell" class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+    <div class="sidebar-header">
+      <a class="sidebar-logo" href="/">
+        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+      </a>
+      <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6"/>
+        </svg>
+      </button>
+      <button id="mobileCloseBtn" class="sidebar-mobile-close" type="button" aria-label="关闭导航菜单">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="sidebar-scroll" aria-label="频道分类">
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="overview" aria-expanded="true" aria-controls="nav-group-overview">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.5 19.5 7 19.5 17 12 21.5 4.5 17 4.5 7"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3.2M12 18.3v3.2"/></svg>
+            <span class="nav-text">精选评鉴总览</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-overview">
+          <li>
+            <a class="nav-item-link" href="/" title="精选评测首页">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 3.5 21 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+              <span class="nav-text">精选评测首页</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/directory/" title="23家品牌评测名录">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7" rx="2"/></svg>
+              <span class="nav-text">23家品牌评测名录</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/reviews/" title="2027 机场综合评鉴">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.2"/><path d="M9.5 13.5L8 21l4-2.2L16 21l-1.5-7.5"/><path d="M10 9l1.4 1.4 2.8-2.8"/></svg>
+              <span class="nav-text">2027 机场综合评鉴</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/pricing-guide/" title="套餐定价与性价比标尺">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17"/><path d="M4.5 7h15"/><path d="M4.5 7L2 13h5L4.5 7z"/><path d="M19.5 7L17 13h5l-2.5-6z"/><path d="M8.5 20.5h7"/></svg>
+              <span class="nav-text">套餐定价与性价比标尺</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/budget-tiers/" title="免费、一元与高性价比专刊">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 9.5h6M9 14h6M12 7.5v9"/></svg>
+              <span class="nav-text">免费、一元与高性价比专刊</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="tech" aria-expanded="true" aria-controls="nav-group-tech">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/><path d="M8.5 12H3.5M20.5 12h-5M12 8.5V3.5M12 20.5v-5"/><circle cx="3.5" cy="12" r="1"/><circle cx="20.5" cy="12" r="1"/></svg>
+            <span class="nav-text">专线架构与协议实验室</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-tech">
+          <li>
+            <a class="nav-item-link" href="/tech-lab/" title="传输与线路技术专题">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5.5L4.8 17.6A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 1.7-2.9L14 8.5V3"/><path d="M7 15h10"/></svg>
+              <span class="nav-text">传输与线路技术专题</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/iepl/" title="IEPL 专线深度解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h6l2.5 4-2.5 4h-6"/><path d="M20.5 8h-6L12 12l2.5 4h6"/></svg>
+              <span class="nav-text">IEPL 专线深度解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/iplc/" title="IPLC 独享电路解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="12" r="2.5"/></svg>
+              <span class="nav-text">IPLC 独享电路解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/vless-reality/" title="VLESS 与 Reality 协议解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5c0 4.6-3.1 8.4-7.5 10.2C7.6 19.4 4.5 15.6 4.5 11V6L12 3z"/><path d="M9.5 12l1.8 1.8 3.5-3.6"/></svg>
+              <span class="nav-text">VLESS 与 Reality 协议解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/speed-stability/" title="跨境测速与稳态基准">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h4l2.5-6.2 4 12.4 2.5-6.2H21.5"/></svg>
+              <span class="nav-text">跨境测速与稳态基准</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="tools" aria-expanded="true" aria-controls="nav-group-tools">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
+            <span class="nav-text">实测工具与 AI 资源</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-tools">
+          <li>
+            <a class="nav-item-link" href="/tools/diagnostics/" title="网络连通与链路诊断箱">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg>
+              <span class="nav-text">网络连通与链路诊断箱</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link is-active" href="/ai-directory/" aria-current="page" title="主流 AI 平台与工具导航">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2 5.4 5.2 1.8-5.2 1.8-2 5.4-2-5.4L4.8 10l5.2-1.8 2-5.4z"/></svg>
+              <span class="nav-text">主流 AI 平台与工具导航</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="clients" aria-expanded="false" aria-controls="nav-group-clients">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="2"/><rect x="14" y="10" width="7" height="10" rx="1.8"/></svg>
+            <span class="nav-text">六端客户端配置实操</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-clients" hidden>
+          <li>
+            <a class="nav-item-link" href="/clients/" title="多端代理软件总览">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="M3 12.8l9 5 9-5"/><path d="M3 17l9 4.5 9-4.5"/></svg>
+              <span class="nav-text">多端代理软件总览</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/windows/" title="Windows 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7.5" height="7" rx="1"/><rect x="13" y="4" width="7.5" height="7" rx="1"/><rect x="3.5" y="13" width="7.5" height="7" rx="1"/><rect x="13" y="13" width="7.5" height="7" rx="1"/></svg>
+              <span class="nav-text">Windows 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/macos/" title="macOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8M12 17v3"/></svg>
+              <span class="nav-text">macOS 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/linux/" title="Linux 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2.5L7 15M12 15h5"/></svg>
+              <span class="nav-text">Linux 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/ios/" title="iOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>
+              <span class="nav-text">iOS 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/android/" title="Android 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10.5" rx="2"/><path d="M8 8.5a4 4 0 0 1 8 0"/><path d="M9 4.5l1.2 1.8M15 4.5l-1.2 1.8"/></svg>
+              <span class="nav-text">Android 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/ipados/" title="iPadOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.2"/><path d="M11 18h2"/></svg>
+              <span class="nav-text">iPadOS 配置实操</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="editorial" aria-expanded="false" aria-controls="nav-group-editorial">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6V3z"/><path d="M9 13l2 2 4-4"/></svg>
+            <span class="nav-text">评测动态与透明准则</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-editorial" hidden>
+          <li>
+            <a class="nav-item-link" href="/articles/" title="精选评测动态流">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h11"/></svg>
+              <span class="nav-text">精选评测动态流</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/about/" title="关于精选网与评测准则">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg>
+              <span class="nav-text">关于精选网与评测准则</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-meta-box">
+      <strong>JICHANG JINGXUAN</strong><br>
+      <span>独立客观评测 · 23家建档档案 · 更新 2026-12-18</span>
+    </div>
+  </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <div class="main-column">
+      <main id="main-content" class="page-container">
+        <nav class="breadcrumb" aria-label="面包屑导航"><a href="/">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">主流 AI 平台与工具导航</span></nav>
+        <div class="article-workspace">
+        <div class="article-primary">
+          
+    <section class="page-header-card">
+      <span class="badge badge-claret">AI 连通导航 · 11项完整指南</span>
+      <h1>主流 AI 平台与生产力工具导航中心</h1>
+      <p>完整覆盖 ChatGPT、Claude、Gemini、Perplexity、Cursor、GitHub Copilot、Codex 及 AI 编程/图像/视频/语音工具的定位、流程、网络连接要求与排障解法。</p>
+    </section>
+    <article class="content-article">
+      
+    <h2 id="sec-1">一、11 类主流 AI 平台与开发工具快速定位导航</h2>
+    <p>覆盖通用对话、AI 编程 IDE/CLI、实时学术检索及多模态图像视频语音工具。点击下方标签直达对应工具的完整网络配置与排障卡片：</p>
+    <div class="toc-pills"><a class="toc-pill" href="#tool-chatgpt">ChatGPT</a>
+<a class="toc-pill" href="#tool-claude">Claude</a>
+<a class="toc-pill" href="#tool-gemini">Gemini</a>
+<a class="toc-pill" href="#tool-perplexity">Perplexity</a>
+<a class="toc-pill" href="#tool-cursor">Cursor</a>
+<a class="toc-pill" href="#tool-github-copilot">GitHub Copilot</a>
+<a class="toc-pill" href="#tool-codex">Codex</a>
+<a class="toc-pill" href="#tool-ai-coding-tools">AI编程工具</a>
+<a class="toc-pill" href="#tool-ai-image-tools">AI图像工具</a>
+<a class="toc-pill" href="#tool-ai-video-tools">AI视频工具</a>
+<a class="toc-pill" href="#tool-ai-voice-tools">AI语音工具</a></div>
+    <div class="ai-tool-grid"><article class="ai-tool-card" id="tool-chatgpt">
+        <span class="badge badge-claret">通用大模型对话</span>
+        <h3>ChatGPT</h3>
+        <div class="ai-tool-fields">
+          <div class="ai-field"><strong>工具定位</strong><p>OpenAI 推出的主流多模态对话与深度推理助手，覆盖网页端、桌面端与移动端语音视频交互。</p></div>
+          <div class="ai-field"><strong>适用人群</strong><p>需要日常跨语种检索、文案整理、代码逻辑排查、复杂方案推演与语音口语陪练的个人及专业团队。</p></div>
+          <div class="ai-field"><strong>功能说明</strong><p>支持长上下文文档分析、联网搜索引用核验、内置图表数据分析、实时画布协作编辑以及原生多模态图像理解与生成。</p></div>
+          <div class="ai-field"><strong>使用流程</strong><p>1. 在客户端规则组为 `openai.com` 与 `chatgpt.com` 绑定非香港支持地区节点；2. 通过干净无污染环境登录账号并保持固定出口地区；3. 按任务选择标准对话、深度推理或语音交互模式并及时导出重要结果。</p></div>
+          <div class="ai-field"><strong>网络连接要求</strong><p>严禁使用香港出口 IP；推荐使用美国、日本、新加坡、台湾或欧洲固定节点，禁止挂在自动测速切换（url-test）策略组上以免 IP 频繁跨国跳转触发人机验证。</p></div>
+          <div class="ai-field"><strong>常见故障及解决方法</strong><p>若提示所在地区不支持，检查规则分流是否漏掉接口子域或误走香港节点并清理浏览器站点缓存；若频繁弹出验证或语音卡顿，切换至较低并发拥塞的固定日本/美国节点并确认客户端已启用 UDP 转发。</p></div>
+        </div>
+      </article>
+<article class="ai-tool-card" id="tool-claude">
+        <span class="badge badge-claret">长文本与工程大模型</span>
+        <h3>Claude</h3>
+        <div class="ai-tool-fields">
+          <div class="ai-field"><strong>工具定位</strong><p>Anthropic 旗下以逻辑严谨、长文档理解及代码架构生成见长的标杆大模型平台（含 Claude Code 终端工具）。</p></div>
+          <div class="ai-field"><strong>适用人群</strong><p>软件架构师、技术文档撰写者、法律与学术长篇文献审校人员以及高频使用代码生成工作流的用户。</p></div>
+          <div class="ai-field"><strong>功能说明</strong><p>具备超大窗口代码库理解能力、Artifacts 实时交互式前端代码预览、结构化自然文风以及极低幻觉率的逻辑推理表现。</p></div>
+          <div class="ai-field"><strong>使用流程</strong><p>1. 为 `claude.ai` 与 `anthropic.com` 分配独立高纯净度固定节点；2. 验证账单与账号地区信息与常用出口区域保持长期一致；3. 利用项目知识库功能上传上下文规范后执行持续工程对话。</p></div>
+          <div class="ai-field"><strong>网络连接要求</strong><p>对高共享数据中心脏 IP 与频繁变更出口地区的风控极其敏感，不支持香港区域；强烈建议固定使用美国、英国或日本洁净低并发节点。</p></div>
+          <div class="ai-field"><strong>常见故障及解决方法</strong><p>遇到账号风控拦截或无限循环跳转验证时，切勿用同一脏 IP 反复重试登录，应立刻更换高信誉固定美/日线路、清理本地旧 Cookie 并关闭本地 IPv6 泄漏；终端版 Claude Code 需确保 Shell 已导出代理或开启系统 TUN。</p></div>
+        </div>
+      </article>
+<article class="ai-tool-card" id="tool-gemini">
+        <span class="badge badge-claret">Google 多模态生态大模型</span>
+        <h3>Gemini</h3>
+        <div class="ai-tool-fields">
+          <div class="ai-field"><strong>工具定位</strong><p>Google 深度整合搜索、Workspace 文档生态与超长多模态上下文分析的旗舰 AI 平台。</p></div>
+          <div class="ai-field"><strong>适用人群</strong><p>重度 Google Docs / Gmail / YouTube 用户、需要一次丢入整本 PDF 或长视频分析的研究人员及开发者。</p></div>
+          <div class="ai-field"><strong>功能说明</strong><p>支持百万级 Token 超长文本与视频帧直接解析、无缝联动 Google Search 实时信源验证，并提供 AI Studio 调试台供 API 开发者快速原型验证。</p></div>
+          <div class="ai-field"><strong>使用流程</strong><p>1. 确认个人 Google 账号所在地区设置与代理出口匹配；2. 开启规则分流确保 `gemini.google.com` 与 `aistudio.google.com` 稳定命中受支持区域；3. 在日常网页端或 AI Studio 中调用对应模型完成长文或跨模态处理。</p></div>
+          <div class="ai-field"><strong>网络连接要求</strong><p>不支持香港出口 IP；推荐固定使用美国、日本、新加坡或欧洲等明确支持 Gemini 的节点，同时确保客户端加密 DNS 解析不被本地抢答。</p></div>
+          <div class="ai-field"><strong>常见故障及解决方法</strong><p>若明明切到美国节点却仍提示账号不可用，往往是 Google 账号本身地区归属或浏览器历史位置缓存未同步更新；尝试开启无痕模式测试，并对照调整代理 DNS 防泄漏（如切换 Fake-IP）。</p></div>
+        </div>
+      </article>
+<article class="ai-tool-card" id="tool-perplexity">
+        <span class="badge badge-claret">AI 实时搜索引擎</span>
+        <h3>Perplexity</h3>
+        <div class="ai-tool-fields">
+          <div class="ai-field"><strong>工具定位</strong><p>将大模型总结与实时全网抓取引用深度融合的新一代学术及资讯核验引擎。</p></div>
+          <div class="ai-field"><strong>适用人群</strong><p>需要快速追溯一手出处、做竞品市场调研、比对最新技术发布日志及撰写带严谨引文报告的从业者。</p></div>
+          <div class="ai-field"><strong>功能说明</strong><p>每次提问自动并发检索多个权威网页并给出逐句溯源角标链接，支持学术论文专项过滤（Academic）与深度长研究报告模式（Deep Research）。</p></div>
+          <div class="ai-field"><strong>使用流程</strong><p>1. 在浏览器或桌面端设定好稳定境外规则出口；2. 输入精确问题并切换 Focus 领域过滤噪音来源；3. 逐条点击回复中附带的一手信源角标做最终人工交叉核验。</p></div>
+          <div class="ai-field"><strong>网络连接要求</strong><p>区域限制相比对话模型宽松得多，主流新加坡、日本、美国及多数海外洁净中转节点均可正常使用，需保证稳定 HTTPS 长连接输出流不被丢包打断。</p></div>
+          <div class="ai-field"><strong>常见故障及解决方法</strong><p>如出现搜索回答中途卡断或 Cloudflare 验证拦截，先排查是否使用了高滥用率的公共免费或超低价共享节点，更换独立专线节点并刷新页面即可恢复流畅输出。</p></div>
+        </div>
+      </article>
+<article class="ai-tool-card" id="tool-cursor">
+        <span class="badge badge-claret">AI 原生代码编辑器</span>
+        <h3>Cursor</h3>
+        <div class="ai-tool-fields">
+          <div class="ai-field"><strong>工具定位</strong><p>基于 VS Code 内核深度重构、集成全项目多文件理解与 Agent 自动编码的旗舰 AI IDE。</p></div>
+          <div class="ai-field"><strong>适用人群</strong><p>日常进行全栈开发、存量大型项目重构、自动化单元测试编写与跨语言迁移的程序员群体。</p></div>
+          <div class="ai-field"><strong>功能说明</strong><p>提供精准预测光标下一跳的 Tab 智能补全、支持跨文件改动确认的 Composer/Agent 工作流以及可自定义的本地项目规则上下文（.cursorrules）。</p></div>
+          <div class="ai-field"><strong>使用流程</strong><p>1. 先在电脑开启桌面代理客户端 TUN 模式（推荐）或设置系统代理；2. 登录 Cursor 账号并建立索引加载项目目录；3. 结合 Tab 补全与 Composer 逐步审核 Diff 变更提交代码。</p></div>
+          <div class="ai-field"><strong>网络连接要求</strong><p>重度依赖低延迟稳定的 HTTP/2 与流式 API 长连接，不接受频繁断流或香港节点；推荐稳定 IEPL/IPLC 架构下的日本、新加坡或美国固定节点。</p></div>
+          <div class="ai-field"><strong>常见故障及解决方法</strong><p>遇到面板登录正常但 Tab 补全或聊天转圈报 Connection Failed 时，打开 Cursor 设置搜索 `http2` 并开启禁用 HTTP/2（`disableHttp2`）强制回退 HTTP/1.1；同时确保开启 TUN 模式让内嵌插件与终端进程全部走同一规则组。</p></div>
+        </div>
+      </article>
+<article class="ai-tool-card" id="tool-github-copilot">
+        <span class="badge badge-claret">IDE 智能编程副驾</span>
+        <h3>GitHub Copilot</h3>
+        <div class="ai-tool-fields">
+          <div class="ai-field"><strong>工具定位</strong><p>GitHub 生态深度整合的代码补全、Pull Request 审查与多模型切换助手。</p></div>
+          <div class="ai-field"><strong>适用人群</strong><p>重度依赖 VS Code、JetBrains 全家桶（IntelliJ / PyCharm / GoLand）以及 GitHub 企业工作流的软件团队。</p></div>
+          <div class="ai-field"><strong>功能说明</strong><p>支持编辑器内联实时行级补全、跨文件编辑建议、终端指令解释以及直接联动 GitHub 仓库 Issue 与 PR 审查。</p></div>
+          <div class="ai-field"><strong>使用流程</strong><p>1. 确保本地 IDE 网络代理设置或客户端 TUN 模式已接管 `github.com`、`githubcopilot.com` 等域名；2. 在插件面板完成 GitHub OAuth 授权；3. 开启自动补全并按需在侧栏呼出多模型对话。</p></div>
+          <div class="ai-field"><strong>网络连接要求</strong><p>GitHub 主域名部分时段在直连环境下波动剧烈，建议在客户端规则中把 GitHub 与 Copilot 相关 API 域名全部指向低丢包稳定代理节点。</p></div>
+          <div class="ai-field"><strong>常见故障及解决方法</strong><p>若 JetBrains IDE 内部提示 Copilot 登录或证书握手失败，检查 IDE 自身的 HTTP Proxy 配置是否与系统代理冲突、关闭软件内多余的自定义证书检查，或者直接开启操作系统层级 TUN 接管并重启 IDE。</p></div>
+        </div>
+      </article>
+<article class="ai-tool-card" id="tool-codex">
+        <span class="badge badge-claret">命令行与云端编程智能体</span>
+        <h3>Codex</h3>
+        <div class="ai-tool-fields">
+          <div class="ai-field"><strong>工具定位</strong><p>OpenAI 面向自动化软件工程推出的终端 CLI 智能体及云端沙盒代码执行工具。</p></div>
+          <div class="ai-field"><strong>适用人群</strong><p>习惯在纯终端 SSH、Linux/macOS Shell 环境下高效执行仓库检索、批量重构与自动测试验证的工程师。</p></div>
+          <div class="ai-field"><strong>功能说明</strong><p>直接在终端读取代码仓目录树、自动拟定分步修改计划、在受控沙盒内运行测试命令并根据报错自我修复迭代。</p></div>
+          <div class="ai-field"><strong>使用流程</strong><p>1. 在系统 Shell 配置好 `http_proxy`/`https_proxy` 或启用桌面端 TUN 模式；2. 配置 API Key 或账号登录验证；3. 在项目根目录启动命令行智能体下达明确工程指令并人工审阅补丁。</p></div>
+          <div class="ai-field"><strong>网络连接要求</strong><p>命令行工具默认往往无视浏览器图形界面系统代理！必须通过系统 TUN 模式接管或显式导出环境变量，并绑定非香港稳定低抖动出口节点。</p></div>
+          <div class="ai-field"><strong>常见故障及解决方法</strong><p>终端报错超时或 `ECONNRESET` 时，先运行 `curl -I https://api.openai.com` 验证命令行代理确实生效（不要只看浏览器能开）；若存在国内包源混杂拉取，检查 `NO_PROXY` 是否正确排除了本地环回地址。</p></div>
+        </div>
+      </article>
+<article class="ai-tool-card" id="tool-ai-coding-tools">
+        <span class="badge badge-claret">编码智能体与开发辅助集合</span>
+        <h3>AI编程工具</h3>
+        <div class="ai-tool-fields">
+          <div class="ai-field"><strong>工具定位</strong><p>涵盖终端代码代理、自动化 PR 审查、云端沙盒预览与数据库自然语言生成在内的开发者提效工具矩阵。</p></div>
+          <div class="ai-field"><strong>适用人群</strong><p>独立开发者、全栈团队、测试自动化工程师以及需要快速原型验证的技术创业团队。</p></div>
+          <div class="ai-field"><strong>功能说明</strong><p>核心能力集中在多文件依赖图谱检索、自动执行构建测试报错闭环、依赖库最新文档检索（MCP 协议集成）与高并发上下文补全。</p></div>
+          <div class="ai-field"><strong>使用流程</strong><p>1. 统一梳理 IDE、命令行终端、Docker 容器与包管理器的代理作用域；2. 建立稳定的固定非港 AI 分流组；3. 根据任务复杂度组合使用轻量行内补全与重型终端 Agent。</p></div>
+          <div class="ai-field"><strong>网络连接要求</strong><p>开发工具链请求高频且并发连接数多（如同时拉取 npm/pip 依赖与调用模型 API），对端口并发上限和晚高峰丢包方差极敏感，建议使用稳态专线架构。</p></div>
+          <div class="ai-field"><strong>常见故障及解决方法</strong><p>常见割裂在于浏览器通、IDE 通但 Docker 或包管理器超时：Windows 用户建议启用 WSL2 镜像网络模式，macOS 配置 zsh 代理别名，Linux 为 dockerd 单独写入 systemd Drop-in 代理变量。</p></div>
+        </div>
+      </article>
+<article class="ai-tool-card" id="tool-ai-image-tools">
+        <span class="badge badge-claret">多模态视觉生成工作台</span>
+        <h3>AI图像工具</h3>
+        <div class="ai-tool-fields">
+          <div class="ai-field"><strong>工具定位</strong><p>覆盖文生图、图生图、局部重绘与高精度商业海报排版渲染的云端视觉创作平台集合。</p></div>
+          <div class="ai-field"><strong>适用人群</strong><p>平面设计师、电商视觉运营、UI 原型设计师、独立游戏美术以及需要高质配图的内容创作者。</p></div>
+          <div class="ai-field"><strong>功能说明</strong><p>支持高分辨率多图并行抽卡、参考图风格垫图迁移、精准控制构图姿态以及大尺寸无损放大导出。</p></div>
+          <div class="ai-field"><strong>使用流程</strong><p>1. 确认分流规则同时涵盖平台网页与图片对象存储 CDN 域名；2. 上传参考底图并调整提示词生成预览小图；3. 选中满意构图放大导出本地做二次精修。</p></div>
+          <div class="ai-field"><strong>网络连接要求</strong><p>并发加载几十张高清渲染图以及上传高像素底图对上下行吞吐有一定要求，必须注意检查规则是否遗漏海外图片 CDN 域名并优先选用 1x 低倍率节点防扣流过快。</p></div>
+          <div class="ai-field"><strong>常见故障及解决方法</strong><p>遇到网页操作按钮正常、生成的预览图却一直裂开或转圈失败，八成是第三方图片存储 CDN 子域走了直连超时；打开客户端连接日志找出报错图片域名并添入代理规则集，或者更新权威 GeoSite 规则。</p></div>
+        </div>
+      </article>
+<article class="ai-tool-card" id="tool-ai-video-tools">
+        <span class="badge badge-claret">时空序列视频生成平台</span>
+        <h3>AI视频工具</h3>
+        <div class="ai-tool-fields">
+          <div class="ai-field"><strong>工具定位</strong><p>支持文本生成高清短片、首尾帧平滑运镜控制、口型同步及智能视频风格转绘的高负载 AIGC 平台。</p></div>
+          <div class="ai-field"><strong>适用人群</strong><p>短视频创作者、广告分镜师、影视前期概念团队与跨境营销素材制作人员。</p></div>
+          <div class="ai-field"><strong>功能说明</strong><p>提供物理运动规律模拟、相机运镜参数可控调节、角色多镜头一致性保持与高码率成片导出下载。</p></div>
+          <div class="ai-field"><strong>使用流程</strong><p>1. 切换至 1x 低倍率且上下行吞吐充沛的美西或新加坡固定节点；2. 上传高清参考首帧图或视频片段；3. 等待云端队列渲染完成并单线程高速拉取 MP4 成片。</p></div>
+          <div class="ai-field"><strong>网络连接要求</strong><p>多模态类别中流量与上下行带宽需求最高的一类！要求较充足的月流量配额、不限速的稳定单线程上传与下载通道以及高洁净出口 IP 防账号冻结。</p></div>
+          <div class="ai-field"><strong>常见故障及解决方法</strong><p>若上传百兆视频素材频频在半途中断，优先排查节点上行带宽是否被限流或跨海路由严重绕行，尝试换用日本/美西直连落地的稳态节点并确认没有触发客户端单连接超时限制。</p></div>
+        </div>
+      </article>
+<article class="ai-tool-card" id="tool-ai-voice-tools">
+        <span class="badge badge-claret">实时语音合成与交互平台</span>
+        <h3>AI语音工具</h3>
+        <div class="ai-tool-fields">
+          <div class="ai-field"><strong>工具定位</strong><p>涵盖高自然度多语种配音克隆、实时同声传译以及低延迟全双工口语对话的音频类 AI 工具集合。</p></div>
+          <div class="ai-field"><strong>适用人群</strong><p>有声内容制作人、外语口语训练者、跨国沟通客服团队以及出海自媒体配音创作者。</p></div>
+          <div class="ai-field"><strong>功能说明</strong><p>支持极短样本音色复刻、细腻情感语调调节、实时流式语音合成播放与低延迟打断式自然对话。</p></div>
+          <div class="ai-field"><strong>使用流程</strong><p>1. 确保代理客户端已开启 UDP 转发且选用低抖动专线节点；2. 测试音频输入权限与麦克风采集；3. 运行实时对话或生成多语种高清配音音频并下载。</p></div>
+          <div class="ai-field"><strong>网络连接要求</strong><p>对毫秒级延迟抖动方差、WebSocket 长连接保活与 UDP 音频流转发支持度极其苛刻；晚高峰普通公网中转丢包极易引起抢话与音频撕裂。</p></div>
+          <div class="ai-field"><strong>常见故障及解决方法</strong><p>实时语音模式经常没反应或断句卡顿时，重点检查三处：第一确认节点和客户端均启用了 `udp: true`；第二确认浏览器和防火墙未拦截 WebRTC 连接；第三在晚高峰切至低抖动 IEPL 或 IPLC 固定节点。</p></div>
+        </div>
+      </article></div>
+    <h2 id="sec-2" style="margin-top:26px;">二、AI 专题深度实战长文</h2>
+    <ul>
+      <li><a href="/articles/ai-coding-tools-network-setup-guide/">ChatGPT、Claude、Cursor与Codex网络连通实战：纯净IP分流、HTTP/2与终端代理排障</a></li>
+      <li><a href="/articles/ai-multimodal-tools-proxy-optimization/">AI图像、视频与语音工具稳定加速指南：大文件传输、WebSocket保活与区域风控应对</a></li>
+      <li><a href="/benchmarks/streaming-4k-and-ai-unlock-check/">流媒体解锁与AI平台访问双兼顾指南（JX-13）</a></li>
+    </ul>
+  
+    </article>
+    <section class="section-block" id="page-faq">
+    <div class="section-header">
+      <div>
+        <h2>AI 平台网络连通与防风控 FAQ</h2>
+        
+      </div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>为什么同一条美国节点能顺畅打开 ChatGPT 网页对话，可到了 Claude 却秒封或者弹验证？</h3>
+        <p>这是因为 Anthropic 对 Claude 平台实施了远比 OpenAI 更严格的风控评级机制。除了地区准入限制之外，Claude 还会深度核查出口 IP 的 ASN 归属、数据中心共享历史黑名单记录以及该 IP 在过去一段时间内发起高频注册或并发对话的密度。如果某条大众美国节点同时被几百名机场用户用来刷接口或登录大量共享号，它往往会在 OpenAI 还能勉强使用的时候就已经被 Claude 拉黑。此时应优先更换机场内较少人使用的冷门日本、新加坡或英国节点，或者搭配更高纯净度的固定出口方案。</p>
+      </div>
+<div class="faq-item">
+        <h3>Cursor、GitHub Copilot 和 Codex 等 AI 编程工具在开启代理后仍然报网络超时怎么定位？</h3>
+        <p>编程工具的网络请求链路通常比网页端更复杂，因为它涉及编辑器主进程插件与内置终端两个独立上下文。排查建议遵循三步：第一，确认本地桌面代理软件已开启 TUN 虚拟网卡模式，或者已经明确把本地代理地址填入 IDE 的 `http.proxy` 设置中；第二，针对 Cursor 用户常见的补全转圈卡顿问题，在编辑器设置中搜索并禁用 HTTP/2 回退到 HTTP/1.1 往往能立刻解决；第三，检查本地终端环境是否真正导出了 `https_proxy`，并在 AI 分流规则中确保涵盖所有编辑器相关域名。</p>
+      </div>
+<div class="faq-item">
+        <h3>使用 Google Gemini 与 Perplexity 时，为什么有时账号所在地被判到了其他国家影响功能解锁？</h3>
+        <p>Google Gemini 的网页版功能开放区域与高级订阅权益高度绑定当前出口 IP 所在国家以及用户 Google 账户自身的关联地区档案。如果你把代理规则配置在了会自动测速切换的节点组上，上午连美国节点打开、下午连新加坡节点，甚至不小心漏过了某条香港规则，就可能触发地区受限提示或模型版本降级。解决措施同样是把 `gemini.google.com`、`generativelanguage.googleapis.com` 与 Perplexity 域名放入手动锁定美/日/新固定节点的策略组，并清理一次浏览器 Cookie。</p>
+      </div>
+<div class="faq-item">
+        <h3>使用 AI 图像、AI 视频和 AI 语音工具时，怎么防止高清生成预览把机场流量很快刷爆？</h3>
+        <p>多模态 AI 工具的流量开销主要集中在高分辨率结果图下载、参考视频上传与成片拉取以及连续实时音视频交互上。首先务必确认客户端已开启规则分流，确保非 AI 类的国内常规图床和视频完全走直连；其次如果账号里包含多种倍率节点，在集中进行大量生图预览或 AI 视频片段传输时，切忌挂在 3x 高倍率香港专线节点上（否则还要承受地区不可用和三倍扣流双重打击），而应手动选择 1x 倍率且单线程吞吐充沛的美国或新加坡固定节点，并留意月度账单消耗趋势防止提前耗尽配额。</p>
+      </div>
+    </div>
+  </section>
+  
+        </div>
+        <aside class="context-rail" aria-label="本页目录与关联内容">
+          <section class="rail-card">
+      <h3>本页目录</h3>
+      <ul class="rail-list">
+        <li><a href="#sec-1">一、11 类主流 AI 平台快速导航</a></li>
+        <li><a href="#sec-2">二、AI 专题深度实战长文</a></li>
+        <li><a href="#page-faq">AI 平台网络连通与防风控 FAQ</a></li>
+      </ul>
+    </section>
+<section class="rail-card rail-card-jade">
+      <h3>对应客户端</h3>
+      <ul class="rail-list">
+        <li><a href="/clients/windows/">Windows（TUN 模式接管 Cursor/Codex）</a></li>
+        <li><a href="/clients/macos/">macOS（开发终端与 IDE 协同）</a></li>
+        <li><a href="/clients/linux/">Linux（CLI 工具环境变量设置）</a></li>
+      </ul>
+    </section>
+<section class="rail-card rail-card-terracotta">
+      <h3>常见故障速查</h3>
+      <div class="rail-list">
+        <div class="rail-fault-item"><strong>OpenAI / Claude 报所在地区不可用</strong><span>核查规则组是否错选香港节点，锁定日本/新加坡/美国洁净落地。</span></div>
+        <div class="rail-fault-item"><strong>Cursor Composer 流式生成频繁断连</strong><span>启用 HTTP/2 直连兼容、降低单线抖动并关闭过激本地杀毒包扫描。</span></div>
+        <div class="rail-fault-item"><strong>图像与语音工具 WebSocket 突然掉线</strong><span>固定单条高稳态专线节点，避免自动测速脚本在会话中途切换出口 IP。</span></div>
+        <a href="/tools/diagnostics/" style="font-size:13px;font-weight:600;margin-top:2px;">打开完整链路诊断工具箱 &rarr;</a>
+      </div>
+    </section>
+<section class="rail-card rail-card-ochre">
+      <h3>相关教程</h3>
+      <ul class="rail-list">
+        <li><a href="/clients/windows/">Windows 客户端 TUN 设置教程</a></li>
+        <li><a href="/clients/macos/">macOS 客户端开发终端联动</a></li>
+        <li><a href="/clients/ios/">iOS 移动端 AI 客户端规则适配</a></li>
+      </ul>
+    </section>
+<section class="rail-card">
+      <h3>关联技术文章</h3>
+      <ul class="rail-list">
+        <li><a href="/articles/ai-coding-tools-network-setup-guide/">ChatGPT/Claude/Cursor/Codex 实战（A-11）</a></li>
+        <li><a href="/articles/ai-multimodal-tools-proxy-optimization/">AI 图像/视频/语音稳定加速（A-12）</a></li>
+        <li><a href="/benchmarks/streaming-4k-and-ai-unlock-check/">流媒体与 AI 解锁双兼顾指南（JX-13）</a></li>
+      </ul>
+    </section>
+        </aside>
+      </div>
+      </main>
+      <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="/">
+            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+          </a>
+          <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
+          <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
+          <p class="footer-disclosure">披露准则：本站部分品牌详情与跳转入口可能包含商业合作或推广披露，所有评测维度均按实测口径、套餐条款与客观优缺点独立呈现，不使用固定第一名或虚假席位宣传。</p>
+          <p class="footer-contact">勘误与联系方式：<a href="/about/#contact">editorial@jichangjingxuan.homes</a></p>
+        </div>
+        <div class="footer-col">
+        <h3>精选频道</h3>
+        <ul><li><a href="/">精选评测首页</a></li>
+<li><a href="/directory/">23家品牌评测名录</a></li>
+<li><a href="/reviews/">2027 机场综合评鉴</a></li>
+<li><a href="/rankings/">独立评测排行对比</a></li>
+<li><a href="/featured/shandianshu/">主推品牌专题（闪电鼠）</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>技术与工具</h3>
+        <ul><li><a href="/tech-lab/iepl/">IEPL 专线深度解析</a></li>
+<li><a href="/tech-lab/iplc/">IPLC 独享电路解析</a></li>
+<li><a href="/tech-lab/vless-reality/">VLESS 与 Reality 协议解析</a></li>
+<li><a href="/tools/diagnostics/">网络连通与链路诊断箱</a></li>
+<li><a href="/ai-directory/">主流 AI 平台与工具导航</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>客户端教程</h3>
+        <ul><li><a href="/clients/windows/">Windows 配置实操</a></li>
+<li><a href="/clients/macos/">macOS 配置实操</a></li>
+<li><a href="/clients/linux/">Linux 配置实操</a></li>
+<li><a href="/clients/ios/">iOS / iPadOS 配置实操</a></li>
+<li><a href="/clients/android/">Android 配置实操</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>合规与透明声明</h3>
+        <ul><li><a href="/about/">关于本站</a></li>
+<li><a href="/about/#standards">评测标准</a></li>
+<li><a href="/about/#contact">联系方式与勘误</a></li>
+<li><a href="/legal/disclosure/">商业合作披露</a></li>
+<li><a href="/legal/privacy/">隐私保护政策</a></li>
+<li><a href="/legal/disclaimer/">内容免责声明</a></li></ul>
+      </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026–2027 机场精选评测网 (jichangjingxuan.homes). 独立客观评测与跨境网络研究平台。</span>
+        <span>信息校对日期：2026-12-18 · 遵循透明披露与服务端直达规范</span>
+      </div>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <script src="/js/nav.js" defer></script>
+  
+</body>
+</html>

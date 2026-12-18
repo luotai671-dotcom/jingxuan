@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2A1926">
+  <title>Android手机代理深度配置攻略：分应用代理、电池白名单与鸿蒙/国产ROM防杀后台指南 - 机场精选评测网</title>
+  <meta name="description" content="针对安卓与国产定制系统痛点，详解 Clash Meta for Android 与 v2rayNG 分应用绕过设置、系统私人 DNS 冲突解除及全面后台保活清单。">
+  
+  <link rel="canonical" href="https://jichangjingxuan.homes/benchmarks/android-per-app-routing-and-keepalive/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <meta property="og:site_name" content="机场精选评测网">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Android手机代理深度配置攻略：分应用代理、电池白名单与鸿蒙/国产ROM防杀后台指南 - 机场精选评测网">
+  <meta property="og:description" content="针对安卓与国产定制系统痛点，详解 Clash Meta for Android 与 v2rayNG 分应用绕过设置、系统私人 DNS 冲突解除及全面后台保活清单。">
+  <meta property="og:url" content="https://jichangjingxuan.homes/benchmarks/android-per-app-routing-and-keepalive/">
+  <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":"Android手机代理深度配置攻略：分应用代理、电池白名单与鸿蒙/国产ROM防杀后台指南","description":"针对安卓与国产定制系统痛点，详解 Clash Meta for Android 与 v2rayNG 分应用绕过设置、系统私人 DNS 冲突解除及全面后台保活清单。","image":"https://jichangjingxuan.homes/assets/logo.svg","datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":"https://jichangjingxuan.homes/benchmarks/android-per-app-routing-and-keepalive/","author":{"@type":"Organization","name":"机场精选评测网"},"publisher":{"@type":"Organization","name":"机场精选评测网","url":"https://jichangjingxuan.homes/","logo":{"@type":"ImageObject","url":"https://jichangjingxuan.homes/assets/logo.svg"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"研究目录","item":"https://jichangjingxuan.homes/articles/"},{"@type":"ListItem","position":3,"name":"JX-20","item":"https://jichangjingxuan.homes/benchmarks/android-per-app-routing-and-keepalive/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"安卓手机每次锁屏过一会儿代理就自动断开，后台保活到底要调哪些设置？","acceptedAnswer":{"@type":"Answer","text":"国产安卓定制系统（小米、华为/荣耀、OPPO、vivo）的后台内存回收非常激进，单纯靠代理软件自己发一个常驻通知往往不够，必须同步完成四步系统授权：一、进入系统「应用详情 -> 省电策略/电池管理」，将其改为「无限制」或手动管理允许后台活动/高耗电；二、开启「允许自启动」；三、在最近使用的多任务后台界面把该代理软件卡片下拉加锁；四、尽量避开系统睡眠极致省电模式或关闭夜间自动清理网络后台开关。全部勾选后常驻率可大幅提高。"}},{"@type":"Question","name":"把国内微信、淘宝和手机银行加入“分应用绕过名单”后，这些 App 还会走机场或扣套餐流量吗？","acceptedAnswer":{"@type":"Answer","text":"完全不会。Android 系统提供的分应用代理属于操作系统网络栈底层机制，一旦某个 App 被列入绕过（黑名单）列表，系统在建立该应用套接字时就会直接将其导向手机本身的 Wi-Fi 或 4G/5G 物理网卡，数据流全程不经过代理客户端的虚拟 VPN 接口。这样既能让国内视频、扫码支付和网银 App 保持百分百原速不弹风控，也能省下大量无谓的套餐月流量，一举两得；配置时注意别误选成白名单模式或勾选阻断未走代理的常规连接。"}},{"@type":"Question","name":"手机系统自带的“私人 DNS”填了公共 DoT 地址后，挂梯子反而打不开网页怎么回事？","acceptedAnswer":{"@type":"Answer","text":"这是因为系统级私人 DNS（Private DNS）接管了全部非绕过应用的域名查询请求，并将 DNS 报文直接绕开客户端内部 Fake-IP 机制发往预设公共地址，很容易造成代理客户端看不见真实域名而无法命中分流规则，或者部分境外节点与第三方 DoT 产生路由冲突。使用 Clash Meta 或 v2rayNG 期间，最稳妥的做法是进入安卓「设置 -> 更多连接设置 -> 私人 DNS」，将其切换为「关闭」或「自动」，全部交由代理软件内置 DNS 模块统一管理。"}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+  <header class="mobile-topbar">
+    <a class="mobile-brand-link" href="/">
+      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <span>机场精选评测网</span>
+    </a>
+    <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <span>频道导航</span>
+    </button>
+  </header>
+
+  <div id="appShell" class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+    <div class="sidebar-header">
+      <a class="sidebar-logo" href="/">
+        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+      </a>
+      <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6"/>
+        </svg>
+      </button>
+      <button id="mobileCloseBtn" class="sidebar-mobile-close" type="button" aria-label="关闭导航菜单">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="sidebar-scroll" aria-label="频道分类">
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="overview" aria-expanded="true" aria-controls="nav-group-overview">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.5 19.5 7 19.5 17 12 21.5 4.5 17 4.5 7"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3.2M12 18.3v3.2"/></svg>
+            <span class="nav-text">精选评鉴总览</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-overview">
+          <li>
+            <a class="nav-item-link" href="/" title="精选评测首页">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 3.5 21 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+              <span class="nav-text">精选评测首页</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/directory/" title="23家品牌评测名录">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7" rx="2"/></svg>
+              <span class="nav-text">23家品牌评测名录</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/reviews/" title="2027 机场综合评鉴">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.2"/><path d="M9.5 13.5L8 21l4-2.2L16 21l-1.5-7.5"/><path d="M10 9l1.4 1.4 2.8-2.8"/></svg>
+              <span class="nav-text">2027 机场综合评鉴</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/pricing-guide/" title="套餐定价与性价比标尺">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17"/><path d="M4.5 7h15"/><path d="M4.5 7L2 13h5L4.5 7z"/><path d="M19.5 7L17 13h5l-2.5-6z"/><path d="M8.5 20.5h7"/></svg>
+              <span class="nav-text">套餐定价与性价比标尺</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/budget-tiers/" title="免费、一元与高性价比专刊">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 9.5h6M9 14h6M12 7.5v9"/></svg>
+              <span class="nav-text">免费、一元与高性价比专刊</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="tech" aria-expanded="true" aria-controls="nav-group-tech">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/><path d="M8.5 12H3.5M20.5 12h-5M12 8.5V3.5M12 20.5v-5"/><circle cx="3.5" cy="12" r="1"/><circle cx="20.5" cy="12" r="1"/></svg>
+            <span class="nav-text">专线架构与协议实验室</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-tech">
+          <li>
+            <a class="nav-item-link" href="/tech-lab/" title="传输与线路技术专题">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5.5L4.8 17.6A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 1.7-2.9L14 8.5V3"/><path d="M7 15h10"/></svg>
+              <span class="nav-text">传输与线路技术专题</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/iepl/" title="IEPL 专线深度解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h6l2.5 4-2.5 4h-6"/><path d="M20.5 8h-6L12 12l2.5 4h6"/></svg>
+              <span class="nav-text">IEPL 专线深度解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/iplc/" title="IPLC 独享电路解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="12" r="2.5"/></svg>
+              <span class="nav-text">IPLC 独享电路解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/vless-reality/" title="VLESS 与 Reality 协议解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5c0 4.6-3.1 8.4-7.5 10.2C7.6 19.4 4.5 15.6 4.5 11V6L12 3z"/><path d="M9.5 12l1.8 1.8 3.5-3.6"/></svg>
+              <span class="nav-text">VLESS 与 Reality 协议解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/speed-stability/" title="跨境测速与稳态基准">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h4l2.5-6.2 4 12.4 2.5-6.2H21.5"/></svg>
+              <span class="nav-text">跨境测速与稳态基准</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="tools" aria-expanded="false" aria-controls="nav-group-tools">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
+            <span class="nav-text">实测工具与 AI 资源</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-tools" hidden>
+          <li>
+            <a class="nav-item-link" href="/tools/diagnostics/" title="网络连通与链路诊断箱">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg>
+              <span class="nav-text">网络连通与链路诊断箱</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/ai-directory/" title="主流 AI 平台与工具导航">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2 5.4 5.2 1.8-5.2 1.8-2 5.4-2-5.4L4.8 10l5.2-1.8 2-5.4z"/></svg>
+              <span class="nav-text">主流 AI 平台与工具导航</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="clients" aria-expanded="false" aria-controls="nav-group-clients">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="2"/><rect x="14" y="10" width="7" height="10" rx="1.8"/></svg>
+            <span class="nav-text">六端客户端配置实操</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-clients" hidden>
+          <li>
+            <a class="nav-item-link" href="/clients/" title="多端代理软件总览">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="M3 12.8l9 5 9-5"/><path d="M3 17l9 4.5 9-4.5"/></svg>
+              <span class="nav-text">多端代理软件总览</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/windows/" title="Windows 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7.5" height="7" rx="1"/><rect x="13" y="4" width="7.5" height="7" rx="1"/><rect x="3.5" y="13" width="7.5" height="7" rx="1"/><rect x="13" y="13" width="7.5" height="7" rx="1"/></svg>
+              <span class="nav-text">Windows 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/macos/" title="macOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8M12 17v3"/></svg>
+              <span class="nav-text">macOS 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/linux/" title="Linux 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2.5L7 15M12 15h5"/></svg>
+              <span class="nav-text">Linux 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/ios/" title="iOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>
+              <span class="nav-text">iOS 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/android/" title="Android 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10.5" rx="2"/><path d="M8 8.5a4 4 0 0 1 8 0"/><path d="M9 4.5l1.2 1.8M15 4.5l-1.2 1.8"/></svg>
+              <span class="nav-text">Android 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/ipados/" title="iPadOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.2"/><path d="M11 18h2"/></svg>
+              <span class="nav-text">iPadOS 配置实操</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="editorial" aria-expanded="true" aria-controls="nav-group-editorial">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6V3z"/><path d="M9 13l2 2 4-4"/></svg>
+            <span class="nav-text">评测动态与透明准则</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-editorial">
+          <li>
+            <a class="nav-item-link is-active" href="/articles/" title="精选评测动态流">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h11"/></svg>
+              <span class="nav-text">精选评测动态流</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/about/" title="关于精选网与评测准则">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg>
+              <span class="nav-text">关于精选网与评测准则</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-meta-box">
+      <strong>JICHANG JINGXUAN</strong><br>
+      <span>独立客观评测 · 23家建档档案 · 更新 2026-12-18</span>
+    </div>
+  </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <div class="main-column">
+      <main id="main-content" class="page-container">
+        <nav class="breadcrumb" aria-label="面包屑导航"><a href="/">首页</a> <span aria-hidden="true">/</span> <a href="/articles/">研究目录</a> <span aria-hidden="true">/</span> <span aria-current="page">JX-20</span></nav>
+        <div class="article-workspace">
+        <div class="article-primary">
+          
+    <section class="page-header-card">
+      <div class="brand-meta-row">
+        <span class="badge badge-claret">JX-20 · Android教程</span>
+        <span class="badge badge-neutral">Android教程</span> <span class="badge badge-neutral">全平台客户端教程</span> <span class="badge badge-neutral">好用梯子推荐</span>
+      </div>
+      <h1>Android手机代理深度配置攻略：分应用代理、电池白名单与鸿蒙/国产ROM防杀后台指南</h1>
+      <p>针对安卓与国产定制系统痛点，详解 Clash Meta for Android 与 v2rayNG 分应用绕过设置、系统私人 DNS 冲突解除及全面后台保活清单。</p>
+      <div class="article-meta-bar">
+        <span>发布与校对更新：2026-12-18</span>
+        <span>·</span>
+        <span>所属栏目：机场精选评测网独立研究库</span>
+      </div>
+    </section>
+
+    <article class="content-article">
+      <div class="article-opening">安卓平台虽不像苹果那样需要切换外区商店，可到了国内主流定制系统（小米澎湃、华为鸿蒙、OPPO ColorOS、vivo OriginOS）手里，代理软件却往往面对一道更难缠的坎：系统为了延长续航，锁屏不出十分钟就把后台正在运行的 VPN 服务悄悄清理干净；另一边，某些国内银行和政务 App 一检测到手机挂着全局 VPN 就弹窗拒绝打开。用好分应用代理与系统后台白名单，安卓手机才能既不断线又不耽误日常扫码支付。</div>
+      <h2 id="sec-1">一、Android 主流开源客户端选型与国产 ROM 后台机制</h2>
+      <p>针对建档名录全线支持的 VLESS 协议与现代规则分流，目前安卓手机端最值得信赖的开源选择主要集中在三款：Clash Meta for Android（简称 CMFA）完美支持 Clash/Mihomo 配置文件、分应用路由、Fake-IP 分流及最新传输特征；v2rayNG（更新至新版集成 Xray 核心）以极低的内存占用和直观的节点单选方式著称，极少出现多余消耗；FlClash 则是兼顾桌面统一操作体验的新锐跨平台方案。</p>
+<p>和桌面系统按 IP 与域名分流不同，安卓系统原生提供了一项极为好用的系统级特性——「分应用代理（Access Control / Per-App Proxy）」。它允许用户直接指定手机上安装的哪些具体 App 流量完全不经过 VPN 虚拟网卡，从源头上把微信、支付宝、手机银行、高德地图和国内视频软件彻底留在本地网络中。</p>
+      <h3>分应用绕过模式比纯规则分流更契合国内金融 App</h3>
+          <p>部分国内手机银行或高安全级别政务应用会直接检测 Android 系统是否处于活跃 VPN 状态，或者在启动时通过多种底层接口查询自身路由。将这些应用直接加入代理客户端的「绕过/黑名单列表」后，该应用彻底与虚拟网卡绝缘，既不会误消耗机场流量，也大幅降低风控拦截报错概率。</p>
+<h3>Android 系统设置中的“私人 DNS”为何常与代理打架</h3>
+          <p>Android 9 以上系统在连接设置里自带了基于 DoT 的「私人 DNS」选项。如果用户既手动在系统里填了某个第三方加密 DNS，又在代理软件内启用了 Fake-IP 模式，两者会抢夺域名解析权，从而导致国内网站解析慢或海外流媒体解锁规则失效。</p>
+<h2 id="sec-2">二、分应用绕过、私人 DNS 协调与三步防杀后台设置</h2>
+      <p>新机入手装好客户端后，花三分钟依次落实以下三步配置，可以彻底告别锁屏断网和国内软件转圈的烦心事。</p>
+      <h3>配置分应用黑名单绕过国内高频应用与银行 App</h3>
+          <p>打开 Clash Meta for Android 进入「设置 -&gt; 网络 -&gt; 访问控制模式」，选择「仅允许不在列表中的已选择应用（绕过模式/黑名单）」，随后在应用列表中勾选微信、支付宝、各大手机银行、美团、淘宝及国内长短影音客户端。如果是使用 v2rayNG，同样可以在「设置 -&gt; 分应用代理 -&gt; 绕过应用」中完成等效配置，修改后重连一次立即生效。</p>
+<h3>落实电池无限制、自启动与多任务卡片锁定</h3>
+          <p>第一步，长按手机桌面代理软件图标进入「应用信息 -&gt; 省电策略/电池用量」，改为「无限制」或「允许后台高耗电」；第二步，在权限管理中打开「允许自启动」与「允许关联启动」；第三步，打开手机多任务最近任务切换视图，下拉或点击代理软件卡片右上角菜单选择「锁定」，防止系统一键清理内存时顺手把它干掉。最后回到系统网络设置，将「私人 DNS」设为「关闭」或「自动」。</p>
+<h2 id="sec-3">三、鸿蒙与国产系统省电模式边界及安全下载提示</h2>
+      <p>哪怕已经加了全部白名单，当手机电量跌破百分之二十触发系统级「超级省电」或夜间极致睡眠优化时，部分厂商 ROM 依然会强制冻结后台非系统网络活动，此时唤醒手机后手工检查顶部钥匙图标是否存在即可。</p>
+      <h3>切勿误点系统设置里互斥的“始终开启 VPN”异常组合</h3>
+          <p>在 Android 原生 VPN 设置里有两个进阶选项：「始终开启的 VPN」与「阻断未使用 VPN 的连接」。如果轻易勾选了“阻断未使用 VPN 的连接”，一旦你前面设置了分应用绕过国内 App、或者代理服务意外掉线，全机网络都会被直接掐断，平时普通用户保持关闭即可。</p>
+<h3>从开源仓库核验 APK 签名，远离第三方打包分发站</h3>
+          <p>安卓 `.apk` 安装包在网盘与非官方中文站点极易被植入广告甚至木马代码。下载 CMFA、v2rayNG 或 FlClash 时务必认准其 GitHub Releases 官方仓库，按处理器架构（现代主流安卓手机几乎全为 `arm64-v8a`）下载原版签名安装包。</p>
+      <div class="article-closing-box">
+        <strong>总结与核验建议：</strong>安卓手机配置代理的精髓，在于用分应用绕过替国内生态应用彻底松绑，用电池无限制加任务锁守住系统后台存活权，再用关闭冲突私人 DNS 确保代理规则精准命中。三管齐下，无论是旗舰机还是中端备用机都能做到整天稳稳在线。
+      </div>
+      <h2 id="sec-4" style="margin-top:24px;">延伸阅读与站内关联入口</h2><ul><li><a href="/clients/android/">查看 Android 配置实操十步完整页</a></li>
+<li><a href="/benchmarks/ios-ipados-client-and-rule-optimization/">查看 iOS / iPadOS 客户端教程对比</a></li>
+<li><a href="/benchmarks/split-routing-and-dns-leak-defense/">排查分流规则与 DNS 泄漏</a></li></ul>
+    </article>
+
+    <section class="section-block" id="page-faq">
+    <div class="section-header">
+      <div>
+        <h2>JX-20 专题常见问答 FAQ</h2>
+        <p class="section-subtitle">围绕「Android教程」场景的实操细节解答。</p>
+      </div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>安卓手机每次锁屏过一会儿代理就自动断开，后台保活到底要调哪些设置？</h3>
+        <p>国产安卓定制系统（小米、华为/荣耀、OPPO、vivo）的后台内存回收非常激进，单纯靠代理软件自己发一个常驻通知往往不够，必须同步完成四步系统授权：一、进入系统「应用详情 -&gt; 省电策略/电池管理」，将其改为「无限制」或手动管理允许后台活动/高耗电；二、开启「允许自启动」；三、在最近使用的多任务后台界面把该代理软件卡片下拉加锁；四、尽量避开系统睡眠极致省电模式或关闭夜间自动清理网络后台开关。全部勾选后常驻率可大幅提高。</p>
+      </div>
+<div class="faq-item">
+        <h3>把国内微信、淘宝和手机银行加入“分应用绕过名单”后，这些 App 还会走机场或扣套餐流量吗？</h3>
+        <p>完全不会。Android 系统提供的分应用代理属于操作系统网络栈底层机制，一旦某个 App 被列入绕过（黑名单）列表，系统在建立该应用套接字时就会直接将其导向手机本身的 Wi-Fi 或 4G/5G 物理网卡，数据流全程不经过代理客户端的虚拟 VPN 接口。这样既能让国内视频、扫码支付和网银 App 保持百分百原速不弹风控，也能省下大量无谓的套餐月流量，一举两得；配置时注意别误选成白名单模式或勾选阻断未走代理的常规连接。</p>
+      </div>
+<div class="faq-item">
+        <h3>手机系统自带的“私人 DNS”填了公共 DoT 地址后，挂梯子反而打不开网页怎么回事？</h3>
+        <p>这是因为系统级私人 DNS（Private DNS）接管了全部非绕过应用的域名查询请求，并将 DNS 报文直接绕开客户端内部 Fake-IP 机制发往预设公共地址，很容易造成代理客户端看不见真实域名而无法命中分流规则，或者部分境外节点与第三方 DoT 产生路由冲突。使用 Clash Meta 或 v2rayNG 期间，最稳妥的做法是进入安卓「设置 -&gt; 更多连接设置 -&gt; 私人 DNS」，将其切换为「关闭」或「自动」，全部交由代理软件内置 DNS 模块统一管理。</p>
+      </div>
+    </div>
+  </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>相关深度文章推荐</h2>
+          <p class="section-subtitle">继续阅览同系列专题长文，或返回全站文章目录检索。</p>
+        </div>
+        <a class="btn btn-outline" href="/articles/">查看全站 32 篇文章</a>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+        <span class="badge badge-neutral">JX-01 · 评测体系</span>
+        <h3><a href="/benchmarks/2027-benchmark-scoring-framework/">2027年机场精选评测怎么做？从实测吞吐、晚高峰稳态到售后透明度的量化评分体系</a></h3>
+        <p>详解机场精选评测网 2027 量化评分方法：涵盖单线程起播基准、晚高峰跨网丢包审计、倍率折算单价及售后透明披露标准。</p>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">JX-02 · 选型指南</span>
+        <h3><a href="/benchmarks/reliable-proxy-selection-for-beginners/">2027好用梯子怎么挑不踩坑？新手首次选购机场服务的全流程避雷手册</a></h3>
+        <p>专为首次接触机场与梯子服务的新手打造：梳理月流量估算、月付试错流程、主流客户端匹配与账号邮箱隔离实务。</p>
+      </article>
+<article class="card">
+        <span class="badge badge-neutral">A-08 · 选型战略</span>
+        <h3><a href="/articles/which-proxy-is-better-decision-matrix/">梯子哪个好？按远程开发、AI办公、4K流媒体与多设备家庭拆解选型答案</a></h3>
+        <p>不再给出笼统榜单答案，而是按四大真实人群工作流——编程开发、AI生产力、高清追剧与多设备家庭共享——拆解不同预算与架构的精准匹配方案。</p>
+      </article>
+      </div>
+    </section>
+  
+        </div>
+        <aside class="context-rail" aria-label="本页目录与关联内容">
+          <section class="rail-card">
+      <h3>本页目录</h3>
+      <ul class="rail-list">
+        <li><a href="#sec-1">一、Android 主流开源客户端选型与国产 ROM 后台机制</a></li>
+        <li><a href="#sec-2">二、分应用绕过、私人 DNS 协调与三步防杀后台设置</a></li>
+        <li><a href="#sec-3">三、鸿蒙与国产系统省电模式边界及安全下载提示</a></li>
+        <li><a href="#page-faq">JX-20 常见问答 FAQ</a></li>
+      </ul>
+    </section>
+<section class="rail-card rail-card-jade">
+      <h3>对应客户端</h3>
+      <ul class="rail-list">
+        <li><a href="#sec-1">Clash Meta for Android</a></li>
+        <li><a href="#sec-1">v2rayNG（轻量直连 / 分应用）</a></li>
+        <li><a href="/clients/">FlClash Android</a></li>
+      </ul>
+    </section>
+<section class="rail-card rail-card-terracotta">
+      <h3>常见故障速查</h3>
+      <div class="rail-list">
+        <div class="rail-fault-item"><strong>低价试用转正后与预期落差大</strong><span>买前确认是否与正价共用节点池、检查主力倍率及连续包月授权。</span></div>
+        <div class="rail-fault-item"><strong>订阅 URL 在客户端刷新失败</strong><span>先检查国内代理域名可达性或前往面板重置订阅鉴权 Token。</span></div>
+        <div class="rail-fault-item"><strong>未开启分流导致流量数天耗尽</strong><span>切回 Rule 规则模式，使用最新 GeoIP CN 分流绕过国内影音下载。</span></div>
+        <a href="/tools/diagnostics/" style="font-size:13px;font-weight:600;margin-top:2px;">打开完整链路诊断工具箱 &rarr;</a>
+      </div>
+    </section>
+<section class="rail-card rail-card-ochre">
+      <h3>相关教程</h3>
+      <ul class="rail-list">
+        <li><a href="/clients/windows/">Windows 客户端十步配置教程</a></li>
+        <li><a href="/clients/macos/">macOS 客户端稳态调优教程</a></li>
+        <li><a href="/clients/ios/">iOS 与 Android 移动端教程</a></li>
+      </ul>
+    </section>
+<section class="rail-card">
+      <h3>关联技术文章</h3>
+      <ul class="rail-list">
+        <li><a href="/clients/android/">查看 Android 配置实操十步完整页</a></li>
+        <li><a href="/benchmarks/ios-ipados-client-and-rule-optimization/">查看 iOS / iPadOS 客户端教程对比</a></li>
+        <li><a href="/benchmarks/split-routing-and-dns-leak-defense/">排查分流规则与 DNS 泄漏</a></li>
+      </ul>
+    </section>
+<section class="rail-card rail-card-jade">
+      <h3>相关文章</h3>
+      <ul class="rail-list">
+        <li><a href="/benchmarks/2027-benchmark-scoring-framework/">JX-01 · 2027年机场精选评测怎么做？从实测吞吐、晚高峰稳态到售后透明度的量化评分体系</a></li>
+        <li><a href="/benchmarks/reliable-proxy-selection-for-beginners/">JX-02 · 2027好用梯子怎么挑不踩坑？新手首次选购机场服务的全流程避雷手册</a></li>
+        <li><a href="/articles/which-proxy-is-better-decision-matrix/">A-08 · 梯子哪个好？按远程开发、AI办公、4K流媒体与多设备家庭拆解选型答案</a></li>
+      </ul>
+    </section>
+        </aside>
+      </div>
+      </main>
+      <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="/">
+            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+          </a>
+          <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
+          <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
+          <p class="footer-disclosure">披露准则：本站部分品牌详情与跳转入口可能包含商业合作或推广披露，所有评测维度均按实测口径、套餐条款与客观优缺点独立呈现，不使用固定第一名或虚假席位宣传。</p>
+          <p class="footer-contact">勘误与联系方式：<a href="/about/#contact">editorial@jichangjingxuan.homes</a></p>
+        </div>
+        <div class="footer-col">
+        <h3>精选频道</h3>
+        <ul><li><a href="/">精选评测首页</a></li>
+<li><a href="/directory/">23家品牌评测名录</a></li>
+<li><a href="/reviews/">2027 机场综合评鉴</a></li>
+<li><a href="/rankings/">独立评测排行对比</a></li>
+<li><a href="/featured/shandianshu/">主推品牌专题（闪电鼠）</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>技术与工具</h3>
+        <ul><li><a href="/tech-lab/iepl/">IEPL 专线深度解析</a></li>
+<li><a href="/tech-lab/iplc/">IPLC 独享电路解析</a></li>
+<li><a href="/tech-lab/vless-reality/">VLESS 与 Reality 协议解析</a></li>
+<li><a href="/tools/diagnostics/">网络连通与链路诊断箱</a></li>
+<li><a href="/ai-directory/">主流 AI 平台与工具导航</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>客户端教程</h3>
+        <ul><li><a href="/clients/windows/">Windows 配置实操</a></li>
+<li><a href="/clients/macos/">macOS 配置实操</a></li>
+<li><a href="/clients/linux/">Linux 配置实操</a></li>
+<li><a href="/clients/ios/">iOS / iPadOS 配置实操</a></li>
+<li><a href="/clients/android/">Android 配置实操</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>合规与透明声明</h3>
+        <ul><li><a href="/about/">关于本站</a></li>
+<li><a href="/about/#standards">评测标准</a></li>
+<li><a href="/about/#contact">联系方式与勘误</a></li>
+<li><a href="/legal/disclosure/">商业合作披露</a></li>
+<li><a href="/legal/privacy/">隐私保护政策</a></li>
+<li><a href="/legal/disclaimer/">内容免责声明</a></li></ul>
+      </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026–2027 机场精选评测网 (jichangjingxuan.homes). 独立客观评测与跨境网络研究平台。</span>
+        <span>信息校对日期：2026-12-18 · 遵循透明披露与服务端直达规范</span>
+      </div>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <script src="/js/nav.js" defer></script>
+  
+</body>
+</html>

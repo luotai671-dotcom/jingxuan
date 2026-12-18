@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2A1926">
+  <title>Linux 桌面 GUI 与命令行 sing-box / systemd / Docker 代理配置实操指南 - 机场精选评测网</title>
+  <meta name="description" content="面向 Ubuntu/Debian/Arch 桌面和无头终端的 10 步实操指南：涵盖图形客户端与 CLI 核心选型、systemd 常驻守护、apt/docker 代理、TUN 权限、fwmark 防环回及 journalctl 排障。">
+  
+  <link rel="canonical" href="https://jichangjingxuan.homes/clients/linux/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <meta property="og:site_name" content="机场精选评测网">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Linux 桌面 GUI 与命令行 sing-box / systemd / Docker 代理配置实操指南 - 机场精选评测网">
+  <meta property="og:description" content="面向 Ubuntu/Debian/Arch 桌面和无头终端的 10 步实操指南：涵盖图形客户端与 CLI 核心选型、systemd 常驻守护、apt/docker 代理、TUN 权限、fwmark 防环回及 journalctl 排障。">
+  <meta property="og:url" content="https://jichangjingxuan.homes/clients/linux/">
+  <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"Linux 配置实操","item":"https://jichangjingxuan.homes/clients/linux/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"在无图形界面的 Ubuntu 或 Debian 服务器上，推荐直接部署 mihomo 还是 sing-box 核心？","acceptedAnswer":{"@type":"Answer","text":"这两大现代开源核心在 Linux CLI 下表现都极为出色，挑选主要看你的上游订阅来源。如果采购的机场面板本身主要输出标准 Clash Meta (YAML) 订阅链接，那么直接用 `mihomo` 二进制核心搭配 systemd 服务守护最为省事，几乎实现零成本格式复用；如果你打算自己维护高度定制的路由分流矩阵、追求更现代严谨的 JSON 结构化配置或打算长期扩展构建透明网关与多出站策略，架构极简且低内存占用的 `sing-box` 则是 Linux 运维社区的首选标准。"}},{"@type":"Question","name":"Linux 服务器部署 systemd 守护代理时，怎么确保配置文件出错不会把服务直接搞崩溃？","acceptedAnswer":{"@type":"Answer","text":"规范的运维实践必须在自动更新和手动改写配置流程中加入“先检验后生效”环节。无论使用 `sing-box` 还是 `mihomo`，官方文档均提供了离线配置测试参数（如 `sing-box check -c config.json` 或 `mihomo -t -f config.yaml`）。在更新机场订阅或修改分流规则后，务必先在终端执行校验指令看到返回零错误退出状态，然后再运行 `sudo systemctl reload` 或 `restart` 重载进程，同时搭配 `journalctl -u 服务名 -n 50` 立即验证无端口占用或权限告警。"}},{"@type":"Question","name":"给 Linux 局域网主机开启了透明转发网关，为什么有些内网其他手机连上来之后却全网断线？","acceptedAnswer":{"@type":"Answer","text":"透明转发（旁路由）导致全网断线最常见于三大疏漏：第一是网关主机忘记在 Linux 内核参数 `/etc/sysctl.conf` 中打开 `net.ipv4.ip_forward = 1` 转发开关；第二是防火墙规则漏掉了给代理进程自身出站流量贴 `fwmark` 防环回标记，引发代理数据包在网关内部陷入死循环直接卡死；第三是网关 DNS 端口监听与系统自带 `systemd-resolved` 的 53 端口冲突导致所有设备解析瘫痪。初次部署务必先在一台测试机上验证单步转发通断，确认环回与 DNS 无冲突后再接管其他终端。"}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+  <header class="mobile-topbar">
+    <a class="mobile-brand-link" href="/">
+      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <span>机场精选评测网</span>
+    </a>
+    <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <span>频道导航</span>
+    </button>
+  </header>
+
+  <div id="appShell" class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+    <div class="sidebar-header">
+      <a class="sidebar-logo" href="/">
+        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+      </a>
+      <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6"/>
+        </svg>
+      </button>
+      <button id="mobileCloseBtn" class="sidebar-mobile-close" type="button" aria-label="关闭导航菜单">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="sidebar-scroll" aria-label="频道分类">
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="overview" aria-expanded="true" aria-controls="nav-group-overview">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.5 19.5 7 19.5 17 12 21.5 4.5 17 4.5 7"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3.2M12 18.3v3.2"/></svg>
+            <span class="nav-text">精选评鉴总览</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-overview">
+          <li>
+            <a class="nav-item-link" href="/" title="精选评测首页">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 3.5 21 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+              <span class="nav-text">精选评测首页</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/directory/" title="23家品牌评测名录">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7" rx="2"/></svg>
+              <span class="nav-text">23家品牌评测名录</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/reviews/" title="2027 机场综合评鉴">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.2"/><path d="M9.5 13.5L8 21l4-2.2L16 21l-1.5-7.5"/><path d="M10 9l1.4 1.4 2.8-2.8"/></svg>
+              <span class="nav-text">2027 机场综合评鉴</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/pricing-guide/" title="套餐定价与性价比标尺">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17"/><path d="M4.5 7h15"/><path d="M4.5 7L2 13h5L4.5 7z"/><path d="M19.5 7L17 13h5l-2.5-6z"/><path d="M8.5 20.5h7"/></svg>
+              <span class="nav-text">套餐定价与性价比标尺</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/budget-tiers/" title="免费、一元与高性价比专刊">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 9.5h6M9 14h6M12 7.5v9"/></svg>
+              <span class="nav-text">免费、一元与高性价比专刊</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="tech" aria-expanded="true" aria-controls="nav-group-tech">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/><path d="M8.5 12H3.5M20.5 12h-5M12 8.5V3.5M12 20.5v-5"/><circle cx="3.5" cy="12" r="1"/><circle cx="20.5" cy="12" r="1"/></svg>
+            <span class="nav-text">专线架构与协议实验室</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-tech">
+          <li>
+            <a class="nav-item-link" href="/tech-lab/" title="传输与线路技术专题">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5.5L4.8 17.6A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 1.7-2.9L14 8.5V3"/><path d="M7 15h10"/></svg>
+              <span class="nav-text">传输与线路技术专题</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/iepl/" title="IEPL 专线深度解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h6l2.5 4-2.5 4h-6"/><path d="M20.5 8h-6L12 12l2.5 4h6"/></svg>
+              <span class="nav-text">IEPL 专线深度解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/iplc/" title="IPLC 独享电路解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="12" r="2.5"/></svg>
+              <span class="nav-text">IPLC 独享电路解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/vless-reality/" title="VLESS 与 Reality 协议解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5c0 4.6-3.1 8.4-7.5 10.2C7.6 19.4 4.5 15.6 4.5 11V6L12 3z"/><path d="M9.5 12l1.8 1.8 3.5-3.6"/></svg>
+              <span class="nav-text">VLESS 与 Reality 协议解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/speed-stability/" title="跨境测速与稳态基准">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h4l2.5-6.2 4 12.4 2.5-6.2H21.5"/></svg>
+              <span class="nav-text">跨境测速与稳态基准</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="tools" aria-expanded="false" aria-controls="nav-group-tools">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
+            <span class="nav-text">实测工具与 AI 资源</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-tools" hidden>
+          <li>
+            <a class="nav-item-link" href="/tools/diagnostics/" title="网络连通与链路诊断箱">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg>
+              <span class="nav-text">网络连通与链路诊断箱</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/ai-directory/" title="主流 AI 平台与工具导航">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2 5.4 5.2 1.8-5.2 1.8-2 5.4-2-5.4L4.8 10l5.2-1.8 2-5.4z"/></svg>
+              <span class="nav-text">主流 AI 平台与工具导航</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="clients" aria-expanded="true" aria-controls="nav-group-clients">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="2"/><rect x="14" y="10" width="7" height="10" rx="1.8"/></svg>
+            <span class="nav-text">六端客户端配置实操</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-clients">
+          <li>
+            <a class="nav-item-link" href="/clients/" title="多端代理软件总览">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="M3 12.8l9 5 9-5"/><path d="M3 17l9 4.5 9-4.5"/></svg>
+              <span class="nav-text">多端代理软件总览</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/windows/" title="Windows 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7.5" height="7" rx="1"/><rect x="13" y="4" width="7.5" height="7" rx="1"/><rect x="3.5" y="13" width="7.5" height="7" rx="1"/><rect x="13" y="13" width="7.5" height="7" rx="1"/></svg>
+              <span class="nav-text">Windows 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/macos/" title="macOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8M12 17v3"/></svg>
+              <span class="nav-text">macOS 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link is-active" href="/clients/linux/" aria-current="page" title="Linux 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2.5L7 15M12 15h5"/></svg>
+              <span class="nav-text">Linux 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/ios/" title="iOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>
+              <span class="nav-text">iOS 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/android/" title="Android 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10.5" rx="2"/><path d="M8 8.5a4 4 0 0 1 8 0"/><path d="M9 4.5l1.2 1.8M15 4.5l-1.2 1.8"/></svg>
+              <span class="nav-text">Android 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/ipados/" title="iPadOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.2"/><path d="M11 18h2"/></svg>
+              <span class="nav-text">iPadOS 配置实操</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="editorial" aria-expanded="false" aria-controls="nav-group-editorial">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6V3z"/><path d="M9 13l2 2 4-4"/></svg>
+            <span class="nav-text">评测动态与透明准则</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-editorial" hidden>
+          <li>
+            <a class="nav-item-link" href="/articles/" title="精选评测动态流">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h11"/></svg>
+              <span class="nav-text">精选评测动态流</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/about/" title="关于精选网与评测准则">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg>
+              <span class="nav-text">关于精选网与评测准则</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-meta-box">
+      <strong>JICHANG JINGXUAN</strong><br>
+      <span>独立客观评测 · 23家建档档案 · 更新 2026-12-18</span>
+    </div>
+  </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <div class="main-column">
+      <main id="main-content" class="page-container">
+        <nav class="breadcrumb" aria-label="面包屑导航"><a href="/">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">Linux 配置实操</span></nav>
+        <div class="article-workspace">
+        <div class="article-primary">
+          
+    <section class="page-header-card">
+      <span class="badge badge-claret">Desktop &amp; CLI 服务器实操</span>
+      <h1>Linux 桌面 GUI 与命令行 sing-box / systemd / Docker 代理配置实操指南</h1>
+      <p>面向 Ubuntu/Debian/Arch 桌面和无头终端的 10 步实操指南：涵盖图形客户端与 CLI 核心选型、systemd 常驻守护、apt/docker 代理、TUN 权限、fwmark 防环回及 journalctl 排障。</p>
+    </section>
+    <article class="content-article">
+      <h2 id="sec-1">1. 客户端选型</h2>
+      <p>Linux 环境按有没有图形桌面分为两条清晰路线：运行 GNOME、KDE 或 XFCE 的日常开发桌面机，可直接选用提供 `.deb`、`.rpm` 与 AppImage 打包的 Clash Verge Rev 或 FlClash，享受直观界面与规则切换；而对于纯 SSH 管理的无头主机、编译工作站及旁路网关，强烈推荐直接部署原生 `sing-box` 或 `mihomo` 单文件二进制核心，内存极省且能够长期稳定驻留运行。</p>
+<h2 id="sec-2">2. 安装方法</h2>
+      <p>桌面端同样前往 GitHub Releases 下载对应架构包（常见 `amd64` 或 `arm64`）并执行包管理器安装。命令行部署二进制核心时，从对应官方 Releases 下载预编译包解压至 `/usr/local/bin/` 并赋予可执行权限（`chmod +x`），配置目录规范放在 `/etc/sing-box/` 或 `/etc/mihomo/`。如果后续需要启动 TUN 模式接管全局，记得运行 `sudo setcap cap_net_admin,cap_net_bind_service=+ep /usr/local/bin/对应二进制` 精确赋予网络管理权限，避免盲目全程用 root 启动进程。</p>
+<h2 id="sec-3">3. 配置步骤</h2>
+      <p>在无头服务器上务必通过标准 `systemd` 托管核心生命周期。创建 `/etc/systemd/system/proxy-core.service`，在 `[Service]` 段落写入精确的启动命令、`Restart=on-failure`、`RestartSec=5s` 以及 `AmbientCapabilities=CAP_NET_ADMIN` 能力声明。执行 `sudo systemctl daemon-reload` 并运行 `sudo systemctl enable --now proxy-core` 后，代理服务即可开机自动拉起并受系统日志统一监管。</p>
+<h2 id="sec-4">4. 订阅导入</h2>
+      <p>命令行环境没有一键导入按钮，需要定期同步机场配置时可编写简短拉取脚本：通过 `curl -fsSL -A &quot;clash.meta&quot; &quot;订阅地址&quot; -o /tmp/proxy.new` 下载到临时路径，随后**务必先运行核心自带校验命令**（例如 `mihomo -t -f /tmp/proxy.new` 或 `sing-box check -c /tmp/proxy.new`）确认语法完全零错误，再覆盖正式配置路径并执行 `systemctl restart` 重载，最后挂入 `crontab` 每周定期刷新，防止拉取失败导致配置损坏断网。</p>
+<h2 id="sec-5">5. 协议兼容性</h2>
+      <p>全部 23 家名录支持的 VLESS 协议及相关现代 TLS/Reality 指纹扩展，在最新版 `sing-box` 与 `mihomo` 二进制核心下均获得原生一线支持。如果发现部分节点在配置语法检查时提示不认识 `flow` 或 `reality-opts` 字段，说明发行版自带源里安装的是过于古老的内核包，直接去 GitHub 官方仓库替换最新版二进制核心即可解决。</p>
+<h2 id="sec-6">6. DNS 设置</h2>
+      <p>Linux 发行版通常自带 `systemd-resolved` 占用本地 `127.0.0.53:53`。如果核心配置中开启了本地 DNS 监听准备做分流防泄漏或透明网关，切勿直接冲突抢占宿主机的 53 端口，而是将代理核心的 DNS 监听放到 `127.0.0.1:5353` 或配合 Fake-IP 网段仅由核心的 TUN 接口内部劫持处理；对于纯 CLI 本地代理端口模式，代理内核内的境外解析全部配置走远端代理解析即可防止本地污染。</p>
+<h2 id="sec-7">7. TUN 模式</h2>
+      <p>在 Linux 启用 TUN 虚拟网卡，首先执行 `ls -l /dev/net/tun` 核查内核模块可用性。确认 `auto_route` 或 `auto-detect-interface` 正常启用后，特别注意两件事：第一，如果是做局域网透明网关转发，必须在 `/etc/sysctl.conf` 开启 `net.ipv4.ip_forward=1`；第二，务必设置正确的路由出站绑定或防火墙 `fwmark` 标记，防止代理程序自己发往海外服务器的加密数据包又被 TUN 抓回去陷入死循环。</p>
+<h2 id="sec-8">8. 常见连接问题</h2>
+      <p>Linux 开发者最常遇到的困惑是“明明在终端 export 了 `http_proxy`，可一跑 `sudo apt update` 或 `docker pull` 还是死活超时”。这源于权限隔离机制：`sudo` 默认剥离用户环境变量，而 `dockerd` 守护进程完全独立于当前交互式终端运行，根本不读 shell 变量；另有一种常见问题是局域网监听开启后忘记设防火墙，导致端口暴露风险。</p>
+<h2 id="sec-9">9. 故障排查</h2>
+      <p>排查 Linux 代理故障遵循自顶向下验证法：首先在终端运行 `curl -x http://127.0.0.1:7890 -I https://www.google.com` 验证代理核心监听本身通不通；其次运行 `journalctl -u proxy-core -n 50 --no-pager` 读取核心实时日志确认有无证书或时间漂移报错；针对 apt 在 `/etc/apt/apt.conf.d/90proxy` 写入代理，针对 Docker 在 `/etc/systemd/system/docker.service.d/http-proxy.conf` 写入 `HTTPS_PROXY` 环境变量并重载 docker 服务，即可彻底解决拉取超时。</p>
+  <p style="margin-top:18px;">深度专题长文延伸阅读：<a href="/benchmarks/linux-cli-and-transparent-proxy/">查看对应系统架构专题长文与深度原理</a> · <a href="/clients/">返回六大系统总览</a></p>
+    </article>
+    <section class="section-block" id="page-faq">
+    <div class="section-header">
+      <div>
+        <h2>10. Linux 客户端配置常见问题 FAQ</h2>
+        
+      </div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>在无图形界面的 Ubuntu 或 Debian 服务器上，推荐直接部署 mihomo 还是 sing-box 核心？</h3>
+        <p>这两大现代开源核心在 Linux CLI 下表现都极为出色，挑选主要看你的上游订阅来源。如果采购的机场面板本身主要输出标准 Clash Meta (YAML) 订阅链接，那么直接用 `mihomo` 二进制核心搭配 systemd 服务守护最为省事，几乎实现零成本格式复用；如果你打算自己维护高度定制的路由分流矩阵、追求更现代严谨的 JSON 结构化配置或打算长期扩展构建透明网关与多出站策略，架构极简且低内存占用的 `sing-box` 则是 Linux 运维社区的首选标准。</p>
+      </div>
+<div class="faq-item">
+        <h3>Linux 服务器部署 systemd 守护代理时，怎么确保配置文件出错不会把服务直接搞崩溃？</h3>
+        <p>规范的运维实践必须在自动更新和手动改写配置流程中加入“先检验后生效”环节。无论使用 `sing-box` 还是 `mihomo`，官方文档均提供了离线配置测试参数（如 `sing-box check -c config.json` 或 `mihomo -t -f config.yaml`）。在更新机场订阅或修改分流规则后，务必先在终端执行校验指令看到返回零错误退出状态，然后再运行 `sudo systemctl reload` 或 `restart` 重载进程，同时搭配 `journalctl -u 服务名 -n 50` 立即验证无端口占用或权限告警。</p>
+      </div>
+<div class="faq-item">
+        <h3>给 Linux 局域网主机开启了透明转发网关，为什么有些内网其他手机连上来之后却全网断线？</h3>
+        <p>透明转发（旁路由）导致全网断线最常见于三大疏漏：第一是网关主机忘记在 Linux 内核参数 `/etc/sysctl.conf` 中打开 `net.ipv4.ip_forward = 1` 转发开关；第二是防火墙规则漏掉了给代理进程自身出站流量贴 `fwmark` 防环回标记，引发代理数据包在网关内部陷入死循环直接卡死；第三是网关 DNS 端口监听与系统自带 `systemd-resolved` 的 53 端口冲突导致所有设备解析瘫痪。初次部署务必先在一台测试机上验证单步转发通断，确认环回与 DNS 无冲突后再接管其他终端。</p>
+      </div>
+    </div>
+  </section>
+  
+        </div>
+        <aside class="context-rail" aria-label="本页目录与关联内容">
+          <section class="rail-card">
+      <h3>本页目录</h3>
+      <ul class="rail-list">
+        <li><a href="#sec-1">1. 客户端选型</a></li>
+        <li><a href="#sec-2">2. 安装方法</a></li>
+        <li><a href="#sec-3">3. 配置步骤</a></li>
+        <li><a href="#sec-4">4. 订阅导入</a></li>
+        <li><a href="#sec-5">5. 协议兼容性</a></li>
+        <li><a href="#sec-6">6. DNS 设置</a></li>
+        <li><a href="#sec-7">7. TUN 模式</a></li>
+        <li><a href="#sec-8">8. 常见连接问题</a></li>
+        <li><a href="#sec-9">9. 故障排查</a></li>
+        <li><a href="#page-faq">10. Linux 常见问题 FAQ</a></li>
+      </ul>
+    </section>
+<section class="rail-card rail-card-jade">
+      <h3>对应客户端</h3>
+      <ul class="rail-list">
+        <li><a href="#sec-1">sing-box（systemd 守护与透明代理）</a></li>
+        <li><a href="#sec-1">mihomo CLI 内核</a></li>
+        <li><a href="/clients/">FlClash Linux 桌面端</a></li>
+      </ul>
+    </section>
+<section class="rail-card rail-card-terracotta">
+      <h3>常见故障速查</h3>
+      <div class="rail-list">
+        <div class="rail-fault-item"><strong>容器或 apt 拉包未走代理</strong><span>为 docker daemon 与 apt/curl 单独配置 HTTP_PROXY 或使用 TProxy。</span></div>
+        <div class="rail-fault-item"><strong>开启透明转发后流量回环死锁</strong><span>确保配置了 fwmark 标记或按非 root 用户组 bypass 直连。</span></div>
+        <div class="rail-fault-item"><strong>systemd 启动权限受限</strong><span>确认工作目录与配置权限正确并保留 cap_net_admin 能力位。</span></div>
+        <a href="/tools/diagnostics/" style="font-size:13px;font-weight:600;margin-top:2px;">打开完整链路诊断工具箱 &rarr;</a>
+      </div>
+    </section>
+<section class="rail-card rail-card-ochre">
+      <h3>相关教程</h3>
+      <ul class="rail-list">
+        <li><a href="/clients/windows/">Windows 配置实操教程</a></li>
+        <li><a href="/clients/macos/">macOS 配置实操教程</a></li>
+        <li><a href="/clients/ios/">iOS 配置实操教程</a></li>
+        <li><a href="/clients/android/">Android 配置实操教程</a></li>
+      </ul>
+    </section>
+<section class="rail-card">
+      <h3>关联技术文章</h3>
+      <ul class="rail-list">
+        <li><a href="/benchmarks/linux-cli-and-transparent-proxy/">对应系统架构深度专题长文</a></li>
+        <li><a href="/tech-lab/vless-reality/">VLESS 与 Reality 协议解析</a></li>
+        <li><a href="/benchmarks/split-routing-and-dns-leak-defense/">分流规则配置与 DNS 防泄漏</a></li>
+      </ul>
+    </section>
+<section class="rail-card rail-card-jade">
+      <h3>相关文章</h3>
+      <ul class="rail-list">
+        <li><a href="/benchmarks/subscription-format-and-node-hygiene/">机场订阅链接更新异常排查</a></li>
+        <li><a href="/ai-directory/">主流 AI 平台与工具导航</a></li>
+        <li><a href="/directory/">23 家支持 VLESS 品牌评测名录</a></li>
+      </ul>
+    </section>
+        </aside>
+      </div>
+      </main>
+      <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="/">
+            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+          </a>
+          <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
+          <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
+          <p class="footer-disclosure">披露准则：本站部分品牌详情与跳转入口可能包含商业合作或推广披露，所有评测维度均按实测口径、套餐条款与客观优缺点独立呈现，不使用固定第一名或虚假席位宣传。</p>
+          <p class="footer-contact">勘误与联系方式：<a href="/about/#contact">editorial@jichangjingxuan.homes</a></p>
+        </div>
+        <div class="footer-col">
+        <h3>精选频道</h3>
+        <ul><li><a href="/">精选评测首页</a></li>
+<li><a href="/directory/">23家品牌评测名录</a></li>
+<li><a href="/reviews/">2027 机场综合评鉴</a></li>
+<li><a href="/rankings/">独立评测排行对比</a></li>
+<li><a href="/featured/shandianshu/">主推品牌专题（闪电鼠）</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>技术与工具</h3>
+        <ul><li><a href="/tech-lab/iepl/">IEPL 专线深度解析</a></li>
+<li><a href="/tech-lab/iplc/">IPLC 独享电路解析</a></li>
+<li><a href="/tech-lab/vless-reality/">VLESS 与 Reality 协议解析</a></li>
+<li><a href="/tools/diagnostics/">网络连通与链路诊断箱</a></li>
+<li><a href="/ai-directory/">主流 AI 平台与工具导航</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>客户端教程</h3>
+        <ul><li><a href="/clients/windows/">Windows 配置实操</a></li>
+<li><a href="/clients/macos/">macOS 配置实操</a></li>
+<li><a href="/clients/linux/">Linux 配置实操</a></li>
+<li><a href="/clients/ios/">iOS / iPadOS 配置实操</a></li>
+<li><a href="/clients/android/">Android 配置实操</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>合规与透明声明</h3>
+        <ul><li><a href="/about/">关于本站</a></li>
+<li><a href="/about/#standards">评测标准</a></li>
+<li><a href="/about/#contact">联系方式与勘误</a></li>
+<li><a href="/legal/disclosure/">商业合作披露</a></li>
+<li><a href="/legal/privacy/">隐私保护政策</a></li>
+<li><a href="/legal/disclaimer/">内容免责声明</a></li></ul>
+      </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026–2027 机场精选评测网 (jichangjingxuan.homes). 独立客观评测与跨境网络研究平台。</span>
+        <span>信息校对日期：2026-12-18 · 遵循透明披露与服务端直达规范</span>
+      </div>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <script src="/js/nav.js" defer></script>
+  
+</body>
+</html>

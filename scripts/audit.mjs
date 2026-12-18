@@ -131,9 +131,9 @@ async function runAudit() {
     ...(routesData.specialArticleRoutes || []).map((r) => r.path)
   ];
 
-  // Start preview server using real default redirects from src/data/services.json
+  // Start preview server directly from ROOT_DIR using real redirects from src/data/services.json
   const server = createPreviewServer({
-    distDir: DIST_DIR,
+    distDir: ROOT_DIR,
     redirectsMap: loadDefaultRedirects()
   });
 
@@ -511,22 +511,82 @@ async function runAudit() {
       if (hashCodeMatch) affLeakTokens.push(hashCodeMatch[1]);
     }
 
+    const rootSyncFiles = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', '_redirects'];
+    for (const fName of rootSyncFiles) {
+      const rootBody = await fs.readFile(path.join(ROOT_DIR, fName), 'utf8');
+      const distBody = await fs.readFile(path.join(DIST_DIR, fName), 'utf8');
+      if (rootBody !== distBody) {
+        errors.push(`Root file ${fName} is out of sync with dist/${fName}`);
+      }
+    }
+
+    for (const jsAsset of ['/js/nav.js', '/js/filter.js']) {
+      const jsRes = await fetch(`${baseUrl}${jsAsset}`);
+      if (jsRes.status !== 200) {
+        errors.push(`Root JS asset ${jsAsset} returned HTTP ${jsRes.status}`);
+      }
+    }
+
+    const blockedPaths = [
+      '/src/data/services.json',
+      '/scripts/build.mjs',
+      '/server/preview-server.mjs',
+      '/data/site.json',
+      '/package.json',
+      '/.gitignore'
+    ];
+    for (const bPath of blockedPaths) {
+      const bRes = await fetch(`${baseUrl}${bPath}`);
+      if (bRes.status !== 404) {
+        errors.push(`Internal path ${bPath} exposed with HTTP ${bRes.status} (expected 404)`);
+      }
+    }
+
     const distFiles = await listFilesRecursive(DIST_DIR);
+    const rootPublishedDirs = [
+      'about',
+      'ai-directory',
+      'articles',
+      'assets',
+      'benchmarks',
+      'brands',
+      'budget-tiers',
+      'clients',
+      'directory',
+      'faq',
+      'featured',
+      'js',
+      'legal',
+      'pricing-guide',
+      'rankings',
+      'reviews',
+      'styles',
+      'tech-lab',
+      'tools'
+    ];
+    const rootPublishedFiles = [
+      ...rootSyncFiles.map((f) => path.join(ROOT_DIR, f)),
+      ...(
+        await Promise.all(
+          rootPublishedDirs.map((d) => listFilesRecursive(path.join(ROOT_DIR, d)))
+        )
+      ).flat()
+    ];
     const srcCodeFiles = (await listFilesRecursive(SRC_DIR)).filter(
       (f) => !f.startsWith(SRC_DATA_DIR)
     );
 
-    for (const file of distFiles) {
+    for (const file of [...distFiles, ...rootPublishedFiles]) {
       const ext = path.extname(file).toLowerCase();
       if (!['.html', '.css', '.js', '.xml', '.txt', '.svg', '.json'].includes(ext)) continue;
       const content = await fs.readFile(file, 'utf8');
       for (const token of affLeakTokens) {
         if (content.includes(token)) {
-          errors.push(`AFF leak ("${token}") found in dist file ${path.relative(ROOT_DIR, file)}`);
+          errors.push(`AFF leak ("${token}") found in published file ${path.relative(ROOT_DIR, file)}`);
           break;
         }
       }
-      if ((ext === '.css' || ext === '.svg') && file.includes(`${path.sep}dist${path.sep}`)) {
+      if (ext === '.css' || ext === '.svg') {
         for (const oldToken of OLD_BLUE_THEME_TOKENS) {
           if (content.includes(oldToken)) {
             errors.push(`Legacy blue token "${oldToken}" found in ${path.relative(ROOT_DIR, file)}`);
@@ -535,7 +595,7 @@ async function runAudit() {
       }
     }
 
-    for (const file of [...distFiles, ...srcCodeFiles]) {
+    for (const file of [...distFiles, ...rootPublishedFiles, ...srcCodeFiles]) {
       const ext = path.extname(file).toLowerCase();
       if (!['.html', '.css', '.js', '.xml', '.txt', '.svg'].includes(ext)) continue;
       const content = await fs.readFile(file, 'utf8');

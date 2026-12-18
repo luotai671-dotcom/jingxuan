@@ -249,7 +249,7 @@ export function renderLayout({
       ${renderFooter(navigation, site)}
     </div>
   </div>
-  <script src="/scripts/nav.js" defer></script>
+  <script src="/js/nav.js" defer></script>
   ${extraScripts.map((src) => `<script src="${escapeHtml(src)}" defer></script>`).join('\n  ')}
 </body>
 </html>

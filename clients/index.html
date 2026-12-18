@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2A1926">
+  <title>六大操作系统代理客户端选型与实操总览 - 机场精选评测网</title>
+  <meta name="description" content="覆盖 Windows、macOS、Linux、iOS、Android 与 iPadOS 六大系统的开源软件获取校验、TUN 模式、DNS 分流与故障排查全案。">
+  
+  <link rel="canonical" href="https://jichangjingxuan.homes/clients/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <meta property="og:site_name" content="机场精选评测网">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="六大操作系统代理客户端选型与实操总览 - 机场精选评测网">
+  <meta property="og:description" content="覆盖 Windows、macOS、Linux、iOS、Android 与 iPadOS 六大系统的开源软件获取校验、TUN 模式、DNS 分流与故障排查全案。">
+  <meta property="og:url" content="https://jichangjingxuan.homes/clients/">
+  <meta property="og:image" content="https://jichangjingxuan.homes/assets/logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangjingxuan.homes/"},{"@type":"ListItem","position":2,"name":"多端代理软件总览","item":"https://jichangjingxuan.homes/clients/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+  <header class="mobile-topbar">
+    <a class="mobile-brand-link" href="/">
+      <img src="/assets/favicon.svg" width="28" height="28" alt="机场精选评测网">
+      <span>机场精选评测网</span>
+    </a>
+    <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <span>频道导航</span>
+    </button>
+  </header>
+
+  <div id="appShell" class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+    <div class="sidebar-header">
+      <a class="sidebar-logo" href="/">
+        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+        <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="机场精选评测网" width="32" height="32">
+      </a>
+      <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6"/>
+        </svg>
+      </button>
+      <button id="mobileCloseBtn" class="sidebar-mobile-close" type="button" aria-label="关闭导航菜单">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="sidebar-scroll" aria-label="频道分类">
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="overview" aria-expanded="true" aria-controls="nav-group-overview">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.5 19.5 7 19.5 17 12 21.5 4.5 17 4.5 7"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3.2M12 18.3v3.2"/></svg>
+            <span class="nav-text">精选评鉴总览</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-overview">
+          <li>
+            <a class="nav-item-link" href="/" title="精选评测首页">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 3.5 21 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+              <span class="nav-text">精选评测首页</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/directory/" title="23家品牌评测名录">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7" rx="2"/></svg>
+              <span class="nav-text">23家品牌评测名录</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/reviews/" title="2027 机场综合评鉴">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.2"/><path d="M9.5 13.5L8 21l4-2.2L16 21l-1.5-7.5"/><path d="M10 9l1.4 1.4 2.8-2.8"/></svg>
+              <span class="nav-text">2027 机场综合评鉴</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/pricing-guide/" title="套餐定价与性价比标尺">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17"/><path d="M4.5 7h15"/><path d="M4.5 7L2 13h5L4.5 7z"/><path d="M19.5 7L17 13h5l-2.5-6z"/><path d="M8.5 20.5h7"/></svg>
+              <span class="nav-text">套餐定价与性价比标尺</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/budget-tiers/" title="免费、一元与高性价比专刊">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 9.5h6M9 14h6M12 7.5v9"/></svg>
+              <span class="nav-text">免费、一元与高性价比专刊</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="tech" aria-expanded="true" aria-controls="nav-group-tech">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/><path d="M8.5 12H3.5M20.5 12h-5M12 8.5V3.5M12 20.5v-5"/><circle cx="3.5" cy="12" r="1"/><circle cx="20.5" cy="12" r="1"/></svg>
+            <span class="nav-text">专线架构与协议实验室</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-tech">
+          <li>
+            <a class="nav-item-link" href="/tech-lab/" title="传输与线路技术专题">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5.5L4.8 17.6A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 1.7-2.9L14 8.5V3"/><path d="M7 15h10"/></svg>
+              <span class="nav-text">传输与线路技术专题</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/iepl/" title="IEPL 专线深度解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h6l2.5 4-2.5 4h-6"/><path d="M20.5 8h-6L12 12l2.5 4h6"/></svg>
+              <span class="nav-text">IEPL 专线深度解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/iplc/" title="IPLC 独享电路解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="12" r="2.5"/></svg>
+              <span class="nav-text">IPLC 独享电路解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/vless-reality/" title="VLESS 与 Reality 协议解析">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5c0 4.6-3.1 8.4-7.5 10.2C7.6 19.4 4.5 15.6 4.5 11V6L12 3z"/><path d="M9.5 12l1.8 1.8 3.5-3.6"/></svg>
+              <span class="nav-text">VLESS 与 Reality 协议解析</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/tech-lab/speed-stability/" title="跨境测速与稳态基准">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h4l2.5-6.2 4 12.4 2.5-6.2H21.5"/></svg>
+              <span class="nav-text">跨境测速与稳态基准</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="tools" aria-expanded="false" aria-controls="nav-group-tools">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
+            <span class="nav-text">实测工具与 AI 资源</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-tools" hidden>
+          <li>
+            <a class="nav-item-link" href="/tools/diagnostics/" title="网络连通与链路诊断箱">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg>
+              <span class="nav-text">网络连通与链路诊断箱</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/ai-directory/" title="主流 AI 平台与工具导航">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2 5.4 5.2 1.8-5.2 1.8-2 5.4-2-5.4L4.8 10l5.2-1.8 2-5.4z"/></svg>
+              <span class="nav-text">主流 AI 平台与工具导航</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="clients" aria-expanded="true" aria-controls="nav-group-clients">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="2"/><rect x="14" y="10" width="7" height="10" rx="1.8"/></svg>
+            <span class="nav-text">六端客户端配置实操</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-clients">
+          <li>
+            <a class="nav-item-link is-active" href="/clients/" aria-current="page" title="多端代理软件总览">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="M3 12.8l9 5 9-5"/><path d="M3 17l9 4.5 9-4.5"/></svg>
+              <span class="nav-text">多端代理软件总览</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/windows/" title="Windows 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7.5" height="7" rx="1"/><rect x="13" y="4" width="7.5" height="7" rx="1"/><rect x="3.5" y="13" width="7.5" height="7" rx="1"/><rect x="13" y="13" width="7.5" height="7" rx="1"/></svg>
+              <span class="nav-text">Windows 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/macos/" title="macOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8M12 17v3"/></svg>
+              <span class="nav-text">macOS 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/linux/" title="Linux 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2.5L7 15M12 15h5"/></svg>
+              <span class="nav-text">Linux 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/ios/" title="iOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>
+              <span class="nav-text">iOS 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/android/" title="Android 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8.5" width="14" height="10.5" rx="2"/><path d="M8 8.5a4 4 0 0 1 8 0"/><path d="M9 4.5l1.2 1.8M15 4.5l-1.2 1.8"/></svg>
+              <span class="nav-text">Android 配置实操</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/clients/ipados/" title="iPadOS 配置实操">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.2"/><path d="M11 18h2"/></svg>
+              <span class="nav-text">iPadOS 配置实操</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+<div class="nav-group">
+        <button class="nav-group-toggle" type="button" data-group="editorial" aria-expanded="false" aria-controls="nav-group-editorial">
+          <span class="nav-group-label">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6V3z"/><path d="M9 13l2 2 4-4"/></svg>
+            <span class="nav-text">评测动态与透明准则</span>
+          </span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <ul class="nav-group-list" id="nav-group-editorial" hidden>
+          <li>
+            <a class="nav-item-link" href="/articles/" title="精选评测动态流">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h11"/></svg>
+              <span class="nav-text">精选评测动态流</span>
+            </a>
+          </li>
+<li>
+            <a class="nav-item-link" href="/about/" title="关于精选网与评测准则">
+              <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg>
+              <span class="nav-text">关于精选网与评测准则</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-meta-box">
+      <strong>JICHANG JINGXUAN</strong><br>
+      <span>独立客观评测 · 23家建档档案 · 更新 2026-12-18</span>
+    </div>
+  </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <div class="main-column">
+      <main id="main-content" class="page-container">
+        <nav class="breadcrumb" aria-label="面包屑导航"><a href="/">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">多端代理软件总览</span></nav>
+        <div class="article-workspace">
+        <div class="article-primary">
+          
+    <section class="page-header-card">
+      <span class="badge badge-claret">全平台客户端 · 6大系统十步实操</span>
+      <h1>六大操作系统代理客户端选型与实操总览</h1>
+      <p>覆盖 Windows、macOS、Linux、iOS、Android 与 iPadOS 六大系统的开源软件获取校验、TUN 模式、DNS 分流与故障排查全案。</p>
+    </section>
+    <article class="content-article">
+      <h2 id="sec-1">一、按操作系统进入十步配置实操</h2>
+<div class="grid-3"><div class="card"><h3><a href="/clients/windows/">Windows 实操</a></h3><p>Clash Verge Rev / v2rayN / 服务模式 TUN / WSL2</p></div><div class="card"><h3><a href="/clients/macos/">macOS 实操</a></h3><p>Apple Silicon 原生 / 门禁放行 / 休眠自愈</p></div><div class="card"><h3><a href="/clients/linux/">Linux 实操</a></h3><p>sing-box / systemd / apt &amp; Docker 代理</p></div><div class="card"><h3><a href="/clients/ios/">iOS 实操</a></h3><p>外区商店安全下载 / Shadowrocket / 50MB 规则瘦身</p></div><div class="card"><h3><a href="/clients/android/">Android 实操</a></h3><p>分应用绕过 / 关闭私人 DNS / ROM 防杀后台</p></div><div class="card"><h3><a href="/clients/ipados/">iPadOS 实操</a></h3><p>台前调度分流 / 通用购买共享与热点边界</p></div></div>
+<h2 id="sec-2">二、六大平台开源客户端横向选型对照表</h2>
+<div class="table-wrap"><table><thead><tr><th>操作系统</th><th>推荐客户端软件</th><th>底层核心与 VLESS 兼容性</th><th>全系统流量接管方式</th><th>重点排错方向</th></tr></thead><tbody><tr><td><a href="/clients/windows/">Windows</a></td><td>Clash Verge Rev / FlClash / v2rayN</td><td>mihomo / Xray / sing-box 全系原生支持 VLESS</td><td>服务模式安装后开启 TUN 虚拟网卡，WSL2 用 mirrored 网络</td><td>系统时钟同步、内网 SSL VPN 冲突与断网代理残留</td></tr><tr><td><a href="/clients/macos/">macOS</a></td><td>Clash Verge Rev / Mihomo Party / Stash</td><td>arm64 原生编译支持，低功耗支持 VLESS+Reality</td><td>macOS Network Extension 授权启用 TUN 接管终端</td><td>合盖唤醒重连、浏览器与 iTerm 终端代理协调</td></tr><tr><td><a href="/clients/linux/">Linux</a></td><td>sing-box / mihomo CLI / FlClash</td><td>原生命令行二进制，完整支撑现代配置与出站</td><td>tun / tproxy 内核规则配合 systemd 服务自启</td><td>路由防环回 fwmark 标记、Docker daemon 与 apt 环境变量</td></tr><tr><td><a href="/clients/ios/">iOS</a></td><td>Shadowrocket / Stash / Loon</td><td>全面支持 VLESS，适合精细化域名与地区分流</td><td>Apple NEVPNManager 系统 VPN 描述文件接管</td><td>50MB 网络扩展内存红线精简规则、严禁共享账号切店锁机</td></tr><tr><td><a href="/clients/android/">Android</a></td><td>Clash Meta for Android / v2rayNG / FlClash</td><td>mihomo 与 Xray 内核驱动，兼容稳定低功耗</td><td>Android VPNService（强烈建议配置分应用代理白名单）</td><td>国产 ROM 后台查杀加白锁定、系统私人 DNS 关闭</td></tr><tr><td><a href="/clients/ipados/">iPadOS</a></td><td>Shadowrocket / Stash / Loon</td><td>支持 Apple 生态通用购买同步，兼容 VLESS 分流</td><td>NEVPNManager 接管多任务台前调度窗口应用</td><td>大屏高码率消耗控制、个人热点不转发 VPN 流量边界</td></tr></tbody></table></div>
+<h2 id="sec-3">三、安装包安全校验与通用避坑规范</h2>
+<p>所有电脑及移动端代理软件均属于底层网络接管工具，安全获取始终排在第一位：Windows、macOS、Linux 与 Android 用户应坚持前往开源项目的官方 GitHub Releases 核对 SHA256 哈希值下载，切勿通过搜索引擎竞价广告或陌生网盘群文件安装来历不明的「魔改专版」；Apple 生态用户应注册个人独享的非国区 Apple ID 通过官方 App Store 购买，严禁在系统设置「iCloud」栏登录共享账号，防止设备被远程锁定。</p>
+    </article>
+    
+  
+        </div>
+        <aside class="context-rail" aria-label="本页目录与关联内容">
+          <section class="rail-card">
+      <h3>本页目录</h3>
+      <ul class="rail-list">
+        <li><a href="#sec-1">一、按操作系统进入十步配置实操</a></li>
+        <li><a href="#sec-2">二、六大平台开源客户端横向选型对照表</a></li>
+        <li><a href="#sec-3">三、安装包安全校验与通用避坑规范</a></li>
+      </ul>
+    </section>
+<section class="rail-card rail-card-jade">
+      <h3>对应客户端</h3>
+      <ul class="rail-list">
+        <li><a href="/clients/windows/">Windows 实操指南（Clash Verge Rev / v2rayN）</a></li>
+        <li><a href="/clients/macos/">macOS 实操指南（Clash Verge Rev / Stash）</a></li>
+        <li><a href="/clients/ios/">iOS / iPadOS（Shadowrocket / Loon）</a></li>
+      </ul>
+    </section>
+<section class="rail-card rail-card-terracotta">
+      <h3>常见故障速查</h3>
+      <div class="rail-list">
+        <div class="rail-fault-item"><strong>老旧 Clash for Windows 导入 VLESS 失败</strong><span>立即更换为基于活跃 mihomo 或 sing-box 内核的现代客户端。</span></div>
+        <div class="rail-fault-item"><strong>第三方下载站套壳包存在安全风险</strong><span>所有电脑与安卓端仅从开发者官方 GitHub Releases 核验下载。</span></div>
+        <div class="rail-fault-item"><strong>移动端规则过大频繁触发系统闪退</strong><span>iOS/iPadOS 须删减冗余重写脚本，严格匹配 50MB 内存红线。</span></div>
+        <a href="/tools/diagnostics/" style="font-size:13px;font-weight:600;margin-top:2px;">打开完整链路诊断工具箱 &rarr;</a>
+      </div>
+    </section>
+<section class="rail-card rail-card-ochre">
+      <h3>相关教程</h3>
+      <ul class="rail-list">
+        <li><a href="/clients/windows/">Windows 十步完整配置</a></li>
+        <li><a href="/clients/macos/">macOS Apple Silicon 调优</a></li>
+        <li><a href="/clients/linux/">Linux CLI 与透明转发</a></li>
+        <li><a href="/clients/android/">Android 分应用与保活</a></li>
+      </ul>
+    </section>
+<section class="rail-card">
+      <h3>关联技术文章</h3>
+      <ul class="rail-list">
+        <li><a href="/benchmarks/vless-reality-deployment-audit/">VLESS 与 Reality 全端兼容实测（JX-07）</a></li>
+        <li><a href="/benchmarks/split-routing-and-dns-leak-defense/">分流规则与 DNS 防泄漏实战（JX-14）</a></li>
+      </ul>
+    </section>
+        </aside>
+      </div>
+      </main>
+      <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="/">
+            <img src="/assets/logo-light.svg" alt="机场精选评测网" width="212" height="40">
+          </a>
+          <h2>机场精选评测网 · JICHANG JINGXUAN</h2>
+          <p>机场精选评测网（JICHANG JINGXUAN）聚焦 2027 年机场推荐、23 家品牌客观实测档案、套餐性价比标尺、IEPL/IPLC 专线解析、VLESS/Reality 协议研究与六大系统客户端配置实操。</p>
+          <p class="footer-disclosure">披露准则：本站部分品牌详情与跳转入口可能包含商业合作或推广披露，所有评测维度均按实测口径、套餐条款与客观优缺点独立呈现，不使用固定第一名或虚假席位宣传。</p>
+          <p class="footer-contact">勘误与联系方式：<a href="/about/#contact">editorial@jichangjingxuan.homes</a></p>
+        </div>
+        <div class="footer-col">
+        <h3>精选频道</h3>
+        <ul><li><a href="/">精选评测首页</a></li>
+<li><a href="/directory/">23家品牌评测名录</a></li>
+<li><a href="/reviews/">2027 机场综合评鉴</a></li>
+<li><a href="/rankings/">独立评测排行对比</a></li>
+<li><a href="/featured/shandianshu/">主推品牌专题（闪电鼠）</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>技术与工具</h3>
+        <ul><li><a href="/tech-lab/iepl/">IEPL 专线深度解析</a></li>
+<li><a href="/tech-lab/iplc/">IPLC 独享电路解析</a></li>
+<li><a href="/tech-lab/vless-reality/">VLESS 与 Reality 协议解析</a></li>
+<li><a href="/tools/diagnostics/">网络连通与链路诊断箱</a></li>
+<li><a href="/ai-directory/">主流 AI 平台与工具导航</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>客户端教程</h3>
+        <ul><li><a href="/clients/windows/">Windows 配置实操</a></li>
+<li><a href="/clients/macos/">macOS 配置实操</a></li>
+<li><a href="/clients/linux/">Linux 配置实操</a></li>
+<li><a href="/clients/ios/">iOS / iPadOS 配置实操</a></li>
+<li><a href="/clients/android/">Android 配置实操</a></li></ul>
+      </div>
+<div class="footer-col">
+        <h3>合规与透明声明</h3>
+        <ul><li><a href="/about/">关于本站</a></li>
+<li><a href="/about/#standards">评测标准</a></li>
+<li><a href="/about/#contact">联系方式与勘误</a></li>
+<li><a href="/legal/disclosure/">商业合作披露</a></li>
+<li><a href="/legal/privacy/">隐私保护政策</a></li>
+<li><a href="/legal/disclaimer/">内容免责声明</a></li></ul>
+      </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026–2027 机场精选评测网 (jichangjingxuan.homes). 独立客观评测与跨境网络研究平台。</span>
+        <span>信息校对日期：2026-12-18 · 遵循透明披露与服务端直达规范</span>
+      </div>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <script src="/js/nav.js" defer></script>
+  
+</body>
+</html>

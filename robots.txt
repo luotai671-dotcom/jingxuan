@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /go/
+Disallow: /src/
+Disallow: /data/
+Disallow: /scripts/
+Disallow: /server/
+Disallow: /docs/
+Disallow: /dist/
+
+Sitemap: https://jichangjingxuan.homes/sitemap.xml

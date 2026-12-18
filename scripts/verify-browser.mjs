@@ -166,7 +166,7 @@ async function run() {
   const userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'jx-edge-'));
 
   const server = createPreviewServer({
-    distDir: DIST_DIR,
+    distDir: ROOT_DIR,
     redirectsMap: loadDefaultRedirects()
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));

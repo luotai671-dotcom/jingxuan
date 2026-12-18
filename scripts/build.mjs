@@ -1123,7 +1123,7 @@ function getChannelPagesData(site, questions, brands, specialArticles, faqsByPat
       badge: '全量 23 家名录 · 锁定展示顺序',
       title: '23 家机场评测名录与实时筛选目录',
       description: '完整收录 23 家建档品牌独立机场评测档案（按锁定展示顺序 #01–#23 排列），支持按价位档、IEPL/IPLC 线路与优惠码实时筛选。',
-      extraScripts: ['/scripts/filter.js'],
+      extraScripts: ['/js/filter.js'],
       faqs: faqsByPath['/directory/'] || [],
       faqTitle: '品牌名录筛选与参数核对 FAQ',
       sections: [
@@ -1907,9 +1907,9 @@ async function build() {
   await fs.rm(DIST_DIR, { recursive: true, force: true });
   await fs.mkdir(DIST_DIR, { recursive: true });
 
-  // Copy static assets (strictly styles, scripts, assets — NEVER src/data or src/content)
+  // Copy static assets (strictly styles, js, assets — NEVER src/data or src/content)
   await copyDir(path.join(SRC_DIR, 'styles'), path.join(DIST_DIR, 'styles'));
-  await copyDir(path.join(SRC_DIR, 'scripts'), path.join(DIST_DIR, 'scripts'));
+  await copyDir(path.join(SRC_DIR, 'scripts'), path.join(DIST_DIR, 'js'));
   await copyDir(path.join(SRC_DIR, 'assets'), path.join(DIST_DIR, 'assets'));
 
   const publicUrls = [];
@@ -2126,6 +2126,12 @@ async function build() {
     'User-agent: *',
     'Allow: /',
     'Disallow: /go/',
+    'Disallow: /src/',
+    'Disallow: /data/',
+    'Disallow: /scripts/',
+    'Disallow: /server/',
+    'Disallow: /docs/',
+    'Disallow: /dist/',
     '',
     `Sitemap: ${site.domain}/sitemap.xml`,
     ''
@@ -2169,7 +2175,40 @@ ${publicUrls
   ].join('\n');
   await fs.writeFile(path.join(DIST_DIR, '_redirects'), redirectsRules, 'utf8');
 
-  console.log(`[build] 构建完成: ${publicUrls.length} 个公开路由（含 ${allArticles.length} 篇完整长文、23 家品牌详情页与 47 页上下文右侧栏） + 404.html + robots.txt + sitemap.xml + _redirects -> dist/`);
+  // 9. Mirror built static site to project root (for direct root deployment)
+  const ROOT_PUBLISHED_DIRS = [
+    'about',
+    'ai-directory',
+    'articles',
+    'assets',
+    'benchmarks',
+    'brands',
+    'budget-tiers',
+    'clients',
+    'directory',
+    'faq',
+    'featured',
+    'js',
+    'legal',
+    'pricing-guide',
+    'rankings',
+    'reviews',
+    'styles',
+    'tech-lab',
+    'tools'
+  ];
+  const ROOT_PUBLISHED_FILES = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', '_redirects'];
+
+  for (const dirName of ROOT_PUBLISHED_DIRS) {
+    const destDir = path.join(ROOT_DIR, dirName);
+    await fs.rm(destDir, { recursive: true, force: true });
+    await copyDir(path.join(DIST_DIR, dirName), destDir);
+  }
+  for (const fileName of ROOT_PUBLISHED_FILES) {
+    await fs.copyFile(path.join(DIST_DIR, fileName), path.join(ROOT_DIR, fileName));
+  }
+
+  console.log(`[build] 构建完成并已同步至项目根目录及 dist/: ${publicUrls.length} 个公开路由（含 ${allArticles.length} 篇完整长文、23 家品牌详情页与 47 页上下文右侧栏） + 404.html + robots.txt + sitemap.xml + _redirects`);
 }
 
 build().catch((err) => {

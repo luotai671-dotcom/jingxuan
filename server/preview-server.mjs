@@ -45,6 +45,20 @@ const CANONICAL_301_ALIASES = {
   '/contact/': '/about/#contact'
 };
 
+const BLOCKED_INTERNAL_PREFIXES = ['/src/', '/data/', '/scripts/', '/server/', '/docs/', '/dist/', '/node_modules/', '/.git/'];
+const BLOCKED_INTERNAL_EXACT = new Set([
+  '/src',
+  '/data',
+  '/scripts',
+  '/server',
+  '/docs',
+  '/dist',
+  '/node_modules',
+  '/.git',
+  '/package.json',
+  '/.gitignore'
+]);
+
 export function loadDefaultRedirects() {
   const redirects = {};
   const servicesPath = path.join(ROOT_DIR, 'src', 'data', 'services.json');
@@ -99,7 +113,7 @@ export function resolveRedirectUrl(targetUrl, requestSearchParams) {
 }
 
 export function createPreviewServer({
-  distDir = path.join(ROOT_DIR, 'dist'),
+  distDir = ROOT_DIR,
   redirectsMap = loadDefaultRedirects()
 } = {}) {
   const resolvedDist = path.resolve(distDir);
@@ -144,6 +158,21 @@ export function createPreviewServer({
           Location: CANONICAL_301_ALIASES[pathname]
         });
         res.end();
+        return;
+      }
+
+      // 1.8 Block internal source/data directories when serving from ROOT_DIR
+      const lowerPath = pathname.toLowerCase();
+      if (
+        BLOCKED_INTERNAL_EXACT.has(lowerPath) ||
+        BLOCKED_INTERNAL_PREFIXES.some((prefix) => lowerPath.startsWith(prefix))
+      ) {
+        res.writeHead(404, {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'no-store'
+        });
+        res.end('Not Found');
         return;
       }
 
