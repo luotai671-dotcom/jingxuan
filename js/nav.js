@@ -123,7 +123,7 @@
 
     homeTopNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        if (window.innerWidth <= 1023) setHomeNavOpen(false);
+        if (window.innerWidth <= 1024) setHomeNavOpen(false);
       });
     });
 
@@ -135,7 +135,7 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1023 && homeTopNav.classList.contains('is-open')) {
+      if (window.innerWidth > 1024 && homeTopNav.classList.contains('is-open')) {
         setHomeNavOpen(false);
       }
     });

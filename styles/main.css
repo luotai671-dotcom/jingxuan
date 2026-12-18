@@ -2209,14 +2209,13 @@ body.page-home {
 
   .page-home .brand-grid,
   .page-home .grid-3,
-  .page-home .grid-4,
-  .page-home .entity-brief-grid {
+  .page-home .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Portrait Tablet (768px - 1023px): collapse topnav into toggle dropdown, stack right rail cleanly below main */
-@media (max-width: 1023px) {
+/* Tablet (<= 1024px, covers 1024x768 & 768x1024): collapse topnav into toggle dropdown, move right rail cleanly below main */
+@media (max-width: 1024px) {
   .home-nav-toggle {
     display: inline-flex;
     align-items: center;
@@ -2280,13 +2279,9 @@ body.page-home {
     border-top: 1px solid #EEE8DF;
   }
 
-  .page-home .home-hub-split {
-    grid-template-columns: 1fr;
-  }
-
   .page-home .article-stream-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    grid-template-columns: 150px minmax(0, 1fr) auto;
+    gap: 14px;
   }
 
   .page-home .brand-grid,
@@ -2298,7 +2293,18 @@ body.page-home {
   }
 }
 
-/* Mobile (<= 767px, e.g. 390px): single-column main + accordion right rail */
+@media (max-width: 860px) {
+  .page-home .home-hub-split {
+    grid-template-columns: 1fr;
+  }
+
+  .page-home .article-stream-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* Mobile (<= 767px, e.g. 390x844): compact Hero buttons + single-column main + accordion right rail */
 @media (max-width: 767px) {
   .home-topbar-inner {
     padding: 0 14px;
@@ -2312,6 +2318,34 @@ body.page-home {
 
   .page-home .home-layout-wrap {
     padding: 16px 14px 32px;
+  }
+
+  .page-home .hero-panel {
+    padding: 18px 16px;
+  }
+
+  .page-home .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .page-home .hero-actions .btn {
+    padding: 8px 8px;
+    font-size: 12.5px;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .page-home .disclosure-inline-links {
+    display: flex;
+    margin-left: 0;
+    margin-top: 6px;
+  }
+
+  .page-home .brand-card .btn {
+    min-width: 0;
   }
 
   .page-home .footer-inner {
