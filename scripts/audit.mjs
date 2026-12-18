@@ -21,6 +21,23 @@ const FORBIDDEN_RANK_LABELS = [
   '永久主推'
 ];
 
+const OLD_BLUE_THEME_TOKENS = ['#1D4ED8', '#0F1D3A', '#172A4F', '--brand-cobalt'];
+
+function extractJsonLdTypes(html) {
+  const types = [];
+  const regex = /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi;
+  let m;
+  while ((m = regex.exec(html)) !== null) {
+    try {
+      const parsed = JSON.parse(m[1]);
+      if (parsed && parsed['@type']) types.push(parsed['@type']);
+    } catch {
+      // ignore invalid JSON-LD here; checked explicitly below
+    }
+  }
+  return types;
+}
+
 async function readJson(filePath) {
   return JSON.parse(await fs.readFile(filePath, 'utf8'));
 }
@@ -211,6 +228,94 @@ async function runAudit() {
           errors.push(`Forbidden rank label "${forbidden}" found on ${route}`);
         }
       }
+
+      // Stage 4 checks on every HTML route
+      const h1Matches = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi) || [];
+      if (h1Matches.length !== 1) {
+        errors.push(`Expected exactly 1 <h1> on ${route}, got ${h1Matches.length}`);
+      }
+
+      const imgTags = html.match(/<img\b[^>]*>/gi) || [];
+      for (const tag of imgTags) {
+        const altMatch = tag.match(/\balt="([^"]*)"/i);
+        if (!altMatch || !altMatch[1].trim()) {
+          errors.push(`<img> missing non-empty alt attribute on ${route}: ${tag}`);
+        }
+      }
+
+      const headings = html.match(/<(?:title|h1|h2|h3)\b[^>]*>([\s\S]*?)<\/(?:title|h1|h2|h3)>/gi) || [];
+      for (const h of headings) {
+        const inner = h.replace(/<[^>]+>/g, '');
+        if (/\b(?:SEO|GEO)\b/i.test(inner)) {
+          errors.push(`Visible heading/title contains SEO/GEO label on ${route}: "${inner}"`);
+        }
+      }
+
+      if (/\bStage\s+[1-4]\b/.test(html)) {
+        errors.push(`Internal "Stage N" label leaked into HTML on ${route}`);
+      }
+
+      if (
+        !html.includes('editorial@jichangjingxuan.homes') ||
+        !html.includes('/about/#standards') ||
+        !html.includes('/about/#contact') ||
+        !html.includes('/legal/disclosure/') ||
+        !html.includes('/legal/privacy/') ||
+        !html.includes('/legal/disclaimer/')
+      ) {
+        errors.push(`Incomplete footer brand/contact/legal links on ${route}`);
+      }
+
+      const ldTypes = extractJsonLdTypes(html);
+      if (route === '/') {
+        for (const reqType of ['WebSite', 'Organization', 'FAQPage']) {
+          if (!ldTypes.includes(reqType)) {
+            errors.push(`Homepage missing ${reqType} JSON-LD`);
+          }
+        }
+      } else if (route.startsWith('/benchmarks/') || route.startsWith('/articles/')) {
+        if (route !== '/articles/') {
+          for (const reqType of ['Article', 'BreadcrumbList', 'FAQPage']) {
+            if (!ldTypes.includes(reqType)) {
+              errors.push(`Article ${route} missing ${reqType} JSON-LD`);
+            }
+          }
+        } else if (!ldTypes.includes('BreadcrumbList')) {
+          errors.push(`Route ${route} missing BreadcrumbList JSON-LD`);
+        }
+      } else if (!ldTypes.includes('BreadcrumbList')) {
+        errors.push(`Route ${route} missing BreadcrumbList JSON-LD`);
+      }
+    }
+
+    // 2.5 Verify 45 contextual right rail pages
+    const rightRailRoutes = [
+      '/clients/windows/',
+      '/clients/macos/',
+      '/clients/linux/',
+      '/clients/ios/',
+      '/clients/android/',
+      '/clients/ipados/',
+      '/tech-lab/',
+      '/tech-lab/iepl/',
+      '/tech-lab/iplc/',
+      '/tech-lab/vless-reality/',
+      '/tech-lab/speed-stability/',
+      '/tools/diagnostics/',
+      '/ai-directory/',
+      ...questions.map((q) => q.url),
+      ...(routesData.specialArticleRoutes || []).map((r) => r.path)
+    ];
+    for (const r of rightRailRoutes) {
+      const html = pageHtmlCache.get(r) || '';
+      if (
+        !html.includes('class="context-rail"') ||
+        !html.includes('本页目录') ||
+        !html.includes('常见故障速查') ||
+        !html.includes('<ul class="rail-list">')
+      ) {
+        errors.push(`Missing or incomplete contextual right rail on ${r}`);
+      }
     }
 
     // 3. Verify 23 brand detail pages completeness & display order consistency
@@ -272,15 +377,20 @@ async function runAudit() {
       }
     }
 
-    // 6. Verify all CSS/JS/SVG assets return HTTP 200
-    for (const asset of allAssetRefs) {
+    // 6. Verify all CSS/JS/SVG assets return HTTP 200 and brand SVGs contain brand wordmark
+    for (const asset of [...allAssetRefs, '/assets/logo.svg', '/assets/logo-light.svg', '/assets/favicon.svg']) {
       const res = await fetch(`${baseUrl}${asset}`);
       if (res.status !== 200) {
         errors.push(`Asset ${asset} returned HTTP ${res.status}`);
+      } else if (asset === '/assets/logo.svg' || asset === '/assets/logo-light.svg') {
+        const svg = await res.text();
+        if (!svg.includes('机场精选评测网')) {
+          errors.push(`Brand SVG ${asset} missing wordmark 机场精选评测网`);
+        }
       }
     }
 
-    // 7. Verify 404.html, robots.txt, and sitemap.xml
+    // 7. Verify 404.html, robots.txt, sitemap.xml, _redirects & live 301 aliases
     const notFoundRes = await fetch(`${baseUrl}/non-existent-route-check/`);
     if (notFoundRes.status !== 404) {
       errors.push(`Non-existent route returned HTTP ${notFoundRes.status} instead of 404`);
@@ -304,6 +414,28 @@ async function runAudit() {
       }
       if (sitemapText.includes('/go/')) {
         errors.push('sitemap.xml must not contain /go/ routes');
+      }
+    }
+
+    const redirectsFile = await fs.readFile(path.join(DIST_DIR, '_redirects'), 'utf8');
+    if (!redirectsFile.includes(' 301') || redirectsFile.includes('/go/')) {
+      errors.push('dist/_redirects missing 301 rules or erroneously touches /go/');
+    }
+
+    const alias301Cases = [
+      ['/index.html', '/'],
+      ['/home', '/'],
+      ['/brands', '/directory/'],
+      ['/blog', '/articles/'],
+      ['/tutorials', '/clients/'],
+      ['/ai', '/ai-directory/'],
+      ['/pricing', '/pricing-guide/'],
+      ['/contact', '/about/#contact']
+    ];
+    for (const [srcPath, expectedLoc] of alias301Cases) {
+      const aliasRes = await fetch(`${baseUrl}${srcPath}`, { redirect: 'manual' });
+      if (aliasRes.status !== 301 || aliasRes.headers.get('location') !== expectedLoc) {
+        errors.push(`301 alias ${srcPath} returned ${aliasRes.status} -> ${aliasRes.headers.get('location')} (expected 301 -> ${expectedLoc})`);
       }
     }
 
@@ -357,6 +489,13 @@ async function runAudit() {
           break;
         }
       }
+      if ((ext === '.css' || ext === '.svg') && file.includes(`${path.sep}dist${path.sep}`)) {
+        for (const oldToken of OLD_BLUE_THEME_TOKENS) {
+          if (content.includes(oldToken)) {
+            errors.push(`Legacy blue token "${oldToken}" found in ${path.relative(ROOT_DIR, file)}`);
+          }
+        }
+      }
     }
 
     for (const file of [...distFiles, ...srcCodeFiles]) {
@@ -380,7 +519,7 @@ async function runAudit() {
       process.exitCode = 1;
     } else {
       console.log(
-        `[audit] Stage 3 全站技术与内容验收通过！已校验 ${expectedRoutes.length} 个公开路由、${contentAudit.summary.articleCount} 篇独立长文（字数 ${contentAudit.summary.minArticleChars}–${contentAudit.summary.maxArticleChars}）、${contentAudit.summary.channelFaqCount} 条栏目FAQ + ${contentAudit.summary.brandFaqCount} 条品牌FAQ + ${contentAudit.summary.articleFaqCount} 条文章FAQ（全部 >= ${contentAudit.summary.minFaqChars} 字）、23 路 /go/<id> 真实 HTTP 302、零 AFF 泄露与全站去重检查。`
+        `[audit] Stage 4 全站视觉、布局、SEO/GEO 与技术验收通过！已校验 ${expectedRoutes.length} 个公开路由、${rightRailRoutes.length} 页上下文右侧栏、8 组 301 规范别名、${contentAudit.summary.articleCount} 篇独立长文（字数 ${contentAudit.summary.minArticleChars}–${contentAudit.summary.maxArticleChars}）、${contentAudit.summary.totalFaqCount} 条 FAQ（最短 ${contentAudit.summary.minFaqChars} 字）、23 路 /go/<id> 真实 HTTP 302、零旧蓝色遗留与零 AFF 泄露。`
       );
     }
   } finally {

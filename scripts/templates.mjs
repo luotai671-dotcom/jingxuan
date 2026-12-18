@@ -8,32 +8,32 @@ export function escapeHtml(str = '') {
 }
 
 const ICONS = {
-  'compass-grid': '<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>',
-  'home-prism': '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/>',
-  'directory-cards': '<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/>',
-  'review-medal': '<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>',
-  'scale-balance': '<path d="M12 4v16"/><path d="M5 7h14"/><path d="M5 7l-2.5 6h5L5 7z"/><path d="M19 7l-2.5 6h5L19 7z"/><path d="M8 20h8"/>',
-  'tier-coin': '<circle cx="12" cy="12" r="8"/><path d="M9 10h6M9 14h6M12 8v8"/>',
-  'circuit-node': '<rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 12H4M20 12h-5M12 9V4M12 20v-5"/>',
-  'lab-flask': '<path d="M9 3h6"/><path d="M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>',
-  'cable-iepl': '<path d="M4 8h6l2 4-2 4H4"/><path d="M20 8h-6l-2 4 2 4h6"/>',
-  'cable-iplc': '<path d="M4 12h16"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="12" r="2.5"/>',
-  'shield-key': '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/>',
-  'pulse-wave': '<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
-  'toolbox-cube': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
-  'radar-probe': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/>',
-  'spark-grid': '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>',
-  'devices-stack': '<rect x="3" y="4" width="14" height="10" rx="1.5"/><rect x="14" y="10" width="7" height="10" rx="1.5"/>',
-  'layers-apps': '<polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/>',
-  'os-windows': '<rect x="3.5" y="4" width="7.5" height="7"/><rect x="13" y="4" width="7.5" height="7"/><rect x="3.5" y="13" width="7.5" height="7"/><rect x="13" y="13" width="7.5" height="7"/>',
+  'compass-grid': '<polygon points="12 2.5 19.5 7 19.5 17 12 21.5 4.5 17 4.5 7"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3.2M12 18.3v3.2"/>',
+  'home-prism': '<path d="M3 11L12 3.5 21 11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
+  'directory-cards': '<rect x="3" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7" rx="2"/>',
+  'review-medal': '<circle cx="12" cy="9" r="5.2"/><path d="M9.5 13.5L8 21l4-2.2L16 21l-1.5-7.5"/><path d="M10 9l1.4 1.4 2.8-2.8"/>',
+  'scale-balance': '<path d="M12 3.5v17"/><path d="M4.5 7h15"/><path d="M4.5 7L2 13h5L4.5 7z"/><path d="M19.5 7L17 13h5l-2.5-6z"/><path d="M8.5 20.5h7"/>',
+  'tier-coin': '<circle cx="12" cy="12" r="8.5"/><path d="M9 9.5h6M9 14h6M12 7.5v9"/>',
+  'circuit-node': '<rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/><path d="M8.5 12H3.5M20.5 12h-5M12 8.5V3.5M12 20.5v-5"/><circle cx="3.5" cy="12" r="1"/><circle cx="20.5" cy="12" r="1"/>',
+  'lab-flask': '<path d="M9 3h6"/><path d="M10 3v5.5L4.8 17.6A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 1.7-2.9L14 8.5V3"/><path d="M7 15h10"/>',
+  'cable-iepl': '<path d="M3.5 8h6l2.5 4-2.5 4h-6"/><path d="M20.5 8h-6L12 12l2.5 4h6"/>',
+  'cable-iplc': '<path d="M3.5 12h17"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="12" r="2.5"/>',
+  'shield-key': '<path d="M12 3l7.5 3v5c0 4.6-3.1 8.4-7.5 10.2C7.6 19.4 4.5 15.6 4.5 11V6L12 3z"/><path d="M9.5 12l1.8 1.8 3.5-3.6"/>',
+  'pulse-wave': '<path d="M2.5 12h4l2.5-6.2 4 12.4 2.5-6.2H21.5"/>',
+  'toolbox-cube': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',
+  'radar-probe': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/>',
+  'spark-grid': '<path d="M12 2.8l2 5.4 5.2 1.8-5.2 1.8-2 5.4-2-5.4L4.8 10l5.2-1.8 2-5.4z"/>',
+  'devices-stack': '<rect x="3" y="4" width="14" height="10" rx="2"/><rect x="14" y="10" width="7" height="10" rx="1.8"/>',
+  'layers-apps': '<polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="M3 12.8l9 5 9-5"/><path d="M3 17l9 4.5 9-4.5"/>',
+  'os-windows': '<rect x="3.5" y="4" width="7.5" height="7" rx="1"/><rect x="13" y="4" width="7.5" height="7" rx="1"/><rect x="3.5" y="13" width="7.5" height="7" rx="1"/><rect x="13" y="13" width="7.5" height="7" rx="1"/>',
   'os-macos': '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8M12 17v3"/>',
   'os-linux': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2.5L7 15M12 15h5"/>',
-  'os-ios': '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
-  'os-android': '<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M8 8a4 4 0 0 1 8 0"/><path d="M9 4l1.2 1.8M15 4l-1.2 1.8"/>',
-  'os-ipados': '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/>',
+  'os-ios': '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
+  'os-android': '<rect x="5" y="8.5" width="14" height="10.5" rx="2"/><path d="M8 8.5a4 4 0 0 1 8 0"/><path d="M9 4.5l1.2 1.8M15 4.5l-1.2 1.8"/>',
+  'os-ipados': '<rect x="4" y="3" width="16" height="18" rx="2.2"/><path d="M11 18h2"/>',
   'doc-check': '<path d="M6 3h9l4 4v14H6V3z"/><path d="M9 13l2 2 4-4"/>',
-  'feed-stream': '<path d="M4 6h16M4 12h16M4 18h10"/>',
-  'info-badge': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
+  'feed-stream': '<path d="M4 6h16M4 12h16M4 18h11"/>',
+  'info-badge': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/>'
 };
 
 export function renderNavIcon(name) {
@@ -41,15 +41,31 @@ export function renderNavIcon(name) {
   return `<svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
 }
 
+function resolveNavActiveUrl(navigation, currentPath) {
+  const allUrls = new Set(navigation.groups.flatMap((g) => g.items.map((i) => i.url)));
+  if (allUrls.has(currentPath)) return currentPath;
+  if (currentPath.startsWith('/brands/')) return '/directory/';
+  if (currentPath.startsWith('/benchmarks/') || currentPath.startsWith('/articles/')) return '/articles/';
+  if (currentPath.startsWith('/budget-tiers/')) return '/budget-tiers/';
+  if (currentPath.startsWith('/featured/')) return '/reviews/';
+  if (currentPath.startsWith('/rankings/')) return '/reviews/';
+  if (currentPath.startsWith('/legal/') || currentPath === '/faq/') return '/about/';
+  return '';
+}
+
 export function renderSidebar(navigation, currentPath, site) {
+  const activeUrl = resolveNavActiveUrl(navigation, currentPath);
+
   const groupsHtml = navigation.groups
     .map((group) => {
-      const hasActive = group.items.some((item) => item.url === currentPath);
+      const hasActive = group.items.some((item) => item.url === activeUrl);
       const isOpen = hasActive || Boolean(group.defaultOpen);
       const itemsHtml = group.items
         .map((item) => {
-          const activeClass = item.url === currentPath ? ' is-active' : '';
-          const ariaCurrent = item.url === currentPath ? ' aria-current="page"' : '';
+          const isExact = item.url === currentPath;
+          const isMatchedParent = !isExact && item.url === activeUrl;
+          const activeClass = isExact || isMatchedParent ? ' is-active' : '';
+          const ariaCurrent = isExact ? ' aria-current="page"' : '';
           return `<li>
             <a class="nav-item-link${activeClass}" href="${escapeHtml(item.url)}"${ariaCurrent} title="${escapeHtml(item.title)}">
               ${renderNavIcon(item.icon)}
@@ -79,12 +95,17 @@ export function renderSidebar(navigation, currentPath, site) {
   return `<aside class="sidebar" aria-label="主导航">
     <div class="sidebar-header">
       <a class="sidebar-logo" href="/">
-        <img class="sidebar-logo-full" src="/assets/logo.svg" alt="${escapeHtml(site.brandName)}">
+        <img class="sidebar-logo-full" src="/assets/logo-light.svg" alt="${escapeHtml(site.brandName)}">
         <img class="sidebar-logo-mini" src="/assets/favicon.svg" alt="${escapeHtml(site.brandName)}">
       </a>
-      <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠侧边栏">
+      <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" aria-label="折叠或展开侧边栏" aria-pressed="false" title="折叠或展开侧边栏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M15 6l-6 6 6 6"/>
+        </svg>
+      </button>
+      <button id="mobileCloseBtn" class="sidebar-mobile-close" type="button" aria-label="关闭导航菜单">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
         </svg>
       </button>
     </div>
@@ -93,7 +114,7 @@ export function renderSidebar(navigation, currentPath, site) {
     </nav>
     <div class="sidebar-meta-box">
       <strong>${escapeHtml(site.englishBrand)}</strong><br>
-      <span>Stage 1 架构与评测基准 · ${escapeHtml(site.updatedAt)}</span>
+      <span>独立客观评测 · 23家建档档案 · 更新 ${escapeHtml(site.updatedAt)}</span>
     </div>
   </aside>`;
 }
@@ -111,19 +132,25 @@ export function renderFooter(navigation, site) {
     })
     .join('\n');
 
+  const contactEmail = site.contact?.email || 'editorial@jichangjingxuan.homes';
+
   return `<footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-brand">
+          <a class="footer-logo-link" href="/">
+            <img src="/assets/logo-light.svg" alt="${escapeHtml(site.brandName)}" width="212" height="40">
+          </a>
           <h2>${escapeHtml(site.brandName)} · ${escapeHtml(site.englishBrand)}</h2>
           <p>${escapeHtml(site.description)}</p>
-          <p style="margin-top:10px;opacity:.85;">披露准则：${escapeHtml(site.disclosure.summary)}</p>
+          <p class="footer-disclosure">披露准则：${escapeHtml(site.disclosure.summary)}</p>
+          <p class="footer-contact">勘误与联系方式：<a href="/about/#contact">${escapeHtml(contactEmail)}</a></p>
         </div>
         ${colsHtml}
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026–2027 ${escapeHtml(site.brandName)} (${escapeHtml(site.hostname)}). 独立客观评测架构。</span>
-        <span>最近架构更新：${escapeHtml(site.updatedAt)} · 遵循透明披露与服务端直达规范</span>
+        <span>&copy; 2026–2027 ${escapeHtml(site.brandName)} (${escapeHtml(site.hostname)}). 独立客观评测与跨境网络研究平台。</span>
+        <span>信息校对日期：${escapeHtml(site.updatedAt)} · 遵循透明披露与服务端直达规范</span>
       </div>
     </div>
   </footer>`;
@@ -139,6 +166,7 @@ export function renderLayout({
   jsonLd = [],
   breadcrumbs = [],
   mainHtml,
+  rightRailHtml = '',
   noindex = false,
   extraScripts = []
 }) {
@@ -160,22 +188,36 @@ export function renderLayout({
 
   const robotsMeta = noindex ? '<meta name="robots" content="noindex, nofollow">' : '';
 
+  const workspaceHtml = rightRailHtml
+    ? `<div class="article-workspace">
+        <div class="article-primary">
+          ${mainHtml}
+        </div>
+        <aside class="context-rail" aria-label="本页目录与关联内容">
+          ${rightRailHtml}
+        </aside>
+      </div>`
+    : mainHtml;
+
   return `<!DOCTYPE html>
 <html lang="${escapeHtml(site.seo.lang)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2A1926">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   ${robotsMeta}
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/favicon.svg">
   <meta property="og:site_name" content="${escapeHtml(site.brandName)}">
   <meta property="og:type" content="${escapeHtml(ogType)}">
   <meta property="og:locale" content="${escapeHtml(site.seo.ogLocale)}">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  <meta property="og:image" content="${escapeHtml(site.domain)}/assets/logo.svg">
   <meta name="twitter:card" content="${escapeHtml(site.seo.twitterCard)}">
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/main.css">
@@ -185,11 +227,14 @@ export function renderLayout({
   <a class="skip-link" href="#main-content">跳至正文</a>
   <header class="mobile-topbar">
     <a class="mobile-brand-link" href="/">
-      <img src="/assets/favicon.svg" width="26" height="26" alt="${escapeHtml(site.brandName)}">
+      <img src="/assets/favicon.svg" width="28" height="28" alt="${escapeHtml(site.brandName)}">
       <span>${escapeHtml(site.brandName)}</span>
     </a>
     <button id="mobileMenuBtn" class="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="appShell">
-      导航菜单
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <span>频道导航</span>
     </button>
   </header>
 
@@ -199,7 +244,7 @@ export function renderLayout({
     <div class="main-column">
       <main id="main-content" class="page-container">
         ${breadcrumbHtml}
-        ${mainHtml}
+        ${workspaceHtml}
       </main>
       ${renderFooter(navigation, site)}
     </div>

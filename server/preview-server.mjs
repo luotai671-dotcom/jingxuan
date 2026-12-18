@@ -27,6 +27,24 @@ const SECURITY_NO_CACHE_HEADERS = {
   'X-Robots-Tag': 'noindex, nofollow'
 };
 
+const CANONICAL_301_ALIASES = {
+  '/index.html': '/',
+  '/home': '/',
+  '/home/': '/',
+  '/brands': '/directory/',
+  '/brands/': '/directory/',
+  '/blog': '/articles/',
+  '/blog/': '/articles/',
+  '/tutorials': '/clients/',
+  '/tutorials/': '/clients/',
+  '/ai': '/ai-directory/',
+  '/ai/': '/ai-directory/',
+  '/pricing': '/pricing-guide/',
+  '/pricing/': '/pricing-guide/',
+  '/contact': '/about/#contact',
+  '/contact/': '/about/#contact'
+};
+
 export function loadDefaultRedirects() {
   const redirects = {};
   const servicesPath = path.join(ROOT_DIR, 'src', 'data', 'services.json');
@@ -115,6 +133,15 @@ export function createPreviewServer({
         res.writeHead(302, {
           Location: location,
           ...SECURITY_NO_CACHE_HEADERS
+        });
+        res.end();
+        return;
+      }
+
+      // 1.5 Canonical 301 alias redirects (never affects /go/* or valid non-trailing-slash /brands/<id> routes)
+      if (Object.prototype.hasOwnProperty.call(CANONICAL_301_ALIASES, pathname)) {
+        res.writeHead(301, {
+          Location: CANONICAL_301_ALIASES[pathname]
         });
         res.end();
         return;

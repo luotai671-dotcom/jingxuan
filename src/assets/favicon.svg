@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
   <defs>
-    <linearGradient id="jx-fav" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1D4ED8"/>
-      <stop offset="100%" stop-color="#0E9F8B"/>
+    <linearGradient id="jx-fav-hex" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E68A5C"/>
+      <stop offset="50%" stop-color="#F2C166"/>
+      <stop offset="100%" stop-color="#29B89B"/>
     </linearGradient>
   </defs>
-  <rect width="36" height="36" rx="9" fill="#0F1D3A"/>
-  <path d="M10 25L18 9L26 25H10Z" fill="none" stroke="url(#jx-fav)" stroke-width="2.4" stroke-linejoin="round"/>
-  <circle cx="18" cy="19" r="2.5" fill="#0E9F8B"/>
+  <rect width="36" height="36" rx="9" fill="#261522"/>
+  <polygon points="18,6 28.4,12 28.4,24 18,30 7.6,24 7.6,12" fill="none" stroke="url(#jx-fav-hex)" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M12.2 20.5L16.4 15.2L19.8 18.8L23.8 13.5" fill="none" stroke="#FAF5F0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="18" cy="18" r="2.1" fill="#F2C166"/>
 </svg>

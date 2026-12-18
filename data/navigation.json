@@ -96,11 +96,12 @@
     {
       "title": "合规与透明声明",
       "links": [
-        { "title": "关于精选网与评测准则", "url": "/about/" },
-        { "title": "常见问题 FAQ", "url": "/faq/" },
-        { "title": "商业合作与推广披露", "url": "/legal/disclosure/" },
+        { "title": "关于本站", "url": "/about/" },
+        { "title": "评测标准", "url": "/about/#standards" },
+        { "title": "联系方式与勘误", "url": "/about/#contact" },
+        { "title": "商业合作披露", "url": "/legal/disclosure/" },
         { "title": "隐私保护政策", "url": "/legal/privacy/" },
-        { "title": "免责声明", "url": "/legal/disclaimer/" }
+        { "title": "内容免责声明", "url": "/legal/disclaimer/" }
       ]
     }
   ]

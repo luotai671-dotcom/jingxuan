@@ -1,42 +1,59 @@
 :root {
-  /* Porcelain & Royal Cobalt Review Studio */
-  --bg-page: #F5F7FB;
+  /* Alabaster & Mulberry-Jade Editorial Studio */
+  --bg-page: #F9F7F4;
   --bg-card: #FFFFFF;
-  --bg-card-subtle: #F8FAFE;
-  --bg-sidebar: #EDF1F9;
-  --bg-sidebar-hover: #E2E8F5;
-  --bg-sidebar-active: #DBEAFE;
-  --border-hairline: #DCE4F2;
-  --border-strong: #C5D2E8;
+  --bg-card-subtle: #FBF9F6;
+  --bg-table-head: #F3EEE8;
 
-  --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #64748B;
-  --text-on-dark: #F8FAFC;
-  --text-on-dark-muted: #CBD5E1;
+  /* Deep Mulberry Sidebar Palette */
+  --bg-sidebar: #2A1926;
+  --bg-sidebar-elevated: #362030;
+  --bg-sidebar-hover: #3D2637;
+  --bg-sidebar-border: rgba(250, 245, 240, 0.12);
+  --sidebar-text: #E9DCE4;
+  --sidebar-text-muted: #BCAAB6;
+  --sidebar-active-bg: rgba(235, 184, 102, 0.15);
+  --sidebar-active-border: #E68A5C;
+  --sidebar-active-text: #FFFDF9;
 
-  --brand-cobalt: #1D4ED8;
-  --brand-cobalt-hover: #1E40AF;
-  --brand-cobalt-soft: #EFF6FF;
-  --navy-deep: #0F1D3A;
-  --navy-mid: #172A4F;
-  --accent-teal: #0E9F8B;
-  --accent-teal-soft: #ECFDF8;
-  --accent-rose: #C2415E;
-  --accent-rose-soft: #FFF1F4;
+  /* Warm Stone Borders */
+  --border-hairline: #E8E1D9;
+  --border-strong: #D4C8BC;
+
+  /* Typography Ink Scale */
+  --text-primary: #231820;
+  --text-secondary: #4D3D49;
+  --text-muted: #766571;
+  --text-on-dark: #FAF5F0;
+  --text-on-dark-muted: #DACBD5;
+
+  /* Multi-Color Editorial Accents (Zero Blue) */
+  --brand-primary: #9E2A4B;
+  --brand-primary-hover: #7F1F3B;
+  --brand-primary-soft: #FDF2F5;
+  --ink-deep: #261522;
+  --ink-mid: #3D1F33;
+  --accent-jade: #0F7A68;
+  --accent-jade-hover: #0A6253;
+  --accent-jade-soft: #ECF8F5;
+  --accent-ochre: #B86B1A;
+  --accent-ochre-soft: #FEF7EC;
+  --accent-terracotta: #C24A32;
+  --accent-terracotta-soft: #FEF3F0;
 
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-xl: 18px;
 
-  --shadow-xs: 0 1px 2px rgba(15, 29, 58, 0.05);
-  --shadow-sm: 0 4px 14px rgba(15, 29, 58, 0.06);
-  --shadow-md: 0 12px 28px rgba(15, 29, 58, 0.09);
+  --shadow-xs: 0 1px 2px rgba(38, 21, 34, 0.05);
+  --shadow-sm: 0 4px 14px rgba(38, 21, 34, 0.07);
+  --shadow-md: 0 12px 28px rgba(38, 21, 34, 0.12);
 
-  --sidebar-width: 272px;
+  --sidebar-width: 256px;
   --sidebar-collapsed-width: 68px;
-  --content-max: 1180px;
+  --content-max: 1240px;
+  --right-rail-width: 292px;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;

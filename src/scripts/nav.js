@@ -1,6 +1,7 @@
 (() => {
   const shell = document.getElementById('appShell');
   const mobileToggle = document.getElementById('mobileMenuBtn');
+  const mobileClose = document.getElementById('mobileCloseBtn');
   const desktopToggle = document.getElementById('sidebarCollapseBtn');
   const backdrop = document.getElementById('sidebarBackdrop');
 
@@ -33,14 +34,20 @@
 
   function closeMobileMenu() {
     shell.classList.remove('mobile-nav-open');
+    document.body.classList.remove('nav-drawer-locked');
     if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
   }
 
   if (mobileToggle) {
     mobileToggle.addEventListener('click', () => {
       const open = shell.classList.toggle('mobile-nav-open');
+      document.body.classList.toggle('nav-drawer-locked', open);
       mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+  }
+
+  if (mobileClose) {
+    mobileClose.addEventListener('click', closeMobileMenu);
   }
 
   if (backdrop) {
@@ -49,6 +56,12 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeMobileMenu();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960 && shell.classList.contains('mobile-nav-open')) {
+      closeMobileMenu();
+    }
   });
 
   // Group expand/collapse with persistence

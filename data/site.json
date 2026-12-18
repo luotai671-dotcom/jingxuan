@@ -8,18 +8,24 @@
   "updatedAt": "2026-12-18",
   "yearLabel": "2027",
   "visualTheme": {
-    "name": "Porcelain & Royal Cobalt Review Studio",
-    "cnName": "瓷白靛蓝精选评测室",
+    "name": "Alabaster & Mulberry-Jade Editorial Studio",
+    "cnName": "玉瓷绛梅·翠青精选评测工坊",
     "colors": {
-      "bgPage": "#F5F7FB",
+      "bgPage": "#F9F7F4",
       "bgCard": "#FFFFFF",
-      "bgSidebar": "#EDF1F9",
-      "border": "#DCE4F2",
-      "brandPrimary": "#1D4ED8",
-      "navyDeep": "#0F1D3A",
-      "accentTeal": "#0E9F8B",
-      "accentRose": "#C2415E"
+      "bgSidebar": "#2A1926",
+      "border": "#E8E1D9",
+      "brandPrimary": "#9E2A4B",
+      "inkDeep": "#261522",
+      "accentJade": "#0F7A68",
+      "accentOchre": "#B86B1A",
+      "accentTerracotta": "#C24A32"
     }
+  },
+  "contact": {
+    "email": "editorial@jichangjingxuan.homes",
+    "pageUrl": "/about/#contact",
+    "note": "参数勘误、条款变动通报与实测反馈通道"
   },
   "disclosure": {
     "summary": "本站部分品牌详情与跳转入口可能包含商业合作或推广披露，所有评测维度均按实测口径、套餐条款与客观优缺点独立呈现，不使用固定第一名或虚假席位宣传。",
